@@ -37,7 +37,10 @@
     "randomness:commit": "tsx scripts/randomness/commit.ts",
     "randomness:reveal": "tsx scripts/randomness/revealer.ts",
     "chain:up": "tsx scripts/chain/up.ts",
-    "tokens:retest": "tsx scripts/tokens/retest-holder.ts"
+    "tokens:retest": "tsx scripts/tokens/retest-holder.ts",
+    "launch:status": "tsx scripts/launch-status.ts",
+    "launch:rehearse": "tsx scripts/rehearse-launch.ts",
+    "edition:cost": "tsx scripts/edition/cost.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
