@@ -1,5 +1,8 @@
 # InkSpin
 
+**Live site (play money, no real tokens):** https://inkspin.vercel.app
+Pushes to `main` deploy automatically.
+
 A playable capsule machine for discovering tokens on Ink. **First Press · 001**: 5 tokens (HKT, SENTRY, BEAST, WIRED, QUOTRON),
 200 capsules, one Inkbook. Each spin costs $5.
 
