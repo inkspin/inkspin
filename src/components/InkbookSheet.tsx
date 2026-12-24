@@ -61,7 +61,7 @@ export function InkbookSheet() {
     <PageShell
       eyebrow={`${view.name} · ${view.number}`}
       title="Inkbook"
-      aside={<ModeChip mode={mode} />}
+      aside={<ModeChip mode={mode} className="lg:hidden" />}
       intro={
         <>
           <span data-testid="inkbook-progress">

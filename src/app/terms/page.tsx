@@ -13,7 +13,7 @@ export default function Page() {
         <h2>2. Play-money mode</h2>
         <p>Play-money pulls are simulated. Quantities shown are examples. You receive no tokens, no rights and nothing of value. Play-money data is stored only in your browser and can be reset or lost.</p>
         <h2>3. Play money</h2>
-        <p>Play-money spins cost credits that has no value, cannot be purchased and cannot be withdrawn or exchanged.</p>
+        <p>Play-money spins cost credits that have no value, cannot be purchased and cannot be withdrawn or exchanged.</p>
         <h2>4. Paid spins (not active)</h2>
         <p>The software supports paid spins at a fixed price of $5 per spin, payable in a USD stablecoin. This mode is switched off. Paying for a chance-based prize is treated as gambling or a regulated prize competition in many jurisdictions, and it may be unlawful where you live. If it is ever activated, it will be offered only where the operator holds the necessary licence or legal basis, only to adults who pass eligibility checks, and its rules will be published first: the operator, permitted jurisdictions, price, exact prize amounts, odds, per-wallet limits, start and end times and the governing contracts. Odds are never tied to spending, trading or holdings, and there are no paid retries of the same draw. [Licensing, consumer, refund and responsible-play terms to be completed by counsel.]</p>
         <p>The total cost of prizes in an edition is lower than the total paid in entry fees. A capsule may be worth less than its price.</p>

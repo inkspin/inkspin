@@ -24,7 +24,7 @@ export default function Page() {
         <h3>Local chain (developers)</h3>
         <ul>
           <li>Runs against an Anvil test chain on the developer’s own computer with mock tokens and the real machine contract.</li>
-          <li>Randomness comes from a test-only mock provider. It demonstrates the lifecycle; it proves nothing about fairness.</li>
+          <li>It uses the same randomness contract as Ink, InkSpin’s own commit-reveal design, with test tokens that have no value. That contract has not been independently reviewed.</li>
         </ul>
         <h3>Ink Sepolia (opt-in test)</h3>
         <ul><li>Test assets only, visibly labelled. Not enabled unless the operator deploys a test edition.</li></ul>

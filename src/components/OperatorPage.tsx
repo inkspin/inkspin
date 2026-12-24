@@ -105,7 +105,7 @@ export function OperatorPage() {
     <PageShell
       eyebrow={`Operations · ${MODE_LABEL[mode]}`}
       title="Operator"
-      aside={<ModeChip mode={mode} />}
+      aside={<ModeChip mode={mode} className="lg:hidden" />}
       intro="A read-only view of operations built from the same state the machine uses. This page grants no authority: privileged actions need the on-chain role, and it only ever prepares unsigned transactions. No control here can choose a winner, change live odds or revoke a claim."
     >
       {alerts.length > 0 && (

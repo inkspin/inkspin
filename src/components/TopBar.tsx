@@ -75,7 +75,7 @@ export function TopBar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
-          <ModeChip mode={mode} className="mr-1 hidden lg:inline-flex" />
+          {pathname !== "/" && <ModeChip mode={mode} className="mr-1 hidden lg:inline-flex" />}
           <button
             type="button"
             className="btn btn-ghost btn-sm !min-h-11 !min-w-11 !px-0"

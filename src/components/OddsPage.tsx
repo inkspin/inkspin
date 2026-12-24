@@ -15,7 +15,7 @@ export function OddsPage() {
     <PageShell
       eyebrow="The inspection window"
       title="Odds"
-      aside={<ModeChip mode={mode} />}
+      aside={<ModeChip mode={mode} className="lg:hidden" />}
       intro={
         <>
           {view.name} · {view.number} is a finite bag of {view.totalInitial} capsules drawn without replacement. Every remaining capsule is equally likely, so a token’s chance on the next pull is its remaining capsules divided by all remaining capsules. Rarity is an edition design choice, not a ranking or an endorsement.

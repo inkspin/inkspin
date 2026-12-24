@@ -36,7 +36,7 @@ export function ActivityPage() {
     <PageShell
       eyebrow={mode === "demo" ? "Available on this device" : "From the chain"}
       title="Activity"
-      aside={<ModeChip mode={mode} />}
+      aside={<ModeChip mode={mode} className="lg:hidden" />}
       intro={mode === "demo" ? "Play-money activity is only ever this device’s own draws. There is no public feed in this mode, and nothing here is invented." : "Your draws for the connected account. On-chain state is authoritative; this list is rebuilt from contract events."}
     >
       {outstanding.length > 0 && (

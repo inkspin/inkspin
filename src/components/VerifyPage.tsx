@@ -82,7 +82,7 @@ export function VerifyPage() {
     <PageShell
       eyebrow="Receipt verifier"
       title="Verify a draw"
-      aside={<ModeChip mode={mode} />}
+      aside={<ModeChip mode={mode} className="lg:hidden" />}
       intro="Rebuild the machine’s inventory just before a draw, recompute which capsule the recorded index selects, and compare it with the receipt."
     >
       <form

@@ -22,7 +22,7 @@ export function Footer() {
             <LogoMark size={22} /> InkSpin
           </div>
           <p className="mt-2 leading-relaxed">
-            Play-money mode uses play money and simulated quantities with no monetary value. Paid spins with real money are not active. The Inkbook is an in-app collection, not an NFT and not proof that you hold any token. InkSpin is an independent project and is not affiliated with or endorsed by Ink, Kraken or any token issuer.
+            Spins are play money for now; paid spins have not opened yet. The Inkbook is an in-app collection, not an NFT and not proof that you hold any token. InkSpin is an independent project and is not affiliated with or endorsed by Ink, Kraken or any token issuer.
           </p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-1 sm:grid-cols-4 md:grid-cols-2">

@@ -23,7 +23,7 @@ export function TokenPage({ slug }: { slug: string }) {
   const history = draws.filter((d) => d.slug === slug && isRevealed(d));
 
   return (
-    <PageShell eyebrow={`${view.name} · ${view.number} · slot ${slot.index + 1} of ${view.slots.length}`} title={slot.symbol} aside={<ModeChip mode={mode} />} intro={<span className="text-lg">{slot.name}</span>}>
+    <PageShell eyebrow={`${view.name} · ${view.number} · slot ${slot.index + 1} of ${view.slots.length}`} title={slot.symbol} aside={<ModeChip mode={mode} className="lg:hidden" />} intro={<span className="text-lg">{slot.name}</span>}>
       <div className="grid gap-8 md:grid-cols-[260px_1fr]">
         <div>
           <Stamp index={slot.index} tier={slot.tier} symbol={slot.symbol} locked={!got} className="stamp-shadow mx-auto h-auto w-56 md:w-full" />

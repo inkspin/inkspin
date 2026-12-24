@@ -190,7 +190,7 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
             <span>
               {view.name} · {view.number}
             </span>
-            <span className={`chip md:hidden ${demo ? "chip-demo" : "chip-test"}`}>{MODE_BADGE[mode]}</span>
+            <span className={`chip md:hidden ${demo ? "chip-demo" : "chip-test"}`} data-testid="mode-chip">{MODE_BADGE[mode]}</span>
           </p>
           <h1 className="mt-1 text-[1.7rem] font-extrabold leading-[1.02] sm:text-4xl md:mt-3 md:text-[3.4rem]">
             Spin the machine. <span className="text-violet">Collect Ink.</span>
@@ -230,7 +230,7 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
           </p>
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center md:justify-start">
             {cta}
-            <span className={`chip hidden md:inline-flex ${demo ? "chip-demo" : "chip-test"}`}>{MODE_BADGE[mode]}</span>
+            <span className={`chip hidden md:inline-flex ${demo ? "chip-demo" : "chip-test"}`} data-testid="mode-chip">{MODE_BADGE[mode]}</span>
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 md:justify-start">
             <button type="button" className="inline-flex min-h-11 items-center text-sm font-semibold underline" onClick={() => setOddsOpen(true)} data-testid="odds-link">
