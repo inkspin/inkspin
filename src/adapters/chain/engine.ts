@@ -117,7 +117,21 @@ export class ChainEngine implements Engine {
   private async loop() {
     if (!this.running) return;
     if (typeof document === "undefined" || !document.hidden) await this.refresh();
-    if (this.running) this.timer = setTimeout(() => void this.loop(), this.mode === "local" ? 1200 : 6000);
+    if (this.snapshot.view.busy) void this.pokeReveal();
+    const fast = this.snapshot.view.busy || this.snapshot.draws.some((d) => d.status === "signing" || d.status === "confirming");
+    if (this.running) this.timer = setTimeout(() => void this.loop(), fast ? 1500 : this.mode === "local" ? 1200 : 6000);
+  }
+
+  private lastPoke = 0;
+  /** Randomness is revealed by the site's own server route, so no separate service has to stay online. Anyone may trigger it; it only performs public, deterministic steps. */
+  private async pokeReveal() {
+    if (Date.now() - this.lastPoke < 1400) return;
+    this.lastPoke = Date.now();
+    try {
+      const r = await fetch(`/api/reveal?network=${this.mode}`, { method: "POST", cache: "no-store" });
+      const j = await r.json().catch(() => ({}));
+      if (j.state === "revealed" || j.state === "finalized") void this.refresh();
+    } catch {}
   }
 
   refresh(): Promise<void> {

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { DemoEngine } from "@/adapters/demo/engine";
+import { LoadingEngine } from "@/adapters/loading";
 import type { Engine, EngineSnapshot } from "@/adapters/types";
 import type { Mode } from "@/domain/types";
 import { env } from "@/lib/env";
@@ -30,7 +31,7 @@ function getDemoEngine(): DemoEngine {
 }
 
 export function availableModes(): Mode[] {
-  const modes: Mode[] = ["demo"];
+  const modes: Mode[] = env.hidePlayMoney ? [] : ["demo"];
   if (env.enableLocalChain) modes.push("local");
   if (env.enableSepolia) modes.push("sepolia");
   modes.push("ink");
@@ -39,7 +40,7 @@ export function availableModes(): Mode[] {
 
 export function EditionProvider({ children }: { children: ReactNode }) {
   const modes = useMemo(() => availableModes(), []);
-  const [engine, setEngine] = useState<Engine>(getDemoEngine);
+  const [engine, setEngine] = useState<Engine>(() => (modes.includes("demo") && env.defaultMode === "demo" ? getDemoEngine() : new LoadingEngine(modes.includes(env.defaultMode) ? env.defaultMode : modes[0])));
   const [switching, setSwitching] = useState(false);
 
   const setMode = useCallback(
@@ -66,7 +67,8 @@ export function EditionProvider({ children }: { children: ReactNode }) {
     try {
       saved = localStorage.getItem(MODE_KEY);
     } catch {}
-    if (saved && saved !== "demo" && modes.includes(saved as Mode)) setMode(saved as Mode);
+    const first = saved && modes.includes(saved as Mode) ? (saved as Mode) : modes.includes(env.defaultMode) ? env.defaultMode : modes[0];
+    if (first !== "demo") setMode(first);
   }, [modes, setMode]);
 
   useEffect(() => {

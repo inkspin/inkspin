@@ -1,0 +1,61 @@
+{
+  "_note": "Operator spending ledger for the $50 cap. Seeded from on-chain receipts of the operator wallet's six deployment transactions (all fees). The dashboard adds each transaction it sends. Fees in wei.",
+  "capUsd": 50,
+  "wallet": "0x40D4A0C9526e50E5FcA7E1AFc91BC7A44bdEBd4A",
+  "entries": [
+    {
+      "tx": "0xf24f0c046261c333786de0cd6704be73fa524a7d41dd26142d643033339f2c7a",
+      "block": 64591683,
+      "from": "0x40d4a0c9526e50e5fca7e1afc91bc7a44bdebd4a",
+      "label": "Deploy (InkSpin edition 1, unused)",
+      "feeWei": "12670779912798",
+      "valueWei": "0",
+      "usdAtTime": null
+    },
+    {
+      "tx": "0x7063f2bc7dde9085904b6b5d75c4b33e9bde843eb122b14cf26c467672417d8f",
+      "block": 64591683,
+      "from": "0x40d4a0c9526e50e5fca7e1afc91bc7a44bdebd4a",
+      "label": "Deploy (InkSpin edition 1, unused)",
+      "feeWei": "77438495174057",
+      "valueWei": "0",
+      "usdAtTime": null
+    },
+    {
+      "tx": "0xdd60be4dc1e82faa5f250020786cf8bd480f4a0d3342a48e5267e7ff4587582c",
+      "block": 64591683,
+      "from": "0x40d4a0c9526e50e5fca7e1afc91bc7a44bdebd4a",
+      "label": "Deploy (InkSpin edition 1, unused)",
+      "feeWei": "742073028781",
+      "valueWei": "0",
+      "usdAtTime": null
+    },
+    {
+      "tx": "0xad6d5a3577d2000f4ef0b13644920f0774d63db50c7b603e2551fca3805d2b2d",
+      "block": 64592348,
+      "from": "0x40d4a0c9526e50e5fca7e1afc91bc7a44bdebd4a",
+      "label": "Deploy (starter edition 2)",
+      "feeWei": "10273896904622",
+      "valueWei": "0",
+      "usdAtTime": null
+    },
+    {
+      "tx": "0x39d4fde26d3f3fef5b763b900811a4ff7a91b21456377557c7fe551b1422c621",
+      "block": 64592348,
+      "from": "0x40d4a0c9526e50e5fca7e1afc91bc7a44bdebd4a",
+      "label": "Deploy (starter edition 2)",
+      "feeWei": "62787383421786",
+      "valueWei": "0",
+      "usdAtTime": null
+    },
+    {
+      "tx": "0x507fbad71657aa911e0f4c5dfc24f697a76fc4baa72b081a252e4dea49d486bd",
+      "block": 64592348,
+      "from": "0x40d4a0c9526e50e5fca7e1afc91bc7a44bdebd4a",
+      "label": "Deploy (starter edition 2)",
+      "feeWei": "601649058239",
+      "valueWei": "0",
+      "usdAtTime": null
+    }
+  ]
+}

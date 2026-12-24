@@ -30,14 +30,14 @@ export function OddsPage() {
 
       <h2 className="mt-10 text-2xl font-bold">Contracts and sources</h2>
       <p className="mt-1 max-w-2xl text-sm text-ink-soft">
-        These are Ink mainnet (chain 57073) candidate contracts for the edition design. They are research inputs awaiting operator verification, not a spending allowlist. {mode === "demo" ? "Play-money mode never touches them." : mode === "local" ? "Local chain mode uses mock tokens instead." : ""}
+        The prize token contracts on Ink mainnet (chain 57073), approved by the operator for this edition. Check each one yourself with the links. {mode === "demo" ? "Play-money mode never touches them." : mode === "local" ? "Local chain mode uses mock tokens instead." : ""}
       </p>
       <div className="mt-3 overflow-x-auto">
         <table className="tbl">
           <thead>
             <tr>
               <th scope="col">Token</th>
-              <th scope="col">Candidate contract</th>
+              <th scope="col">Contract</th>
               <th scope="col">Status</th>
               <th scope="col">Sources</th>
             </tr>
@@ -52,7 +52,7 @@ export function OddsPage() {
                   <span className="hidden md:inline">{s.candidateAddress}</span>
                   <span className="md:hidden">{shortAddress(s.candidateAddress)}</span>
                 </td>
-                <td className="whitespace-nowrap text-sm">{s.remaining === 0 ? "Fully drawn" : "Unverified candidate"}</td>
+                <td className="whitespace-nowrap text-sm">{s.remaining === 0 ? "Fully drawn" : "Approved"}</td>
                 <td className="whitespace-nowrap text-sm">
                   <a className="underline" href={explorerTokenUrl(s.candidateAddress)} target="_blank" rel="noreferrer noopener">
                     Explorer

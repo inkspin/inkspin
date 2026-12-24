@@ -30,7 +30,11 @@ const csp = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Lets a second local build (e.g. an Ink-mode test build) live beside the dev server.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  // API routes read deployments/*.json at runtime.
+  outputFileTracingIncludes: { "/*": ["./deployments/**/*"] },
   turbopack: {
     rules: {
       "*.css": {

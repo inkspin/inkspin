@@ -32,7 +32,7 @@ const MODE_NOTE: Record<Mode, string> = {
   demo: "Simulated $5 spins paid with play money, stored on this device. No wallet, no signature, no real money.",
   local: "Anvil test chain on your computer with mock tokens and the real contract logic.",
   sepolia: "Ink Sepolia testnet with test assets only.",
-  ink: "Read-only token discovery. Paid spins on Ink are not active.",
+  ink: "Live on Ink mainnet. Each spin costs 5 USDC plus network gas.",
 };
 
 export function ModeChip({ mode, className = "" }: { mode: Mode; className?: string }) {
@@ -45,7 +45,7 @@ export function ModeChip({ mode, className = "" }: { mode: Mode; className?: str
 
 export function TopBar() {
   const pathname = usePathname();
-  const { mode, modes, setMode, switching } = useEdition();
+  const { mode, modes, setMode, switching, snapshot } = useEdition();
   const [sound, setSound] = useSound();
   const [theme, setTheme] = useTheme();
   const [menu, setMenu] = useState(false);
@@ -100,7 +100,7 @@ export function TopBar() {
               <rect x="1.5" y="3.5" width="13" height="10" rx="2.5" />
               <path d="M10 8.5h4.5" strokeLinecap="round" />
             </svg>
-            {mode === "demo" ? "Wallet" : MODE_LABEL[mode]}
+            {mode === "demo" ? "Wallet" : snapshot.wallet?.address ? `${snapshot.wallet.address.slice(0, 6)}…${snapshot.wallet.address.slice(-4)}` : "Connect wallet"}
           </button>
           <button type="button" className="btn btn-ghost btn-sm !min-h-11 !min-w-11 !px-0 md:hidden" aria-label="Open menu" onClick={() => setMenu(true)} data-testid="menu-button">
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -139,7 +139,7 @@ export function TopBar() {
       </Sheet>
 
       <Sheet open={wallet} onOpenChange={setWallet} title="Wallet & mode" testId="wallet-sheet">
-        <fieldset className="mt-3 grid gap-2" disabled={switching}>
+        <fieldset className={`mt-3 grid gap-2 ${modes.length < 2 ? "hidden" : ""}`} disabled={switching}>
           <legend className="eyebrow mb-1">Mode</legend>
           {modes.map((m) => (
             <label key={m} className={`flex cursor-pointer items-start gap-3 rounded-xl border-[1.5px] p-3 ${mode === m ? "border-ink bg-lilac" : "border-line"}`}>

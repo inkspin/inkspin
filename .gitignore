@@ -51,3 +51,4 @@ next-env.d.ts
 !.env.example
 /.secrets/
 /contracts/lib/
+/.next-*/

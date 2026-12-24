@@ -66,7 +66,7 @@ export function TokenPage({ slug }: { slug: string }) {
               <span className="eyebrow block">Chain</span>Ink mainnet · chain ID {INK_MAINNET_CHAIN_ID}
             </li>
             <li>
-              <span className="eyebrow block">Candidate contract</span>
+              <span className="eyebrow block">Contract</span>
               <span className="mono break-all" data-testid="token-address">
                 {slot.candidateAddress}
               </span>{" "}
@@ -74,7 +74,7 @@ export function TokenPage({ slug }: { slug: string }) {
             </li>
             <li>
               <span className="eyebrow block">Verification status</span>
-              Unverified candidate. The operator’s <code className="mono">tokens:verify</code> report must confirm deployed code, metadata, identity and transfer behaviour before this contract can be used for real rewards.
+              Approved by the operator for this edition on 24 Dec 2026. The token’s code, decimals and transfers were checked on Ink before approval. Check it yourself with the links below.
             </li>
             <li>
               <span className="eyebrow block">Look it up yourself</span>

@@ -1,0 +1,10 @@
+.secrets
+.env*
+!.env.example
+contracts/lib
+contracts/out
+contracts/cache
+contracts/broadcast
+node_modules
+test-results
+playwright-report

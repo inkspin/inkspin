@@ -1,31 +1,40 @@
 import type { Metadata } from "next";
-import { Draft, PageShell } from "@/components/PageShell";
+import { PageShell } from "@/components/PageShell";
 
-export const metadata: Metadata = { title: "Privacy (draft)" };
+export const metadata: Metadata = { title: "Privacy" };
 
 export default function Page() {
   return (
-    <PageShell eyebrow="Draft pending legal review" title="Privacy">
-      <Draft />
+    <PageShell eyebrow="Last updated 25 December 2026" title="Privacy">
       <div className="prose-ink max-w-3xl">
-        <h2>What this build collects</h2>
+        <h2>What we collect</h2>
         <ul>
-          <li><strong>No analytics or telemetry.</strong> This build sends no tracking events and loads no third-party scripts or fonts.</li>
-          <li><strong>No account.</strong> There is no sign-up, email or password.</li>
+          <li>
+            <strong>No accounts and no analytics.</strong> There is no sign-up, and the site loads no tracking or third-party scripts.
+          </li>
+          <li>
+            <strong>Your public wallet address,</strong> when you connect, to read your spins from the blockchain and to sign your spin permission.
+          </li>
+          <li>
+            <strong>Your country,</strong> worked out from your connection when you spin, only to check that spins are offered where you are. It is not stored.
+          </li>
         </ul>
+
         <h2>Stored in your browser</h2>
         <ul>
-          <li>Play-money inventory and your play-money draws (IndexedDB database <code>inkspin-play</code>).</li>
-          <li>Preferences: sound on or off, day or night theme, selected mode (localStorage).</li>
-          <li>In chain modes: which of your settled capsules you have opened, keyed by chain, contract and wallet address.</li>
+          <li>Which of your capsules you have opened, so the Inkbook can show them.</li>
+          <li>Preferences such as sound and the day or night theme.</li>
         </ul>
-        <p>You can remove all of it by starting over and clearing this site’s data in your browser.</p>
-        <h2>Chain modes</h2>
-        <p>If you connect a wallet, your public address is used in your browser to read your draws from the blockchain and to prepare transactions. Blockchain transactions are public and permanent. Requests to an RPC endpoint reveal your IP address and the addresses you query to that RPC provider.</p>
-        <h2>Sharing and exports</h2>
-        <p>Images are generated on your device. They are shared only when you choose to, and they do not include wallet identifiers.</p>
-        <h2>Hosting</h2>
-        <p>The company hosting the site can see standard request logs such as IP address and user agent. [Host, retention period, controller identity, legal bases and your rights to be completed by counsel before launch.]</p>
+        <p>Clearing this site’s data in your browser removes them. Your spins themselves live on the blockchain.</p>
+
+        <h2>The blockchain is public</h2>
+        <p>Spins, prizes and claims are Ink transactions. They are public and permanent, and linked to your wallet address.</p>
+
+        <h2>Service providers</h2>
+        <p>The site is hosted on Vercel, which sees standard request logs such as IP address and browser type. Reading Ink goes through Ink’s public RPC endpoints, which see the addresses being queried.</p>
+
+        <h2>Sharing</h2>
+        <p>Images you export are made on your device and shared only when you choose. They never include your wallet address.</p>
       </div>
     </PageShell>
   );

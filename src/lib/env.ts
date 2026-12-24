@@ -16,6 +16,10 @@ const schema = z.object({
   enableSepolia: flag,
   /** Sponsor-funded mainnet rewards. Off by default; activation also needs the preflight gate. */
   mainnetRewards: flag,
+  /** Mode a first-time visitor lands in. */
+  defaultMode: z.enum(["demo", "local", "sepolia", "ink"]).optional().or(z.literal("").transform(() => undefined)).transform((v) => v ?? "demo"),
+  /** Remove the play-money mode from this build (the public site runs the real machine only). */
+  hidePlayMoney: flag,
   walletConnectProjectId: z.string().trim().min(8).optional().or(z.literal("").transform(() => undefined)),
   supportEmail: z.string().trim().email().optional().or(z.literal("").transform(() => undefined)),
   socialX: z.string().trim().url().optional().or(z.literal("").transform(() => undefined)),
@@ -26,6 +30,8 @@ export const env = schema.parse({
   enableLocalChain: process.env.NEXT_PUBLIC_ENABLE_LOCAL_CHAIN,
   enableSepolia: process.env.NEXT_PUBLIC_ENABLE_SEPOLIA,
   mainnetRewards: process.env.NEXT_PUBLIC_MAINNET_REWARDS,
+  defaultMode: process.env.NEXT_PUBLIC_DEFAULT_MODE,
+  hidePlayMoney: process.env.NEXT_PUBLIC_HIDE_PLAY_MONEY,
   walletConnectProjectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID,
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL,
   socialX: process.env.NEXT_PUBLIC_SOCIAL_X,

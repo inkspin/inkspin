@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { ChainEngine } from "@/adapters/chain/engine";
 import { shortAddress } from "@/domain/units";
+import { env } from "@/lib/env";
 import { CopyButton } from "./CopyButton";
 import { useEdition } from "./EditionProvider";
 
@@ -57,7 +58,7 @@ export function WalletPanel() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={c.icon} alt="" width={20} height={20} className="rounded" />
                 )}
-                Connect {c.name}
+                Connect {c.name === "Injected" ? "browser wallet" : c.name}
               </button>
             ))}
           </div>
@@ -72,7 +73,7 @@ export function WalletPanel() {
                   </a>
                 </>
               ) : (
-                "Install a browser wallet, or keep playing with play money, which needs none."
+                env.hidePlayMoney ? "Install a browser wallet such as MetaMask, then reload this page." : "Install a browser wallet, or keep playing with play money, which needs none."
               )}
             </p>
           )}

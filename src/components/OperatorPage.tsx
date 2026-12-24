@@ -7,6 +7,7 @@ import { computeFundingRow, type FundingInput, fundingCsv } from "@/domain/fundi
 import { formatUnitsExact } from "@/domain/units";
 import { isInFlight } from "@/lib/collection";
 import { useEdition } from "./EditionProvider";
+import { LaunchConsole } from "./LaunchConsole";
 import { PageShell } from "./PageShell";
 import { ModeChip } from "./TopBar";
 
@@ -99,15 +100,17 @@ export function OperatorPage() {
   if (snapshot.warning) alerts.push(snapshot.warning);
   if (view.status === "halted") alerts.push("Machine is halted by a stalled randomness request. New draws are refused until it resolves.");
   if (view.status === "paused") alerts.push("New draws are paused. Claims remain open.");
-  if (rows.some((r) => !r.funded)) alerts.push("Draft worksheet shows a funding shortfall for at least one token. An edition cannot open until every reward is fully prefunded.");
+  if (mode === "demo" && rows.some((r) => !r.funded)) alerts.push("Draft worksheet shows a funding shortfall for at least one token. An edition cannot open until every reward is fully prefunded.");
 
   return (
     <PageShell
       eyebrow={`Operations · ${MODE_LABEL[mode]}`}
       title="Operator"
       aside={<ModeChip mode={mode} className="lg:hidden" />}
-      intro="A read-only view of operations built from the same state the machine uses. This page grants no authority: privileged actions need the on-chain role, and it only ever prepares unsigned transactions. No control here can choose a winner, change live odds or revoke a claim."
+      intro={mode === "demo" ? "A read-only view of operations built from the same state the machine uses. It only ever prepares unsigned transactions." : "Run the edition from here. Every transaction is signed in your own wallet; no control can choose a winner, change live odds or revoke a claim."}
     >
+      {mode !== "demo" && <LaunchConsole />}
+
       {alerts.length > 0 && (
         <ul className="mb-6 space-y-2" data-testid="operator-alerts">
           {alerts.map((a) => (
@@ -124,7 +127,7 @@ export function OperatorPage() {
         </h2>
         <dl className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div><dt className="eyebrow">Edition</dt><dd className="font-semibold">{view.name} · {view.number}</dd></div>
-          <div><dt className="eyebrow">Status</dt><dd className="font-semibold capitalize">{view.status}</dd></div>
+          <div><dt className="eyebrow">Status</dt><dd className="font-semibold">{({ draft: "Not open yet", open: "Open", complete: "Sold out", paused: "Paused", halted: "Halted", closed: "Closed", unavailable: "Unavailable" } as Record<string, string>)[view.status] ?? view.status}</dd></div>
           <div><dt className="eyebrow">Capsules left</dt><dd className="mono font-semibold">{view.totalRemaining}/{view.totalInitial}</dd></div>
           <div><dt className="eyebrow">Inventory revision</dt><dd className="mono font-semibold">{view.revision}</dd></div>
           <div><dt className="eyebrow">Pending requests</dt><dd className="mono font-semibold" data-testid="op-pending">{pending.length}</dd></div>
@@ -153,6 +156,7 @@ export function OperatorPage() {
         </div>
       </section>
 
+      {mode === "demo" && (
       <section className="mt-10" aria-labelledby="op-fund">
         <h2 id="op-fund" className="text-2xl font-bold">Funding worksheet <span className="chip ml-2 align-middle">Draft</span></h2>
         <p className="mt-1 max-w-3xl text-sm text-ink-soft">Required inventory = initial capsules × raw units per capsule. Edit the draft amount, the vault balance you expect, and an optional indicative USD price with its source. A missing price is shown as unknown, never as zero. Prices are never used to settle a draw. Randomness fees and gas are budgeted separately and are not part of these reserves.</p>
@@ -185,7 +189,9 @@ export function OperatorPage() {
           <button type="button" className="btn btn-sm" data-testid="op-csv" onClick={() => download(`inkspin-funding-draft-${view.editionId}.csv`, fundingCsv(rows), "text/csv")}>Download CSV</button>
         </div>
       </section>
+      )}
 
+      {mode === "demo" && (
       <section className="mt-10" aria-labelledby="op-econ">
         <h2 id="op-econ" className="text-2xl font-bold">Will this edition lose money?</h2>
         <p className="mt-1 max-w-3xl text-sm text-ink-soft">
@@ -215,7 +221,9 @@ export function OperatorPage() {
         )}
         <p className="mt-2 max-w-3xl text-xs text-ink-soft">Not covered by this check: gas and randomness fees, the falling market value of unsold stock, refunds or chargebacks you choose to give, tax, and licensing costs. Unsold prizes come back to the treasury when the edition closes.</p>
       </section>
+      )}
 
+      {mode === "demo" && (
       <section className="mt-10" aria-labelledby="op-tx">
         <h2 id="op-tx" className="text-2xl font-bold">Prepare an unsigned transaction</h2>
         <p className="mt-1 max-w-3xl text-sm text-ink-soft">Encodes calldata only. Nothing is signed or sent from this page. The contract enforces roles: pause and unpause need the pauser, open needs the configurator. There is no function to pick outcomes, edit prizes, reweight odds or revoke claims, so none can be prepared.</p>
@@ -239,7 +247,9 @@ export function OperatorPage() {
         {action === "fund" && <p className="mt-2 text-xs text-ink-soft">Funding pulls tokens from the sender, so the funding wallet must first approve exactly this amount to the machine. That approval is the sponsor’s, never a player’s.</p>}
         {tx && <pre className="mono mt-3 max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-xl border-[1.5px] border-line bg-card p-3 text-xs" data-testid="op-tx-out">{tx}</pre>}
       </section>
+      )}
 
+      {mode === "demo" && (
       <section className="mt-10" aria-labelledby="op-ver">
         <h2 id="op-ver" className="text-2xl font-bold">Verification findings</h2>
         <p className="mt-1 max-w-3xl text-sm text-ink-soft">Load a <code className="mono">reports/tokens-verify-*.json</code> file produced by <code className="mono">npm run tokens:verify</code>. The file is read in your browser and not uploaded. Until a current report shows every row verified and you approve it, every contract stays an unverified candidate.</p>
@@ -257,8 +267,9 @@ export function OperatorPage() {
         {report ? (
           <table className="tbl mt-3"><thead><tr><th scope="col">Token</th><th scope="col">Status</th><th scope="col">Findings</th></tr></thead>
             <tbody>{report.rows.map((r, i) => <tr key={i}><td className="font-semibold">{String(r.symbol ?? "?").slice(0, 24)}</td><td className="mono">{String(r.status ?? "unverified").slice(0, 24)}</td><td className="text-xs">{JSON.stringify(r.findings ?? "").slice(0, 240)}</td></tr>)}</tbody></table>
-        ) : <p className="mt-3 text-sm">No report loaded. All {view.slots.length} contracts are treated as <strong>unverified candidates</strong>.</p>}
+        ) : <p className="mt-3 text-sm">No report loaded. All {view.slots.length} prize tokens were approved by the operator on 24 Dec 2026.</p>}
       </section>
+      )}
     </PageShell>
   );
 }

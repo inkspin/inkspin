@@ -166,7 +166,7 @@ export function VerifyPage() {
           <li>A uniform whole number <code>index</code> is drawn with <code>0 ≤ index &lt; capsules left</code>.</li>
           <li>Walk the slots in order adding up their counts. The first slot whose running total is strictly greater than the index wins. That slot’s count drops by one.</li>
         </ol>
-        <h3>Worked local example</h3>
+        <h3>Worked example (a 200-capsule machine)</h3>
         <p>
           Fresh machine: {FIRST_PRESS.slots.reduce((a, x) => a + x.initialCount, 0)} capsules, {FIRST_PRESS.slots[0].symbol} holds indexes 0–{FIRST_PRESS.slots[0].initialCount - 1}. Suppose the first index is <code>5</code>. The running total after {FIRST_PRESS.slots[0].symbol} is {FIRST_PRESS.slots[0].initialCount}, which is greater than 5, so slot {example.first.slot + 1} ({FIRST_PRESS.slots[0].symbol}) is selected with a chance of {example.first.slotCountBefore}/{example.first.totalBefore}. Now 199 capsules remain and {FIRST_PRESS.slots[0].symbol} reads {FIRST_PRESS.slots[0].initialCount - 1}/199, {FIRST_PRESS.slots[1].symbol} {FIRST_PRESS.slots[1].initialCount}/199 and {FIRST_PRESS.slots.at(-1)!.symbol} {FIRST_PRESS.slots.at(-1)!.initialCount}/199.
         </p>

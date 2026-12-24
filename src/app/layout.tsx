@@ -20,11 +20,11 @@ const bricolage = localFont({
 export const metadata: Metadata = {
   metadataBase: env.siteUrl ? new URL(env.siteUrl) : undefined,
   title: { default: "InkSpin — Spin the machine. Collect Ink.", template: "%s · InkSpin" },
-  description: "A playable capsule machine for discovering tokens on Ink. First Press · 001: 5 tokens, 200 capsules, one Inkbook. Try it with play money, no wallet needed.",
+  description: "A capsule machine for Ink tokens. Spin for 5 USDC, crack a capsule and collect a stamp in your Inkbook.",
   applicationName: "InkSpin",
   openGraph: {
     title: "InkSpin — Spin the machine. Collect Ink.",
-    description: "5 tokens. 200 capsules. One Inkbook. Try it with play money.",
+    description: "Spin the machine. Collect Ink. 5 USDC a spin on Ink mainnet.",
     images: [{ url: "/brand/social-card.png", width: 1200, height: 630, alt: "InkSpin capsule machine" }],
     type: "website",
   },

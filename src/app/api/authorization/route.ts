@@ -16,6 +16,7 @@ export const dynamic = "force-dynamic";
  * Server-only configuration (never NEXT_PUBLIC, never committed):
  *   INKSPIN_ELIGIBILITY_SIGNER_KEY   key whose address equals the edition's eligibilitySigner
  *   INKSPIN_ALLOWED_COUNTRIES        comma-separated ISO codes; REQUIRED on mainnet (no default)
+ *   INKSPIN_ELIGIBILITY_MODE         "any" = any wallet in a permitted country (the contract still caps spins per wallet); default "list"
  * Files: deployments/<network>.json and deployments/<network>.eligible.json
  *        ({ "addresses": ["0x…"] } — the finite pre-authorised wallet list).
  *
@@ -68,15 +69,19 @@ export async function GET(req: Request) {
   let list: string[];
   try {
     dep = deploymentSchema.parse(JSON.parse(await readFile(path.join(process.cwd(), "deployments", `${network}.json`), "utf8")));
-    const raw = JSON.parse(await readFile(path.join(process.cwd(), "deployments", `${network}.eligible.json`), "utf8"));
-    list = (raw.addresses as string[]).map((a) => a.toLowerCase());
+    if (process.env.INKSPIN_ELIGIBILITY_MODE === "any") {
+      list = [];
+    } else {
+      const raw = JSON.parse(await readFile(path.join(process.cwd(), "deployments", `${network}.eligible.json`), "utf8"));
+      list = (raw.addresses as string[]).map((a) => a.toLowerCase());
+    }
   } catch {
     return deny(503, "No deployment or eligibility list is published for this network.");
   }
   if (dep.chainId !== CHAIN_IDS[network] || dep.network !== network) return deny(409, "Deployment manifest does not match this network.");
   const signer = privateKeyToAccount(key);
   if (signer.address.toLowerCase() !== dep.eligibilitySigner.toLowerCase()) return deny(503, "The configured signer is not this edition's eligibility signer.");
-  if (!list.includes(player.toLowerCase())) return deny(200, "This wallet is not on the eligibility list for this edition.");
+  if (process.env.INKSPIN_ELIGIBILITY_MODE !== "any" && !list.includes(player.toLowerCase())) return deny(200, "This wallet is not on the eligibility list for this edition.");
 
   const client = createPublicClient({ transport: http(RPC_URLS[network][0], { timeout: 8000 }) });
   if ((await client.getChainId()) !== dep.chainId) return deny(409, "RPC is on the wrong network.");

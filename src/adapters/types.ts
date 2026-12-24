@@ -72,12 +72,12 @@ export const MODE_LABEL: Record<Mode, string> = {
   demo: "Play money",
   local: "Local chain",
   sepolia: "Ink Sepolia",
-  ink: "Ink",
+  ink: "Ink mainnet",
 };
 
 export const MODE_BADGE: Record<Mode, string> = {
   demo: "Play money · No real tokens",
   local: "Local chain · Test tokens",
   sepolia: "Ink Sepolia · Test assets",
-  ink: "Ink · Read only",
+  ink: "Live on Ink"
 };

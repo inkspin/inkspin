@@ -40,7 +40,7 @@ try {
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.goto(process.env.BRAND_URL ?? "http://localhost:3000/", { timeout: 15000 });
   await page.waitForSelector('[data-testid="machine"]');
-  await page.addStyleTag({ content: "nextjs-portal{display:none!important} header{display:none!important} [data-testid=stamp-strip],[data-testid=demo-credits]{display:none!important}" });
+  await page.addStyleTag({ content: "nextjs-portal{display:none!important} header{display:none!important} [data-testid=stamp-strip],[data-testid=demo-credits],[data-testid=status-line],[data-testid=warning]{display:none!important}" });
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(out, "social-card.png") });
   console.log("wrote social-card.png");

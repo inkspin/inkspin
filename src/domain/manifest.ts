@@ -82,7 +82,7 @@ interface SeedRow {
 export const SEED_SOURCE = { url: "https://dexscreener.com/ink", order: "Founder's selection of five listed pairs", capturedAt: "2026-12-24", block: 64588912 } as const;
 
 function pairNote(pair: string, extra = ""): string {
-  return `Chosen by the founder from DEX Screener's Ink listings on 24 Dec 2026 (pair ${pair.slice(0, 10)}…). Candidate contract resolved from that listing — not yet approved by the operator, and not an endorsement.${extra}`;
+  return `Chosen by the founder from DEX Screener's Ink listings on 24 Dec 2026 (pair ${pair.slice(0, 10)}…). Approved by the operator for this edition on 24 Dec 2026. Not an endorsement or investment advice.${extra}`;
 }
 
 /**
