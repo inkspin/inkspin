@@ -4,6 +4,7 @@ import { TierMark } from "@/art/Stamp";
 import { oddsFor, tierOdds } from "@/domain/inventory";
 import { type EditionView, TIER_FINISH, TIER_LABEL, type Tier } from "@/domain/types";
 import { formatAmount } from "@/domain/units";
+import { TokenIcon } from "./TokenIcon";
 
 export function TierBadge({ tier }: { tier: Tier }) {
   return (
@@ -18,6 +19,9 @@ export function TierBadge({ tier }: { tier: Tier }) {
 
 /** Live odds from integer counts. Tier odds sum counts first; nothing is hard-coded. */
 export function OddsList({ view, compact = false }: { view: EditionView; compact?: boolean }) {
+  if (view.mode !== "demo" && view.source.kind !== "block") {
+    return <p className="mt-3 rounded-xl bg-lilac p-3 text-sm" data-testid="odds-loading">Reading the live odds from the machine on Ink…</p>;
+  }
   const total = view.totalRemaining;
   const tiers = tierOdds(view.slots);
   return (
@@ -64,6 +68,7 @@ export function OddsList({ view, compact = false }: { view: EditionView; compact
                       <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
                         <TierMark tier={s.tier} x={8} y={8} s={6} fill={TIER_COLOR[s.tier]} />
                       </svg>
+                      <TokenIcon slug={s.slug} symbol={s.symbol} size={22} />
                       {s.symbol}
                     </Link>
                     {!compact && <div className="text-xs text-ink-soft">{s.name}</div>}

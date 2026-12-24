@@ -1,0 +1,75 @@
+{
+  "chainId": 57073,
+  "network": "ink",
+  "machine": "0x091e7820d7EDf4dea5a945d5889048D51f589d5F",
+  "provider": "0xc01185Bb43c148E04cd67cfd7225c1c51dBd1733",
+  "providerIsMock": false,
+  "providerKind": "inkspin-commit-reveal-v1",
+  "eligibilitySigner": "0x40D4A0C9526e50E5FcA7E1AFc91BC7A44bdEBd4A",
+  "deploymentBlock": "64592348",
+  "bytecodeHashes": {
+    "machine": "0x423f5679897aa13c571f820a8b9fc1daeab7bd8300f1806dced0a9ff81844104",
+    "provider": "0x07c4e0192436680625852ed50ffbd7087126831141dd33a5596e3e14bd221e43"
+  },
+  "abiVersion": "1",
+  "editionId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "campaignId": "first-press-starter-002-ink",
+  "configHash": "0xbc1369da896126e5ab1677b6e555eaebb0a1c76d9f562b54414241ab75e1382e",
+  "perWalletLimit": 3,
+  "closesAt": 1799904988,
+  "requestTimeout": 3600,
+  "entry": {
+    "token": "0x2D270e6886d130D724215A266106e6832161EAEd",
+    "price": "5000000",
+    "decimals": 6,
+    "symbol": "USDC"
+  },
+  "tokens": [
+    {
+      "slug": "hkt-8258",
+      "symbol": "HKT",
+      "address": "0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+      "decimals": 18,
+      "amountPerCapsule": "656000000000000000000",
+      "initialCount": 3,
+      "mock": false
+    },
+    {
+      "slug": "sentry-46b8",
+      "symbol": "SENTRY",
+      "address": "0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+      "decimals": 18,
+      "amountPerCapsule": "733000000000000000000",
+      "initialCount": 3,
+      "mock": false
+    },
+    {
+      "slug": "beast-194a",
+      "symbol": "BEAST",
+      "address": "0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a",
+      "decimals": 18,
+      "amountPerCapsule": "1770000000000000000000",
+      "initialCount": 2,
+      "mock": false
+    },
+    {
+      "slug": "wired-006c",
+      "symbol": "WIRED",
+      "address": "0xc7d264d906b488ef6660005af5450c979f58006c",
+      "decimals": 18,
+      "amountPerCapsule": "558000000000000",
+      "initialCount": 1,
+      "mock": false
+    },
+    {
+      "slug": "quotron-2012",
+      "symbol": "QUOTRON",
+      "address": "0xfe858a0dd13db45cc11e89902b44e139865e2012",
+      "decimals": 18,
+      "amountPerCapsule": "1110000000000000",
+      "initialCount": 1,
+      "mock": false
+    }
+  ],
+  "createdAt": "2026-12-24T05:41:10.483439+00:00"
+}

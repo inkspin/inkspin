@@ -12,6 +12,7 @@ import { useEdition } from "./EditionProvider";
 import { TierBadge } from "./OddsList";
 import { PageShell } from "./PageShell";
 import { ModeChip } from "./TopBar";
+import { TokenIcon } from "./TokenIcon";
 
 export function TokenPage({ slug }: { slug: string }) {
   const { snapshot, mode } = useEdition();
@@ -19,6 +20,7 @@ export function TokenPage({ slug }: { slug: string }) {
   const slot = view.slots.find((s) => s.slug === slug);
   if (!slot) return null;
   const got = collectionOf(draws).get(slug);
+  const loaded = view.mode === "demo" || view.source.kind === "block";
   const odds = oddsFor(slot.remaining, view.totalRemaining);
   const history = draws.filter((d) => d.slug === slug && isRevealed(d));
 
@@ -31,6 +33,10 @@ export function TokenPage({ slug }: { slug: string }) {
             “{slot.stamp.title}” — {slot.stamp.depicts}
           </p>
           <p className="mt-1 text-center text-sm font-semibold">{got ? `In your Inkbook ×${got.count}` : "Not in your Inkbook yet"}</p>
+          <div className="mt-3 flex items-center justify-center gap-2 text-sm text-ink-soft">
+            <TokenIcon slug={slot.slug} symbol={slot.symbol} size={36} />
+            <span>{slot.name}</span>
+          </div>
         </div>
         <div>
           <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -44,18 +50,18 @@ export function TokenPage({ slug }: { slug: string }) {
             <div>
               <dt className="eyebrow">Capsules left</dt>
               <dd className="mono mt-1 font-semibold">
-                {slot.remaining}/{slot.initialCount}
+                {loaded ? `${slot.remaining}/${slot.initialCount}` : "…"}
               </dd>
             </div>
             <div>
               <dt className="eyebrow">Next-pull chance</dt>
               <dd className="mono mt-1 font-semibold" data-testid="token-odds">
-                {odds.depleted ? "Fully drawn" : `${odds.fraction} · ${odds.percent}`}
+                {!loaded ? "…" : odds.depleted ? "Fully drawn" : `${odds.fraction} · ${odds.percent}`}
               </dd>
             </div>
             <div>
               <dt className="eyebrow">Per capsule</dt>
-              <dd className="mono mt-1 font-semibold">{formatAmount(slot.amount, slot.decimals, slot.symbol)}</dd>
+              <dd className="mono mt-1 font-semibold">{loaded ? formatAmount(slot.amount, slot.decimals, slot.symbol) : "…"}</dd>
               {mode === "demo" && <dd className="text-xs text-ink-soft">Simulated · no value</dd>}
             </div>
           </dl>

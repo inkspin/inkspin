@@ -9,6 +9,7 @@ import { useEdition } from "./EditionProvider";
 import { TierBadge } from "./OddsList";
 import { PageShell } from "./PageShell";
 import { ModeChip } from "./TopBar";
+import { TokenIcon } from "./TokenIcon";
 
 const PAGE = 20;
 
@@ -116,6 +117,7 @@ export function ActivityPage() {
                       </Link>
                     </td>
                     <td className="font-semibold">
+                      <TokenIcon slug={s.slug} symbol={s.symbol} size={20} className="mr-1.5 align-middle" />
                       {s.symbol}
                       {(d.pullNumber ?? 1) > 1 && <span className="mono ml-1 text-xs text-ink-soft">×{d.pullNumber}</span>}
                     </td>

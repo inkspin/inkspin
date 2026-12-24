@@ -10,6 +10,7 @@ import { inkSpinEntropyAbi, inkSpinMachineAbi, mockErc20Abi } from "@/lib/chain/
 import seedLedger from "../../deployments/ink.ledger.json";
 import { useEdition } from "./EditionProvider";
 import { WalletPanel } from "./WalletPanel";
+import { TokenIcon } from "./TokenIcon";
 
 /**
  * Launch console: everything the operator needs to take an edition live, signed in the
@@ -494,7 +495,10 @@ export function LaunchConsole() {
                     {plan.slots.map((p) => (
                       <tr key={p.token}>
                         <th scope="row" className="pl-2 text-left font-semibold">
-                          {p.symbol}
+                          <span className="inline-flex items-center gap-2">
+                            <TokenIcon slug={`${p.symbol.toLowerCase()}-${p.token.slice(-4).toLowerCase()}`} symbol={p.symbol} size={20} />
+                            {p.symbol}
+                          </span>
                         </th>
                         <td className="num">{p.count}</td>
                         <td className="num">{formatUnitsExact(BigInt(p.amountPerCapsule), p.decimals)}</td>
@@ -568,7 +572,10 @@ export function LaunchConsole() {
                   return (
                     <tr key={r.token} data-symbol={r.symbol}>
                       <th scope="row" className="pl-2 text-left font-semibold">
-                        {r.symbol}
+                        <span className="inline-flex items-center gap-2">
+                          <TokenIcon slug={`${r.symbol.toLowerCase()}-${r.token.slice(-4).toLowerCase()}`} symbol={r.symbol} size={20} />
+                          {r.symbol}
+                        </span>
                       </th>
                       <td className="num">{formatUnitsExact(r.need, r.decimals)}</td>
                       <td className="num">{formatUnitsExact(r.inMachine, r.decimals)}</td>

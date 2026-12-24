@@ -7,6 +7,7 @@ import { serialLabel } from "@/domain/units";
 import { collectionOf, isRevealed } from "@/lib/collection";
 import { useEdition } from "./EditionProvider";
 import { TierBadge } from "./OddsList";
+import { TokenIcon } from "./TokenIcon";
 
 const STEPS: [string, string][] = [
   ["Turn the dial", "The machine picks one of the capsules that are left. Every remaining capsule is equally likely, and the odds are always on show."],
@@ -45,9 +46,12 @@ export function HomeBelow() {
                     <li key={s.slug}>
                       <Link href={`/token/${s.slug}`} className="block rounded-lg p-1 hover:bg-lilac" aria-label={`${s.symbol} details, ${s.remaining} of ${s.initialCount} capsules left`}>
                         <Stamp index={s.index} tier={s.tier} symbol={s.symbol} bare locked={!collection.has(s.slug)} className="mx-auto h-auto w-full max-w-[84px]" />
-                        <div className="mt-1 text-center text-sm font-semibold leading-tight">{s.symbol}</div>
+                        <div className="mt-1 flex items-center justify-center gap-1 text-sm font-semibold leading-tight">
+                          <TokenIcon slug={s.slug} symbol={s.symbol} size={16} />
+                          {s.symbol}
+                        </div>
                         <div className="mono text-center text-[0.7rem] text-ink-soft">
-                          {s.remaining}/{s.initialCount} left
+                          {view.mode === "demo" || view.source.kind === "block" ? `${s.remaining}/${s.initialCount} left` : "…"}
                         </div>
                       </Link>
                     </li>
@@ -81,7 +85,10 @@ export function HomeBelow() {
                   <Link href={`/draw/${encodeURIComponent(d.id)}`} className="card flex items-center gap-3 p-2 pr-4 hover:border-ink">
                     <Stamp index={s.index} tier={s.tier} symbol={s.symbol} bare className="h-auto w-12" />
                     <span>
-                      <span className="block font-semibold">{s.symbol}</span>
+                      <span className="flex items-center gap-1.5 font-semibold">
+                        <TokenIcon slug={s.slug} symbol={s.symbol} size={18} />
+                        {s.symbol}
+                      </span>
                       <span className="mono block text-xs text-ink-soft">N°{serialLabel(d.serial ?? 0, view.totalInitial)}</span>
                     </span>
                   </Link>

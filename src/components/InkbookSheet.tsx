@@ -12,6 +12,7 @@ import { TierBadge } from "./OddsList";
 import { PageShell } from "./PageShell";
 import { Sheet } from "./Sheet";
 import { ModeChip } from "./TopBar";
+import { TokenIcon } from "./TokenIcon";
 
 type Filter = "all" | "collected" | "missing";
 
@@ -166,7 +167,10 @@ export function InkbookSheet() {
               <dl className="mt-3 grid grid-cols-2 gap-2">
                 <div>
                   <dt className="eyebrow">Token</dt>
-                  <dd className="font-semibold">{detail.name}</dd>
+                  <dd className="flex items-center gap-1.5 font-semibold">
+                    <TokenIcon slug={detail.slug} symbol={detail.symbol} size={18} />
+                    {detail.name}
+                  </dd>
                 </div>
                 <div>
                   <dt className="eyebrow">Pulled</dt>

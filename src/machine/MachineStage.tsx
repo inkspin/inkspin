@@ -29,6 +29,8 @@ export interface MachineStageProps {
   /** Serial printed on the ticket once a capsule has been opened. */
   ticketSerial?: number;
   editionNumber: string;
+  /** The machine has not been read yet: show blank counters, never a guessed number. */
+  loading?: boolean;
   onSpin: () => void;
   onOpenCapsule: () => void;
   onDropDone: () => void;
@@ -119,12 +121,13 @@ function MachineStageImpl({
   reducedMotion,
   ticketSerial,
   editionNumber,
+  loading = false,
   onSpin,
   onOpenCapsule,
   onDropDone,
   className,
 }: MachineStageProps) {
-  const population = hopperPopulation(remaining, initial, FAR_FULL + NEAR_FULL);
+  const population = loading ? FAR_FULL + NEAR_FULL : hopperPopulation(remaining, initial, FAR_FULL + NEAR_FULL);
   const farCount = Math.round((population * FAR_FULL) / (FAR_FULL + NEAR_FULL));
   const nearCount = population - farCount;
 
@@ -462,7 +465,7 @@ function MachineStageImpl({
           FIRST PRESS
         </text>
         <text x={240} y={357} textAnchor="middle" fontSize={8} letterSpacing={1} fill="#1A1033" opacity={0.8} fontFamily="var(--font-mono), ui-monospace, monospace">
-          ED.{editionNumber} · {initial} CAPS
+          ED.{editionNumber}{loading ? "" : ` · ${initial} CAPS`}
         </text>
       </g>
 
@@ -470,7 +473,13 @@ function MachineStageImpl({
       <g aria-hidden="true">
         <rect x={310} y={326} width={100} height={40} rx={7} fill="#120A26" stroke="url(#mc-chrome)" strokeWidth={3} />
         <g clipPath="url(#mc-count-clip)">
-          {digits.map((d, i) => (
+          {loading
+            ? [0, 1, 2].map((i) => (
+                <text key={i} x={329 + i * 22} y={354} textAnchor="middle" fontSize={24} fontWeight={700} fill="#F5F2FF" opacity={0.5} fontFamily="var(--font-mono), ui-monospace, monospace">
+                  –
+                </text>
+              ))
+            : digits.map((d, i) => (
             <g key={i} transform={`translate(${329 + i * 22} 0)`}>
               <g className="mc-digit" style={{ transform: `translateY(${-d * 30}px)` }}>
                 {Array.from({ length: 10 }, (_, n) => (

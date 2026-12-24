@@ -11,6 +11,7 @@ import { oddsFor } from "@/domain/inventory";
 import { type DrawReceipt, type SlotView, TIER_FINISH, TIER_LABEL } from "@/domain/types";
 import { formatAmount, serialLabel } from "@/domain/units";
 import { playStamp } from "@/lib/sound";
+import { TokenIcon } from "@/components/TokenIcon";
 
 /**
  * Opens a capsule: the shell halves part along the seam, a wet drop lands on a ticket and
@@ -110,7 +111,8 @@ export function CapsuleReveal({
             <span className={`chip ${demo ? "chip-demo" : "chip-test"}`}>{MODE_BADGE[receipt.mode]}</span>
           </div>
 
-          <h2 className="mt-3 text-center text-3xl font-extrabold leading-none">
+          <h2 className="mt-3 flex items-center justify-center gap-2 text-center text-3xl font-extrabold leading-none">
+            <TokenIcon slug={slot.slug} symbol={slot.symbol} size={30} />
             {slot.symbol}
             {slot.name.toLowerCase() !== slot.symbol.toLowerCase() && <span className="ml-2 align-middle font-sans text-base font-medium text-ink-soft">{slot.name}</span>}
           </h2>

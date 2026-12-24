@@ -6,6 +6,7 @@ import { useEdition } from "./EditionProvider";
 import { OddsList } from "./OddsList";
 import { PageShell } from "./PageShell";
 import { ModeChip } from "./TopBar";
+import { TokenIcon } from "./TokenIcon";
 
 export function OddsPage() {
   const { snapshot, mode } = useEdition();
@@ -46,7 +47,10 @@ export function OddsPage() {
             {view.slots.map((s) => (
               <tr key={s.slug}>
                 <th scope="row" className="pl-2 text-left font-semibold">
-                  {s.symbol}
+                  <span className="inline-flex items-center gap-2">
+                    <TokenIcon slug={s.slug} symbol={s.symbol} size={22} />
+                    {s.symbol}
+                  </span>
                 </th>
                 <td className="mono text-xs" title={s.candidateAddress}>
                   <span className="hidden md:inline">{s.candidateAddress}</span>

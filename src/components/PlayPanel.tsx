@@ -152,6 +152,7 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
   const capsuleColor = CAPSULE_COLORS[hashString(active?.id ?? "x") % CAPSULE_COLORS.length];
   const complete = view.status === "complete";
   const demo = mode === "demo";
+  const loaded = demo || view.source.kind === "block";
 
   let cta: ReactNode;
   if (phase === "tray") {
@@ -206,6 +207,7 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
             phase={phase}
             remaining={view.totalRemaining}
             initial={view.totalInitial}
+            loading={!loaded}
             capsuleColor={capsuleColor}
             canSpin={canSpin}
             reducedMotion={reducedMotion}
@@ -219,7 +221,13 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
 
         <div className="pb-2 md:col-start-1 md:row-start-2 md:self-start md:pt-6">
           <p className="mono mb-3 text-center text-sm md:text-left" data-testid="remaining">
-            <strong className="text-base">{view.totalRemaining}</strong> of {view.totalInitial} capsules left
+            {loaded ? (
+              <>
+                <strong className="text-base">{view.totalRemaining}</strong> of {view.totalInitial} capsules left
+              </>
+            ) : (
+              "Reading the machine on Ink…"
+            )}
             {view.source.kind === "block" ? ` · block ${view.source.number}` : ""}
             {view.demoCredits !== undefined && (
               <span data-testid="demo-credits">
