@@ -1,0 +1,47 @@
+{
+  "_comment": "DRY RUN ONLY on a local fork. Placeholder role addresses. Never broadcast this file.",
+  "editionId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "provider": "entropy",
+  "entropy": {
+    "chainHead": "0x64f4c420f895d95922b4489038982301005302ba74360ed757e8741154d47498",
+    "chainLength": 256,
+    "fee": "0",
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  },
+  "eligibilitySigner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "perWalletLimit": 10,
+  "closesAt": 1801353600,
+  "requestTimeout": 3600,
+  "configurator": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "pauser": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "treasurer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "entryToken": "0x2D270e6886d130D724215A266106e6832161EAEd",
+  "entryPrice": "5000000",
+  "slots": [
+    {
+      "token": "0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+      "amountPerCapsule": "650000000000000000000",
+      "initialCount": 60
+    },
+    {
+      "token": "0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+      "amountPerCapsule": "750000000000000000000",
+      "initialCount": 60
+    },
+    {
+      "token": "0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a",
+      "amountPerCapsule": "1750000000000000000000",
+      "initialCount": 45
+    },
+    {
+      "token": "0xc7d264d906b488ef6660005af5450c979f58006c",
+      "amountPerCapsule": "600000000000000",
+      "initialCount": 25
+    },
+    {
+      "token": "0xfe858a0dd13db45cc11e89902b44e139865e2012",
+      "amountPerCapsule": "1100000000000000",
+      "initialCount": 10
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "inkspin-dev", "runtimeExecutable": "/Users/vishalsharma/.local/node24/bin/npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+  ]
+}

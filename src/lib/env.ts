@@ -1,0 +1,35 @@
+import { z } from "zod";
+
+/**
+ * Validated public environment. Only NEXT_PUBLIC_* values may be read here: this module is
+ * bundled into the browser. Server-only secrets live in src/lib/server-env.ts.
+ * Each variable is referenced literally so Next.js can inline it at build time.
+ */
+
+const flag = z
+  .enum(["0", "1", "true", "false", ""])
+  .optional()
+  .transform((v) => v === "1" || v === "true");
+
+const schema = z.object({
+  enableLocalChain: flag,
+  enableSepolia: flag,
+  /** Sponsor-funded mainnet rewards. Off by default; activation also needs the preflight gate. */
+  mainnetRewards: flag,
+  walletConnectProjectId: z.string().trim().min(8).optional().or(z.literal("").transform(() => undefined)),
+  supportEmail: z.string().trim().email().optional().or(z.literal("").transform(() => undefined)),
+  socialX: z.string().trim().url().optional().or(z.literal("").transform(() => undefined)),
+  siteUrl: z.string().trim().url().optional().or(z.literal("").transform(() => undefined)),
+});
+
+export const env = schema.parse({
+  enableLocalChain: process.env.NEXT_PUBLIC_ENABLE_LOCAL_CHAIN,
+  enableSepolia: process.env.NEXT_PUBLIC_ENABLE_SEPOLIA,
+  mainnetRewards: process.env.NEXT_PUBLIC_MAINNET_REWARDS,
+  walletConnectProjectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID,
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL,
+  socialX: process.env.NEXT_PUBLIC_SOCIAL_X,
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+});
+
+export type PublicEnv = typeof env;

@@ -1,0 +1,18 @@
+{
+  "_comment": "EXAMPLE ONLY. Placeholder addresses; replace every value. amountPerCapsule and entryPrice are decimal strings in token base units (5000000 = 5 units of a 6-decimals token). For a free edition set entryToken to the zero address and entryPrice to \"0\". closesAt is a unix timestamp. requestTimeout is seconds (60..2592000). provider is either the address of a deployed randomness adapter, or the string \"entropy\" to deploy the in-house InkSpinEntropy from the entropy block (see example.entropy.json).",
+  "editionId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "provider": "0x0000000000000000000000000000000000000001",
+  "eligibilitySigner": "0x0000000000000000000000000000000000000002",
+  "perWalletLimit": 1,
+  "closesAt": 4102444800,
+  "requestTimeout": 3600,
+  "configurator": "0x0000000000000000000000000000000000000003",
+  "pauser": "0x0000000000000000000000000000000000000004",
+  "treasurer": "0x0000000000000000000000000000000000000005",
+  "entryToken": "0x0000000000000000000000000000000000000012",
+  "entryPrice": "5000000",
+  "slots": [
+    { "token": "0x0000000000000000000000000000000000000011", "amountPerCapsule": "100000000000000000000", "initialCount": 22 },
+    { "token": "0x0000000000000000000000000000000000000012", "amountPerCapsule": "5000000", "initialCount": 5 }
+  ]
+}

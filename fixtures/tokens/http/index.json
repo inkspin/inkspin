@@ -1,0 +1,227 @@
+{
+  "synthetic": false,
+  "capturedAt": "2026-12-24T04:59:39.470Z",
+  "note": "Real provider responses captured by tokens:refresh / tokens:verify --save-fixtures, trimmed to the fields the parsers read. Values are unmodified.",
+  "entries": {
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=1&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-a5d526aa5d7e.json",
+      "fetchedAt": "2026-12-24T04:45:42.545Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=2&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-c754fa6e25c6.json",
+      "fetchedAt": "2026-12-24T04:45:49.000Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=3&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-5b0576125571.json",
+      "fetchedAt": "2026-12-24T04:45:55.534Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=4&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-e648deb133e2.json",
+      "fetchedAt": "2026-12-24T04:46:02.053Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=5&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-d9e8b75fc625.json",
+      "fetchedAt": "2026-12-24T04:46:08.629Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=6&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-e631a950a2fb.json",
+      "fetchedAt": "2026-12-24T04:46:15.027Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22": {
+      "file": "api.dexscreener.com-d083fce16e66.json",
+      "fetchedAt": "2026-12-24T04:07:54.692Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x0606fc632ee812ba970af72f8489baaa443c4b98": {
+      "file": "api.dexscreener.com-ac8a4cd19b87.json",
+      "fetchedAt": "2026-12-24T04:47:50.628Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a": {
+      "file": "api.dexscreener.com-834694c7a638.json",
+      "fetchedAt": "2026-12-24T04:47:46.236Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x62c99fac20b33b5423fdf9226179e973a8353e36": {
+      "file": "api.dexscreener.com-168fc4442e54.json",
+      "fetchedAt": "2026-12-24T04:48:12.619Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38": {
+      "file": "api.dexscreener.com-ecedb82011b5.json",
+      "fetchedAt": "2026-12-24T04:07:58.653Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xebadb0ec09651afc67db9038393fc7d3fcba9668": {
+      "file": "api.dexscreener.com-836a80a91555.json",
+      "fetchedAt": "2026-12-24T04:48:17.005Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x2478725cd920133ab3d52c81c3143a4353877c68": {
+      "file": "api.dexscreener.com-6134e260725a.json",
+      "fetchedAt": "2026-12-24T04:47:45.116Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x48041f42f403dbb5def3da39f03f444fdf89c3b2": {
+      "file": "api.dexscreener.com-f24ceb3bdca0.json",
+      "fetchedAt": "2026-12-24T04:48:02.757Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xcf010ba185fd6ee6027b141e2c32614d673f8258": {
+      "file": "api.dexscreener.com-85a80ca64019.json",
+      "fetchedAt": "2026-12-24T04:47:41.874Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x33fff28d963ecd1af7bfcffd271b688a137d46b8": {
+      "file": "api.dexscreener.com-0733323658dc.json",
+      "fetchedAt": "2026-12-24T04:47:44.070Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x2d270e6886d130d724215a266106e6832161eaed": {
+      "file": "api.dexscreener.com-b5aa11c37fc0.json",
+      "fetchedAt": "2026-12-24T04:47:52.836Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x0200c29006150606b650577bbe7b6248f58470c1": {
+      "file": "api.dexscreener.com-365556090d26.json",
+      "fetchedAt": "2026-12-24T04:47:53.927Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x4200000000000000000000000000000000000006": {
+      "file": "api.dexscreener.com-f9ff98a025b2.json",
+      "fetchedAt": "2026-12-24T04:47:54.820Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98": {
+      "file": "api.dexscreener.com-78212425ad1f.json",
+      "fetchedAt": "2026-12-24T04:47:56.102Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x957a31cd31d606bea442fbd3f789d8e38dabf2d8": {
+      "file": "api.dexscreener.com-08555c2b044a.json",
+      "fetchedAt": "2026-12-24T04:47:59.457Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xe343167631d89b6ffc58b88d6b7fb0228795491d": {
+      "file": "api.dexscreener.com-1adb01fe8e7e.json",
+      "fetchedAt": "2026-12-24T04:47:57.306Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x53d3c6e921b114ab2abab25989154d9e8b87557a": {
+      "file": "api.dexscreener.com-8e3042ac1333.json",
+      "fetchedAt": "2026-12-24T04:47:58.315Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x5b4a505c5cd2122c7baafb98d36506ab067e8e50": {
+      "file": "api.dexscreener.com-6db5e020ad56.json",
+      "fetchedAt": "2026-12-24T04:48:00.527Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x5e83005af5d13d1b90a427c9a33eb0451f7cdcb6": {
+      "file": "api.dexscreener.com-86546e77c38c.json",
+      "fetchedAt": "2026-12-24T04:47:49.522Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xc7d264d906b488ef6660005af5450c979f58006c": {
+      "file": "api.dexscreener.com-c76145fa166a.json",
+      "fetchedAt": "2026-12-24T04:47:47.396Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x7747667409567632a95a3b09f860966d0ed6b92e": {
+      "file": "api.dexscreener.com-051d4f7ada65.json",
+      "fetchedAt": "2026-12-24T04:47:42.930Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x079639b8160cd3d4af1226cb7dd4b984f39b7cb7": {
+      "file": "api.dexscreener.com-c4803fae98e2.json",
+      "fetchedAt": "2026-12-24T04:48:10.427Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x19749e37b56f02af5fb52b4975be4d2caf8fa758": {
+      "file": "api.dexscreener.com-384bbd3f541e.json",
+      "fetchedAt": "2026-12-24T04:48:03.822Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x2c01dcb5bf722eb5f0eccac1924e84f8fb003824": {
+      "file": "api.dexscreener.com-5fd6b93eee34.json",
+      "fetchedAt": "2026-12-24T04:48:04.929Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xad09cd20e513e4d8cb78036f77ab9afde8555929": {
+      "file": "api.dexscreener.com-86b47ee31fcf.json",
+      "fetchedAt": "2026-12-24T04:48:06.177Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xe7e553cd128f0011777323a0b44a7b96ea1cb540": {
+      "file": "api.dexscreener.com-932c5003f494.json",
+      "fetchedAt": "2026-12-24T04:48:07.190Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x78efb694fe7707ee711380e849890e2bcc64d64d": {
+      "file": "api.dexscreener.com-d05c9c0b0257.json",
+      "fetchedAt": "2026-12-24T04:48:08.248Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x83018ce7a8549bb7a4fa80e9acaafd282e4693fa": {
+      "file": "api.dexscreener.com-1a1613428489.json",
+      "fetchedAt": "2026-12-24T04:48:09.342Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x93bee34ba77eae7fec44c12d22691a3a3fb1f3b6": {
+      "file": "api.dexscreener.com-c8aaf497d68b.json",
+      "fetchedAt": "2026-12-24T04:48:01.639Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xfe858a0dd13db45cc11e89902b44e139865e2012": {
+      "file": "api.dexscreener.com-5c2401051234.json",
+      "fetchedAt": "2026-12-24T04:47:51.754Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xd2041d0186daa6d7f0452b53e2b0fc4f3daaa857": {
+      "file": "api.dexscreener.com-d0666bbb6fe9.json",
+      "fetchedAt": "2026-12-24T04:48:11.504Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x3cb52df6c7e75943f00f413f768c8a7c5875bf3f": {
+      "file": "api.dexscreener.com-dd06f560e4a9.json",
+      "fetchedAt": "2026-12-24T04:48:13.722Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x2e95c65e87b4d1dbc48ab0f640f043e3791c1886": {
+      "file": "api.dexscreener.com-02f2104e1900.json",
+      "fetchedAt": "2026-12-24T04:48:14.851Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0xf257a83124d3c874900b1d55f5a0a06b65986b68": {
+      "file": "api.dexscreener.com-2b3a74ebe8f4.json",
+      "fetchedAt": "2026-12-24T04:48:15.920Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98": {
+      "file": "api.geckoterminal.com-dde163699ef6.json",
+      "fetchedAt": "2026-12-24T04:13:14.281Z"
+    },
+    "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98": {
+      "file": "api.dexscreener.com-e9e069fd7d83.json",
+      "fetchedAt": "2026-12-24T04:13:15.090Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools/0x677d2a3036c46a2693ac0c564b2d4777d70aec8b42a2543590c38b5c1a5a423b?include=base_token%2Cquote_token": {
+      "file": "api.geckoterminal.com-cd4b7be900b7.json",
+      "fetchedAt": "2026-12-24T04:59:39.059Z"
+    },
+    "https://developers.circle.com/stablecoins/usdc-contract-addresses.md": {
+      "file": "developers.circle.com-2d4024e4a353.txt",
+      "fetchedAt": "2026-12-24T04:59:39.203Z"
+    },
+    "https://docs.inkonchain.com/useful-information/ink-contracts": {
+      "file": "docs.inkonchain.com-95a52e219465.txt",
+      "fetchedAt": "2026-12-24T04:59:39.470Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=7&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-ddfb14e126b6.json",
+      "fetchedAt": "2026-12-24T04:46:21.622Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=8&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-92483a4e3ebc.json",
+      "fetchedAt": "2026-12-24T04:46:58.240Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=9&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-295184498fcb.json",
+      "fetchedAt": "2026-12-24T04:47:04.697Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/pools?page=10&include=base_token%2Cquote_token%2Cdex&sort=h24_volume_usd_desc": {
+      "file": "api.geckoterminal.com-5c7f3117f2b9.json",
+      "fetchedAt": "2026-12-24T04:47:41.460Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x7747667409567632a95a3b09f860966d0ed6b92e%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0xc7d264d906b488ef6660005af5450c979f58006c%2C0x1d6a5f9e7f00f89b764262a776fcf27159a6a0cc%2C0x5e83005af5d13d1b90a427c9a33eb0451f7cdcb6%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xfe858a0dd13db45cc11e89902b44e139865e2012%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98": {
+      "file": "api.geckoterminal.com-eb6f235a7953.json",
+      "fetchedAt": "2026-12-24T04:44:23.815Z"
+    },
+    "https://api.dexscreener.com/tokens/v1/ink/0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x7747667409567632a95a3b09f860966d0ed6b92e,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2478725cd920133ab3d52c81c3143a4353877c68,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0xc7d264d906b488ef6660005af5450c979f58006c,0x1d6a5f9e7f00f89b764262a776fcf27159a6a0cc,0x5e83005af5d13d1b90a427c9a33eb0451f7cdcb6,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xfe858a0dd13db45cc11e89902b44e139865e2012,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98": {
+      "file": "api.dexscreener.com-f0ff354fc676.json",
+      "fetchedAt": "2026-12-24T04:44:24.249Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x1d6a5f9e7f00f89b764262a776fcf27159a6a0cc": {
+      "file": "api.dexscreener.com-f8ad825203d0.json",
+      "fetchedAt": "2026-12-24T04:47:48.450Z"
+    },
+    "https://api.dexscreener.com/token-pairs/v1/ink/0x9ea7eecd0cddcdd0d287cd37f6c6ad6e320d9c9d": {
+      "file": "api.dexscreener.com-c6abffca2811.json",
+      "fetchedAt": "2026-12-24T04:48:18.149Z"
+    },
+    "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0xc7d264d906b488ef6660005af5450c979f58006c%2C0xfe858a0dd13db45cc11e89902b44e139865e2012": {
+      "file": "api.geckoterminal.com-f3609ecf7c0f.json",
+      "fetchedAt": "2026-12-24T04:59:32.750Z"
+    },
+    "https://api.dexscreener.com/tokens/v1/ink/0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0xc7d264d906b488ef6660005af5450c979f58006c,0xfe858a0dd13db45cc11e89902b44e139865e2012": {
+      "file": "api.dexscreener.com-35cc251f73a0.json",
+      "fetchedAt": "2026-12-24T04:59:33.646Z"
+    }
+  }
+}

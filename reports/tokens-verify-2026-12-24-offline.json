@@ -1,0 +1,2224 @@
+{
+  "kind": "inkspin.tokens-verify",
+  "version": 1,
+  "generatedAt": "2026-12-24T04:19:47.408Z",
+  "mode": "offline",
+  "fixtures": {
+    "capturedAt": "2026-12-24T04:19:40.118Z",
+    "note": "Real provider responses captured by tokens:refresh / tokens:verify --save-fixtures, trimmed to the fields the parsers read. Values are unmodified."
+  },
+  "chainId": 57073,
+  "seedEdition": "first-press-001",
+  "rpc": {
+    "primary": "fixture of https://rpc-gel.inkonchain.com",
+    "secondary": "fixture of https://rpc-qnd.inkonchain.com"
+  },
+  "block": 64587457,
+  "forkTest": {
+    "requested": true,
+    "ran": false,
+    "note": "skipped: a fork needs the network and this run is offline"
+  },
+  "summary": {
+    "verified": 0,
+    "unverified": 14,
+    "failed": 0
+  },
+  "rows": [
+    {
+      "index": 0,
+      "slug": "purple-5f22",
+      "uiSymbol": "PURPLE",
+      "uiName": "Purple",
+      "address": "0xd642b49d10cc6e1bc1c6945725667c35e0875f22",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 45,
+        "codeHash": "0xbe8c5f891d0112ab51daf0e119c545b0ab66b6a9bc74ef418cc8adb4abe9b822",
+        "secondaryCodeHash": "0xbe8c5f891d0112ab51daf0e119c545b0ab66b6a9bc74ef418cc8adb4abe9b822"
+      },
+      "onchain": {
+        "name": {
+          "display": "Purple",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006507572706c650000000000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "PURPLE",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006505552504c450000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "999659039910240319151026027",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "eip1167-minimal",
+        "implementation": "0x8f591dc906a619002d88f7f1e2680eb92c88b1a2",
+        "implementationCodeHash": "0x7144f15bc9e2e448d694ca39aecce875ea47b17e2a61ed4403738fdeb7b3831a",
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": "0x0000000000000000000000000000000000000000",
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0x8f591dc906a619002d88f7f1e2680eb92c88b1a2",
+        "selectorHits": [
+          {
+            "signature": "mint(address,uint256)",
+            "category": "mint",
+            "selector": "0x40c10f19"
+          },
+          {
+            "signature": "enableTrading()",
+            "category": "trading-switch",
+            "selector": "0x8a8c523c"
+          },
+          {
+            "signature": "transferOwnership(address)",
+            "category": "ownership",
+            "selector": "0xf2fde38b"
+          },
+          {
+            "signature": "renounceOwnership()",
+            "category": "ownership",
+            "selector": "0x715018a6"
+          }
+        ],
+        "categories": [
+          "mint",
+          "ownership",
+          "trading-switch"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"PURPLE\", name \"Purple\", decimals 18, coingecko id purple"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"PURPLE\", name \"Purple\""
+        },
+        {
+          "source": "Project's own reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xd642b49d10cc6e1bc1c6945725667c35e0875f22",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xd642b49d10cc6e1bc1c6945725667c35e0875f22",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0xd642b49d10cc6e1bc1c6945725667c35e0875f22",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [
+        {
+          "severity": "info",
+          "code": "owner-zero",
+          "message": "owner() is the zero address (ownership appears renounced)"
+        },
+        {
+          "severity": "warn",
+          "code": "hint-trading-switch",
+          "message": "bytecode contains selector(s) suggesting \"trading-switch\" controls (heuristic; confirm in verified source and with the fork transfer test)"
+        }
+      ],
+      "residualRisks": [
+        "Bytecode selector hints (heuristic): mint, trading-switch. Names matched: mint(address,uint256), enableTrading()."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0xd642b49d10cc6e1bc1c6945725667c35e0875f22",
+        "https://scan.codex.io/ink/address/0xd642b49d10cc6e1bc1c6945725667c35e0875f22",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://explorer.inkonchain.com/address/0x8f591dc906a619002d88f7f1e2680eb92c88b1a2",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 1,
+      "slug": "anita-4b98",
+      "uiSymbol": "ANITA",
+      "uiName": "ANITA INK",
+      "address": "0x0606fc632ee812ba970af72f8489baaa443c4b98",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 45,
+        "codeHash": "0x7561262782c2e736a5432c4685310c240c73dc8c549b7ba7381ceb012c88bed6",
+        "secondaryCodeHash": "0x7561262782c2e736a5432c4685310c240c73dc8c549b7ba7381ceb012c88bed6"
+      },
+      "onchain": {
+        "name": {
+          "display": "ANITA INK",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000009414e49544120494e4b0000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "ANITA",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000005414e495441000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "999922709740540318090928505",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "eip1167-minimal",
+        "implementation": "0xa085e80814d3a208d96e495889be7b7688629c69",
+        "implementationCodeHash": "0x8c2abc453a1c251acffa28a3d4e583e5f815e6ccce2c90098779b0045b0e8868",
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": "0x0000000000000000000000000000000000000000",
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0xa085e80814d3a208d96e495889be7b7688629c69",
+        "selectorHits": [
+          {
+            "signature": "mint(address,uint256)",
+            "category": "mint",
+            "selector": "0x40c10f19"
+          },
+          {
+            "signature": "enableTrading()",
+            "category": "trading-switch",
+            "selector": "0x8a8c523c"
+          },
+          {
+            "signature": "transferOwnership(address)",
+            "category": "ownership",
+            "selector": "0xf2fde38b"
+          },
+          {
+            "signature": "renounceOwnership()",
+            "category": "ownership",
+            "selector": "0x715018a6"
+          }
+        ],
+        "categories": [
+          "mint",
+          "ownership",
+          "trading-switch"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"ANITA\", name \"ANITA INK\", decimals 18, coingecko id anita"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"ANITA\", name \"ANITA INK\""
+        },
+        {
+          "source": "Project's own reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x0606fc632ee812ba970af72f8489baaa443c4b98",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x0606fc632ee812ba970af72f8489baaa443c4b98",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0x0606fc632ee812ba970af72f8489baaa443c4b98",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [
+        {
+          "severity": "info",
+          "code": "owner-zero",
+          "message": "owner() is the zero address (ownership appears renounced)"
+        },
+        {
+          "severity": "warn",
+          "code": "hint-trading-switch",
+          "message": "bytecode contains selector(s) suggesting \"trading-switch\" controls (heuristic; confirm in verified source and with the fork transfer test)"
+        }
+      ],
+      "residualRisks": [
+        "Bytecode selector hints (heuristic): mint, trading-switch. Names matched: mint(address,uint256), enableTrading()."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0x0606fc632ee812ba970af72f8489baaa443c4b98",
+        "https://scan.codex.io/ink/address/0x0606fc632ee812ba970af72f8489baaa443c4b98",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://explorer.inkonchain.com/address/0xa085e80814d3a208d96e495889be7b7688629c69",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 2,
+      "slug": "beast-194a",
+      "uiSymbol": "BEAST",
+      "uiName": "Kraken Mascot",
+      "address": "0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 45,
+        "codeHash": "0x7561262782c2e736a5432c4685310c240c73dc8c549b7ba7381ceb012c88bed6",
+        "secondaryCodeHash": "0x7561262782c2e736a5432c4685310c240c73dc8c549b7ba7381ceb012c88bed6"
+      },
+      "onchain": {
+        "name": {
+          "display": "Kraken Mascot",
+          "encoding": "string",
+          "rawHex": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d4b72616b656e204d6173636f7400000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "BEAST",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000054245415354000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "999759116032042997229362316",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "eip1167-minimal",
+        "implementation": "0xa085e80814d3a208d96e495889be7b7688629c69",
+        "implementationCodeHash": "0x8c2abc453a1c251acffa28a3d4e583e5f815e6ccce2c90098779b0045b0e8868",
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": "0x0000000000000000000000000000000000000000",
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0xa085e80814d3a208d96e495889be7b7688629c69",
+        "selectorHits": [
+          {
+            "signature": "mint(address,uint256)",
+            "category": "mint",
+            "selector": "0x40c10f19"
+          },
+          {
+            "signature": "enableTrading()",
+            "category": "trading-switch",
+            "selector": "0x8a8c523c"
+          },
+          {
+            "signature": "transferOwnership(address)",
+            "category": "ownership",
+            "selector": "0xf2fde38b"
+          },
+          {
+            "signature": "renounceOwnership()",
+            "category": "ownership",
+            "selector": "0x715018a6"
+          }
+        ],
+        "categories": [
+          "mint",
+          "ownership",
+          "trading-switch"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"BEAST\", name \"Kraken Mascot\", decimals 18, coingecko id beast"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"BEAST\", name \"Kraken Mascot\""
+        },
+        {
+          "source": "Project's own reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [
+        {
+          "severity": "info",
+          "code": "owner-zero",
+          "message": "owner() is the zero address (ownership appears renounced)"
+        },
+        {
+          "severity": "warn",
+          "code": "hint-trading-switch",
+          "message": "bytecode contains selector(s) suggesting \"trading-switch\" controls (heuristic; confirm in verified source and with the fork transfer test)"
+        }
+      ],
+      "residualRisks": [
+        "Bytecode selector hints (heuristic): mint, trading-switch. Names matched: mint(address,uint256), enableTrading()."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a",
+        "https://scan.codex.io/ink/address/0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://explorer.inkonchain.com/address/0xa085e80814d3a208d96e495889be7b7688629c69",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 3,
+      "slug": "bert-3e36",
+      "uiSymbol": "BERT",
+      "uiName": "BERT",
+      "address": "0x62c99fac20b33b5423fdf9226179e973a8353e36",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 45,
+        "codeHash": "0x7561262782c2e736a5432c4685310c240c73dc8c549b7ba7381ceb012c88bed6",
+        "secondaryCodeHash": "0x7561262782c2e736a5432c4685310c240c73dc8c549b7ba7381ceb012c88bed6"
+      },
+      "onchain": {
+        "name": {
+          "display": "BERT",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044245525400000000000000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "BERT",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044245525400000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "1000000000126137616929176583",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "eip1167-minimal",
+        "implementation": "0xa085e80814d3a208d96e495889be7b7688629c69",
+        "implementationCodeHash": "0x8c2abc453a1c251acffa28a3d4e583e5f815e6ccce2c90098779b0045b0e8868",
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": "0x0000000000000000000000000000000000000000",
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0xa085e80814d3a208d96e495889be7b7688629c69",
+        "selectorHits": [
+          {
+            "signature": "mint(address,uint256)",
+            "category": "mint",
+            "selector": "0x40c10f19"
+          },
+          {
+            "signature": "enableTrading()",
+            "category": "trading-switch",
+            "selector": "0x8a8c523c"
+          },
+          {
+            "signature": "transferOwnership(address)",
+            "category": "ownership",
+            "selector": "0xf2fde38b"
+          },
+          {
+            "signature": "renounceOwnership()",
+            "category": "ownership",
+            "selector": "0x715018a6"
+          }
+        ],
+        "categories": [
+          "mint",
+          "ownership",
+          "trading-switch"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"BERT\", name \"BERT\", decimals 18, coingecko id bert"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"BERT\", name \"BERT\""
+        },
+        {
+          "source": "Project's own reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x62c99fac20b33b5423fdf9226179e973a8353e36",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x62c99fac20b33b5423fdf9226179e973a8353e36",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0x62c99fac20b33b5423fdf9226179e973a8353e36",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [
+        {
+          "severity": "info",
+          "code": "owner-zero",
+          "message": "owner() is the zero address (ownership appears renounced)"
+        },
+        {
+          "severity": "warn",
+          "code": "hint-trading-switch",
+          "message": "bytecode contains selector(s) suggesting \"trading-switch\" controls (heuristic; confirm in verified source and with the fork transfer test)"
+        }
+      ],
+      "residualRisks": [
+        "Bytecode selector hints (heuristic): mint, trading-switch. Names matched: mint(address,uint256), enableTrading()."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0x62c99fac20b33b5423fdf9226179e973a8353e36",
+        "https://scan.codex.io/ink/address/0x62c99fac20b33b5423fdf9226179e973a8353e36",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://explorer.inkonchain.com/address/0xa085e80814d3a208d96e495889be7b7688629c69",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 4,
+      "slug": "lewt-cd38",
+      "uiSymbol": "LEWT",
+      "uiName": "LEWT",
+      "address": "0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 3615,
+        "codeHash": "0x056ae142130ff0f201e30a5003bd0338e072573e61470036ba751da3e61b5d8a",
+        "secondaryCodeHash": "0x056ae142130ff0f201e30a5003bd0338e072573e61470036ba751da3e61b5d8a"
+      },
+      "onchain": {
+        "name": {
+          "display": "Lewt",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044c65777400000000000000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "LEWT",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044c45575400000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "972621452555061889292139361",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "none",
+        "implementation": null,
+        "implementationCodeHash": null,
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": null,
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38",
+        "selectorHits": [
+          {
+            "signature": "burnFrom(address,uint256)",
+            "category": "burn-from",
+            "selector": "0x79cc6790"
+          }
+        ],
+        "categories": [
+          "burn-from"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"LEWT\", name \"Lewt\", decimals 18"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"LEWT\", name \"Lewt\""
+        },
+        {
+          "source": "Project's own reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [],
+      "residualRisks": [
+        "Bytecode selector hints (heuristic): burn-from. Names matched: burnFrom(address,uint256)."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38",
+        "https://scan.codex.io/ink/address/0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 5,
+      "slug": "krakt-9668",
+      "uiSymbol": "KRAKT",
+      "uiName": "KRAKT",
+      "address": "0xebadb0ec09651afc67db9038393fc7d3fcba9668",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 429,
+        "codeHash": "0xb9afa54224a00772ace6c273e09685337d70a8072183dc92a3982fc1186e1ba3",
+        "secondaryCodeHash": "0xb9afa54224a00772ace6c273e09685337d70a8072183dc92a3982fc1186e1ba3"
+      },
+      "onchain": {
+        "name": {
+          "display": "Krakt",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000054b72616b74000000000000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "KRAKT",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000054b52414b54000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "1000000000000000000000000000",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "none",
+        "implementation": null,
+        "implementationCodeHash": null,
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": null,
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0xebadb0ec09651afc67db9038393fc7d3fcba9668",
+        "selectorHits": [],
+        "categories": []
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"KRAKT\", name \"Krakt\", decimals 18, coingecko id krakt"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"KRAKT\", name \"Krakt\""
+        },
+        {
+          "source": "Project's own reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xebadb0ec09651afc67db9038393fc7d3fcba9668",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xebadb0ec09651afc67db9038393fc7d3fcba9668",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0xebadb0ec09651afc67db9038393fc7d3fcba9668",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [],
+      "residualRisks": [],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0xebadb0ec09651afc67db9038393fc7d3fcba9668",
+        "https://scan.codex.io/ink/address/0xebadb0ec09651afc67db9038393fc7d3fcba9668",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 6,
+      "slug": "inkat-7c68",
+      "uiSymbol": "INKAT",
+      "uiName": "INKAT",
+      "address": "0x2478725cd920133ab3d52c81c3143a4353877c68",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 3470,
+        "codeHash": "0x92026da99d926f58fd85260b5a4ec5f2137b0bd8e2ea64bf42d150e591d8002a",
+        "secondaryCodeHash": "0x92026da99d926f58fd85260b5a4ec5f2137b0bd8e2ea64bf42d150e591d8002a"
+      },
+      "onchain": {
+        "name": {
+          "display": "inkat",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000005696e6b6174000000000000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "INKAT",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000005494e4b4154000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "991690384056406701120788999",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "none",
+        "implementation": null,
+        "implementationCodeHash": null,
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": null,
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0x2478725cd920133ab3d52c81c3143a4353877c68",
+        "selectorHits": [
+          {
+            "signature": "burnFrom(address,uint256)",
+            "category": "burn-from",
+            "selector": "0x79cc6790"
+          }
+        ],
+        "categories": [
+          "burn-from"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"INKAT\", name \"inkat\", decimals 18"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"INKAT\", name \"inkat\""
+        },
+        {
+          "source": "Project's own reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x2478725cd920133ab3d52c81c3143a4353877c68",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x2478725cd920133ab3d52c81c3143a4353877c68",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0x2478725cd920133ab3d52c81c3143a4353877c68",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [],
+      "residualRisks": [
+        "Bytecode selector hints (heuristic): burn-from. Names matched: burnFrom(address,uint256)."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0x2478725cd920133ab3d52c81c3143a4353877c68",
+        "https://scan.codex.io/ink/address/0x2478725cd920133ab3d52c81c3143a4353877c68",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 7,
+      "slug": "inku-c3b2",
+      "uiSymbol": "INKU",
+      "uiName": "Inku the Cat",
+      "address": "0x48041f42f403dbb5def3da39f03f444fdf89c3b2",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 6435,
+        "codeHash": "0xfca21c9c6e7349b3848cb190f75a49a6f928b4b6a919bea45289c3599b65eb93",
+        "secondaryCodeHash": "0xfca21c9c6e7349b3848cb190f75a49a6f928b4b6a919bea45289c3599b65eb93"
+      },
+      "onchain": {
+        "name": {
+          "display": "Inku the Cat",
+          "encoding": "string",
+          "rawHex": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c496e6b7520746865204361740000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "INKU",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000004494e4b5500000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "1000000000000000000000000000",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "none",
+        "implementation": null,
+        "implementationCodeHash": null,
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": null,
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0x48041f42f403dbb5def3da39f03f444fdf89c3b2",
+        "selectorHits": [],
+        "categories": []
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"INKU\", name \"Inku the Cat\", decimals 18, coingecko id inku-the-cat"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"INKU\", name \"Inku the Cat\""
+        },
+        {
+          "source": "GeckoTerminal reference pool (base token)",
+          "kind": "canonical",
+          "url": "https://www.geckoterminal.com/ink/pools/0x677d2a3036c46a2693ac0c564b2d4777d70aec8b42a2543590c38b5c1a5a423b",
+          "result": "match",
+          "detail": "pool base token is 0x48041f42f403dbb5def3da39f03f444fdf89c3b2 (\"Inku the Cat\"). The pool id itself is never a reward address."
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x48041f42f403dbb5def3da39f03f444fdf89c3b2",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0x48041f42f403dbb5def3da39f03f444fdf89c3b2",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [],
+      "residualRisks": [],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0x48041f42f403dbb5def3da39f03f444fdf89c3b2",
+        "https://scan.codex.io/ink/address/0x48041f42f403dbb5def3da39f03f444fdf89c3b2",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://www.geckoterminal.com/ink/pools/0x677d2a3036c46a2693ac0c564b2d4777d70aec8b42a2543590c38b5c1a5a423b"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 8,
+      "slug": "hkt-8258",
+      "uiSymbol": "HKT",
+      "uiName": "HOOKIT",
+      "address": "0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 3615,
+        "codeHash": "0xa0a9fb1ffea0a229a23fd531b381a948c4f4095975d8450dc4ab6bc47a3633df",
+        "secondaryCodeHash": "0xa0a9fb1ffea0a229a23fd531b381a948c4f4095975d8450dc4ab6bc47a3633df"
+      },
+      "onchain": {
+        "name": {
+          "display": "HOOKIT",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006484f4f4b49540000000000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "HKT",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000003484b540000000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "912490577206176173928223054",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "none",
+        "implementation": null,
+        "implementationCodeHash": null,
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": null,
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+        "selectorHits": [
+          {
+            "signature": "burnFrom(address,uint256)",
+            "category": "burn-from",
+            "selector": "0x79cc6790"
+          }
+        ],
+        "categories": [
+          "burn-from"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"HKT\", name \"HOOKIT\", decimals 18, coingecko id hookit"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"HKT\", name \"HOOKIT\""
+        },
+        {
+          "source": "Project's own reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [],
+      "residualRisks": [
+        "Bytecode selector hints (heuristic): burn-from. Names matched: burnFrom(address,uint256)."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+        "https://scan.codex.io/ink/address/0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 9,
+      "slug": "sentry-46b8",
+      "uiSymbol": "SENTRY",
+      "uiName": "SENTRY",
+      "address": "0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+      "group": "community",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 8995,
+        "codeHash": "0x0d13b87809c98ee8dc8adf98661aeb730ad736f47924b8e72b621cfa5f81d803",
+        "secondaryCodeHash": "0x0d13b87809c98ee8dc8adf98661aeb730ad736f47924b8e72b621cfa5f81d803"
+      },
+      "onchain": {
+        "name": {
+          "display": "Sentry",
+          "encoding": "string",
+          "rawHex": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000653656e7472790000000000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "SENTRY",
+          "encoding": "string",
+          "rawHex": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000653454e5452590000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "1000000000000000000000000000",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "none",
+        "implementation": null,
+        "implementationCodeHash": null,
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": "0xffc93474d99f07e8d0f1c7c8c5b93baa2feddd07",
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+        "selectorHits": [
+          {
+            "signature": "transferOwnership(address)",
+            "category": "ownership",
+            "selector": "0xf2fde38b"
+          }
+        ],
+        "categories": [
+          "ownership"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"SENTRY\", name \"Sentry\", decimals 18"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"SENTRY\", name \"Sentry\""
+        },
+        {
+          "source": "Project's own reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [],
+      "residualRisks": [
+        "owner() is 0xffc93474d99f07e8d0f1c7c8c5b93baa2feddd07: an owner account exists; its powers depend on the contract (see selector hints)."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+        "https://scan.codex.io/ink/address/0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 10,
+      "slug": "usdc-eaed",
+      "uiSymbol": "USDC",
+      "uiName": "USD Coin",
+      "address": "0x2d270e6886d130d724215a266106e6832161eaed",
+      "group": "major",
+      "expectedDecimals": 6,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 1798,
+        "codeHash": "0xb75df630ebbd1e0defee38b09288c536b18f5b3f17b1ac8e25d91ac4f79adf67",
+        "secondaryCodeHash": "0xb75df630ebbd1e0defee38b09288c536b18f5b3f17b1ac8e25d91ac4f79adf67"
+      },
+      "onchain": {
+        "name": {
+          "display": "USDC",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045553444300000000000000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "USDC",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045553444300000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 6,
+        "totalSupply": "48834982186396",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "zos-legacy",
+        "implementation": "0xdd588d02e5df74d112f9c167cdea0b8ba5382369",
+        "implementationCodeHash": "0xac3ddd8c3008f2fe72deb685982652765784cd3380166c995986a7480b1e27b4",
+        "admin": "0x1f91b0a56562d5bbb43a4c0cfacc11613550bf22",
+        "beacon": null,
+        "upgradeScan": {
+          "fromBlock": 64584458,
+          "toBlock": 64587457,
+          "events": [],
+          "note": "Only the last 3000 blocks were scanned (public RPC limits log ranges to 1000 blocks). Full upgrade history must be read on the explorer."
+        }
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": "0xdcbc62e27d51ad0116178600839f71e60f3e1f8a",
+          "getOwner()": null,
+          "paused()": "false",
+          "pauser()": "0xd2904f604b339ffc8d0b64ca0c4c71c1f7fbfe00",
+          "blacklister()": "0x2163ed19c381a39cf9c564ee73badc35a95d7417",
+          "masterMinter()": "0xa3cd1b5234819f9f3e4eba4d29760aaba1ed8525"
+        },
+        "scannedCodeOf": "0xdd588d02e5df74d112f9c167cdea0b8ba5382369",
+        "selectorHits": [
+          {
+            "signature": "mint(address,uint256)",
+            "category": "mint",
+            "selector": "0x40c10f19"
+          },
+          {
+            "signature": "configureMinter(address,uint256)",
+            "category": "mint",
+            "selector": "0x4e44d956"
+          },
+          {
+            "signature": "pause()",
+            "category": "pause",
+            "selector": "0x8456cb59"
+          },
+          {
+            "signature": "unpause()",
+            "category": "pause",
+            "selector": "0x3f4ba83a"
+          },
+          {
+            "signature": "paused()",
+            "category": "pause",
+            "selector": "0x5c975abb"
+          },
+          {
+            "signature": "blacklist(address)",
+            "category": "blacklist",
+            "selector": "0xf9f92be4"
+          },
+          {
+            "signature": "unBlacklist(address)",
+            "category": "blacklist",
+            "selector": "0x1a895266"
+          },
+          {
+            "signature": "isBlacklisted(address)",
+            "category": "blacklist",
+            "selector": "0xfe575a87"
+          },
+          {
+            "signature": "transferOwnership(address)",
+            "category": "ownership",
+            "selector": "0xf2fde38b"
+          },
+          {
+            "signature": "rescueERC20(address,address,uint256)",
+            "category": "rescue",
+            "selector": "0xb2118a8d"
+          }
+        ],
+        "categories": [
+          "blacklist",
+          "mint",
+          "ownership",
+          "pause",
+          "rescue"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"USDC\", name \"USDC\", decimals 6, coingecko id usd-coin"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"USDC\", name \"USDC\""
+        },
+        {
+          "source": "Circle USDC contract addresses",
+          "kind": "canonical",
+          "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+          "result": "match",
+          "detail": "address appears in the row labelled \"Ink\" (native USDC, mainnet list)"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x2d270e6886d130d724215a266106e6832161eaed",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0x2d270e6886d130d724215a266106e6832161eaed",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [
+        {
+          "severity": "info",
+          "code": "name-differs",
+          "message": "onchain name \"USDC\" differs from the design label \"USD Coin\""
+        },
+        {
+          "severity": "warn",
+          "code": "hint-blacklist",
+          "message": "bytecode contains selector(s) suggesting \"blacklist\" controls (heuristic; confirm in verified source and with the fork transfer test)"
+        }
+      ],
+      "residualRisks": [
+        "Upgradeable proxy (zos-legacy): whoever controls 0x1f91b0a56562d5bbb43a4c0cfacc11613550bf22 can replace the token logic after this review.",
+        "owner() is 0xdcbc62e27d51ad0116178600839f71e60f3e1f8a: an owner account exists; its powers depend on the contract (see selector hints).",
+        "pauser() is 0xd2904f604b339ffc8d0b64ca0c4c71c1f7fbfe00: transfers can be paused by that account.",
+        "blacklister() is 0x2163ed19c381a39cf9c564ee73badc35a95d7417: individual addresses (including a reward vault or a winner) can be frozen.",
+        "masterMinter() is 0xa3cd1b5234819f9f3e4eba4d29760aaba1ed8525: supply can be minted by configured minters.",
+        "Bytecode selector hints (heuristic): blacklist, mint, pause, rescue. Names matched: mint(address,uint256), configureMinter(address,uint256), pause(), unpause(), paused(), blacklist(address), unBlacklist(address), isBlacklisted(address), rescueERC20(address,address,uint256).",
+        "Issuer-controlled asset: redemption, freezing and upgrade policy are set by the issuer and can change."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0x2d270e6886d130d724215a266106e6832161eaed",
+        "https://scan.codex.io/ink/address/0x2d270e6886d130d724215a266106e6832161eaed",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://explorer.inkonchain.com/address/0xdd588d02e5df74d112f9c167cdea0b8ba5382369",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 11,
+      "slug": "usdt0-70c1",
+      "uiSymbol": "USDT0",
+      "uiName": "USDT0",
+      "address": "0x0200c29006150606b650577bbe7b6248f58470c1",
+      "group": "major",
+      "expectedDecimals": 6,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 2227,
+        "codeHash": "0x4d9be648c5bf39973670d9f8b481d5d0b971e6a2db2deccc6b98cde21c5dd83e",
+        "secondaryCodeHash": "0x4d9be648c5bf39973670d9f8b481d5d0b971e6a2db2deccc6b98cde21c5dd83e"
+      },
+      "onchain": {
+        "name": {
+          "display": "USD₮0",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000007555344e282ae3000000000000000000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "USD₮0",
+          "encoding": "string",
+          "rawHex": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000007555344e282ae3000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 6,
+        "totalSupply": "67145923328061",
+        "symbolMatch": "unicode-variant",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "eip1967",
+        "implementation": "0x06d886ff518b5e642e7e6aad3ce797b7dabd8e9a",
+        "implementationCodeHash": "0x61466328a9d17e782f4a37d32db189f981ce32e45de6a4668c3f7bb1cd8d49ae",
+        "admin": "0x5be536efb28c8efbd2da6894996f5df88347d8b2",
+        "beacon": null,
+        "upgradeScan": {
+          "fromBlock": 64584458,
+          "toBlock": 64587457,
+          "events": [],
+          "note": "Only the last 3000 blocks were scanned (public RPC limits log ranges to 1000 blocks). Full upgrade history must be read on the explorer."
+        }
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": "0xc95de55ce5e93f788a1faab2a9c9503f51a5dae2",
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0x06d886ff518b5e642e7e6aad3ce797b7dabd8e9a",
+        "selectorHits": [
+          {
+            "signature": "mint(address,uint256)",
+            "category": "mint",
+            "selector": "0x40c10f19"
+          },
+          {
+            "signature": "transferOwnership(address)",
+            "category": "ownership",
+            "selector": "0xf2fde38b"
+          },
+          {
+            "signature": "renounceOwnership()",
+            "category": "ownership",
+            "selector": "0x715018a6"
+          }
+        ],
+        "categories": [
+          "mint",
+          "ownership"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"USD₮0\", name \"USD₮0\", decimals 6, coingecko id usdt0"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"USD₮0\", name \"USD₮0\""
+        },
+        {
+          "source": "Ink docs contract list",
+          "kind": "canonical",
+          "url": "https://docs.inkonchain.com/useful-information/ink-contracts",
+          "result": "match",
+          "detail": "address appears on the Ink docs contracts page"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x0200c29006150606b650577bbe7b6248f58470c1",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0x0200c29006150606b650577bbe7b6248f58470c1",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [
+        {
+          "severity": "info",
+          "code": "symbol-variant",
+          "message": "onchain symbol \"USD₮0\" is a unicode-variant of the UI label \"USDT0\"; the UI label stays \"USDT0\""
+        }
+      ],
+      "residualRisks": [
+        "Upgradeable proxy (eip1967): whoever controls 0x5be536efb28c8efbd2da6894996f5df88347d8b2 can replace the token logic after this review.",
+        "owner() is 0xc95de55ce5e93f788a1faab2a9c9503f51a5dae2: an owner account exists; its powers depend on the contract (see selector hints).",
+        "Bytecode selector hints (heuristic): mint. Names matched: mint(address,uint256).",
+        "Issuer-controlled asset: redemption, freezing and upgrade policy are set by the issuer and can change."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0x0200c29006150606b650577bbe7b6248f58470c1",
+        "https://scan.codex.io/ink/address/0x0200c29006150606b650577bbe7b6248f58470c1",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://explorer.inkonchain.com/address/0x06d886ff518b5e642e7e6aad3ce797b7dabd8e9a",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://docs.inkonchain.com/useful-information/ink-contracts"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 12,
+      "slug": "weth-0006",
+      "uiSymbol": "WETH",
+      "uiName": "Wrapped Ether",
+      "address": "0x4200000000000000000000000000000000000006",
+      "group": "major",
+      "expectedDecimals": 18,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 2865,
+        "codeHash": "0xd0f1614c5dacfbd34f1c6f500f397009e4c9a8bfd4e02db353edb2253d9a8012",
+        "secondaryCodeHash": "0xd0f1614c5dacfbd34f1c6f500f397009e4c9a8bfd4e02db353edb2253d9a8012"
+      },
+      "onchain": {
+        "name": {
+          "display": "Wrapped Ether",
+          "encoding": "string",
+          "rawHex": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d5772617070656420457468657200000000000000000000000000000000000000"
+        },
+        "symbol": {
+          "display": "WETH",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045745544800000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 18,
+        "totalSupply": "8574797442501679663572",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "none",
+        "implementation": null,
+        "implementationCodeHash": null,
+        "admin": null,
+        "beacon": null,
+        "upgradeScan": null
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": null,
+          "getOwner()": null,
+          "paused()": null,
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0x4200000000000000000000000000000000000006",
+        "selectorHits": [],
+        "categories": []
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"WETH\", name \"Wrapped Ether\", decimals 18, coingecko id ink-bridged-weth-ink"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"WETH\", name \"Wrapped Ether\""
+        },
+        {
+          "source": "OP Stack WETH predeploy address",
+          "kind": "canonical",
+          "url": "https://docs.inkonchain.com/useful-information/ink-contracts",
+          "result": "match",
+          "detail": "candidate equals 0x4200000000000000000000000000000000000006"
+        },
+        {
+          "source": "Ink docs contract list",
+          "kind": "canonical",
+          "url": "https://docs.inkonchain.com/useful-information/ink-contracts",
+          "result": "match",
+          "detail": "address appears on the Ink docs contracts page"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x4200000000000000000000000000000000000006",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0x4200000000000000000000000000000000000006",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [],
+      "residualRisks": [
+        "Issuer-controlled asset: redemption, freezing and upgrade policy are set by the issuer and can change."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0x4200000000000000000000000000000000000006",
+        "https://scan.codex.io/ink/address/0x4200000000000000000000000000000000000006",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://docs.inkonchain.com/useful-information/ink-contracts"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    },
+    {
+      "index": 13,
+      "slug": "kbtc-db98",
+      "uiSymbol": "kBTC",
+      "uiName": "Kraken Wrapped Bitcoin",
+      "address": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+      "group": "major",
+      "expectedDecimals": 8,
+      "approval": "pending-operator-review",
+      "checkedAt": "2026-12-24T04:19:47.408Z",
+      "block": 64587457,
+      "chainId": {
+        "primary": 57073,
+        "secondary": 57073,
+        "expected": 57073
+      },
+      "code": {
+        "present": true,
+        "sizeBytes": 1542,
+        "codeHash": "0x16635108f90afd9cdb297f51523ac789da0b30f15318d89e602bed6bf49bdbe9",
+        "secondaryCodeHash": "0x16635108f90afd9cdb297f51523ac789da0b30f15318d89e602bed6bf49bdbe9"
+      },
+      "onchain": {
+        "name": {
+          "display": "Kraken Wrapped Bitcoin",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000164b72616b656e205772617070656420426974636f696e00000000000000000000"
+        },
+        "symbol": {
+          "display": "kBTC",
+          "encoding": "string",
+          "rawHex": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000046b42544300000000000000000000000000000000000000000000000000000000"
+        },
+        "decimals": 8,
+        "totalSupply": "142023374072",
+        "symbolMatch": "exact",
+        "decimalsMatch": true
+      },
+      "proxy": {
+        "kind": "eip1967",
+        "implementation": "0x0804028ba25f807e3f2381117f70e0766718f7db",
+        "implementationCodeHash": "0x35f485ec5e0b1912322df77f1d4a6b4d87809dd45a97aacb965b72f36188e753",
+        "admin": "0x836263ae83750cd981aa9594002cd045bea08173",
+        "beacon": null,
+        "upgradeScan": {
+          "fromBlock": 64584458,
+          "toBlock": 64587457,
+          "events": [],
+          "note": "Only the last 3000 blocks were scanned (public RPC limits log ranges to 1000 blocks). Full upgrade history must be read on the explorer."
+        }
+      },
+      "privileged": {
+        "heuristic": true,
+        "probes": {
+          "owner()": "0xe8b1eb881a75543fbe6b250804cdc72adbfaab4d",
+          "getOwner()": null,
+          "paused()": "false",
+          "pauser()": null,
+          "blacklister()": null,
+          "masterMinter()": null
+        },
+        "scannedCodeOf": "0x0804028ba25f807e3f2381117f70e0766718f7db",
+        "selectorHits": [
+          {
+            "signature": "mint(address,uint256)",
+            "category": "mint",
+            "selector": "0x40c10f19"
+          },
+          {
+            "signature": "burnFrom(address,uint256)",
+            "category": "burn-from",
+            "selector": "0x79cc6790"
+          },
+          {
+            "signature": "pause()",
+            "category": "pause",
+            "selector": "0x8456cb59"
+          },
+          {
+            "signature": "unpause()",
+            "category": "pause",
+            "selector": "0x3f4ba83a"
+          },
+          {
+            "signature": "paused()",
+            "category": "pause",
+            "selector": "0x5c975abb"
+          },
+          {
+            "signature": "isBlacklisted(address)",
+            "category": "blacklist",
+            "selector": "0xfe575a87"
+          },
+          {
+            "signature": "addToBlacklist(address)",
+            "category": "blacklist",
+            "selector": "0x44337ea1"
+          },
+          {
+            "signature": "transferOwnership(address)",
+            "category": "ownership",
+            "selector": "0xf2fde38b"
+          },
+          {
+            "signature": "renounceOwnership()",
+            "category": "ownership",
+            "selector": "0x715018a6"
+          },
+          {
+            "signature": "grantRole(bytes32,address)",
+            "category": "roles",
+            "selector": "0x2f2ff15d"
+          }
+        ],
+        "categories": [
+          "blacklist",
+          "burn-from",
+          "mint",
+          "ownership",
+          "pause",
+          "roles"
+        ]
+      },
+      "identity": [
+        {
+          "source": "GeckoTerminal token record",
+          "kind": "market",
+          "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"kBTC\", name \"Kraken Wrapped Bitcoin\", decimals 8, coingecko id kraken-wrapped-btc"
+        },
+        {
+          "source": "DEX Screener pair record",
+          "kind": "market",
+          "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "match",
+          "detail": "listed as symbol \"kBTC\", name \"Kraken Wrapped Bitcoin\""
+        },
+        {
+          "source": "Issuer reference",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "manual-review",
+          "detail": "no issuer/canonical project publication is checked automatically for this row; the operator must compare the contract against the issuer's or project's own channel and pass it with --references"
+        },
+        {
+          "source": "Ink explorer (Blockscout)",
+          "kind": "manual",
+          "url": "https://explorer.inkonchain.com/token/0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "manual-review",
+          "detail": "open and compare; the explorer API sits behind a browser challenge and is not fetched by this script"
+        },
+        {
+          "source": "Codex Scan",
+          "kind": "manual",
+          "url": "https://scan.codex.io/ink/address/0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "result": "manual-review",
+          "detail": "open and compare; no documented public API was used"
+        }
+      ],
+      "transferTest": {
+        "ran": false,
+        "result": "not-run",
+        "forkBlock": null,
+        "fundingMethod": null,
+        "amounts": null,
+        "gasUsed": {
+          "first": null,
+          "second": null
+        },
+        "findings": [],
+        "note": "transfer test not run (use --fork)"
+      },
+      "findings": [
+        {
+          "severity": "warn",
+          "code": "hint-blacklist",
+          "message": "bytecode contains selector(s) suggesting \"blacklist\" controls (heuristic; confirm in verified source and with the fork transfer test)"
+        }
+      ],
+      "residualRisks": [
+        "Upgradeable proxy (eip1967): whoever controls 0x836263ae83750cd981aa9594002cd045bea08173 can replace the token logic after this review.",
+        "owner() is 0xe8b1eb881a75543fbe6b250804cdc72adbfaab4d: an owner account exists; its powers depend on the contract (see selector hints).",
+        "Bytecode selector hints (heuristic): blacklist, burn-from, mint, pause, roles. Names matched: mint(address,uint256), burnFrom(address,uint256), pause(), unpause(), paused(), isBlacklisted(address), addToBlacklist(address), grantRole(bytes32,address).",
+        "Issuer-controlled asset: redemption, freezing and upgrade policy are set by the issuer and can change."
+      ],
+      "sources": [
+        "https://explorer.inkonchain.com/token/0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://scan.codex.io/ink/address/0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "fixture of https://rpc-gel.inkonchain.com",
+        "fixture of https://rpc-qnd.inkonchain.com",
+        "https://explorer.inkonchain.com/address/0x0804028ba25f807e3f2381117f70e0766718f7db",
+        "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      ],
+      "status": "unverified",
+      "statusReasons": [
+        "offline run: evidence was replayed from saved fixtures, nothing was checked against the live chain"
+      ]
+    }
+  ],
+  "httpSources": [
+    {
+      "url": "https://api.geckoterminal.com/api/v2/networks/ink/tokens/multi/0xd642b49d10cc6e1bc1c6945725667c35e0875f22%2C0x0606fc632ee812ba970af72f8489baaa443c4b98%2C0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a%2C0x62c99fac20b33b5423fdf9226179e973a8353e36%2C0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38%2C0xebadb0ec09651afc67db9038393fc7d3fcba9668%2C0x2478725cd920133ab3d52c81c3143a4353877c68%2C0x48041f42f403dbb5def3da39f03f444fdf89c3b2%2C0xcf010ba185fd6ee6027b141e2c32614d673f8258%2C0x33fff28d963ecd1af7bfcffd271b688a137d46b8%2C0x2d270e6886d130d724215a266106e6832161eaed%2C0x0200c29006150606b650577bbe7b6248f58470c1%2C0x4200000000000000000000000000000000000006%2C0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+      "ok": true,
+      "origin": "fixture",
+      "fetchedAt": "2026-12-24T04:13:14.281Z",
+      "error": null
+    },
+    {
+      "url": "https://api.dexscreener.com/tokens/v1/ink/0xd642b49d10cc6e1bc1c6945725667c35e0875f22,0x0606fc632ee812ba970af72f8489baaa443c4b98,0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a,0x62c99fac20b33b5423fdf9226179e973a8353e36,0xfa86d16e2158b0c4d4c9ea04cec093cf9477cd38,0xebadb0ec09651afc67db9038393fc7d3fcba9668,0x2478725cd920133ab3d52c81c3143a4353877c68,0x48041f42f403dbb5def3da39f03f444fdf89c3b2,0xcf010ba185fd6ee6027b141e2c32614d673f8258,0x33fff28d963ecd1af7bfcffd271b688a137d46b8,0x2d270e6886d130d724215a266106e6832161eaed,0x0200c29006150606b650577bbe7b6248f58470c1,0x4200000000000000000000000000000000000006,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+      "ok": true,
+      "origin": "fixture",
+      "fetchedAt": "2026-12-24T04:13:15.090Z",
+      "error": null
+    },
+    {
+      "url": "https://api.geckoterminal.com/api/v2/networks/ink/pools/0x677d2a3036c46a2693ac0c564b2d4777d70aec8b42a2543590c38b5c1a5a423b?include=base_token%2Cquote_token",
+      "ok": true,
+      "origin": "fixture",
+      "fetchedAt": "2026-12-24T04:13:20.398Z",
+      "error": null
+    },
+    {
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses.md",
+      "ok": true,
+      "origin": "fixture",
+      "fetchedAt": "2026-12-24T04:13:21.172Z",
+      "error": null
+    },
+    {
+      "url": "https://docs.inkonchain.com/useful-information/ink-contracts",
+      "ok": true,
+      "origin": "fixture",
+      "fetchedAt": "2026-12-24T04:13:21.832Z",
+      "error": null
+    }
+  ],
+  "meaning": [
+    "\"verified\" means only: both RPCs report chain 57073; code exists and both RPCs agree on it; name/symbol/decimals were read and decimals equal the manifest; the proxy implementation (if any) was resolved and hashed; at least one independent market source lists the same identity and no source contradicts it; a canonical reference matched (fetched for USDC/USDT0/WETH/INKU, otherwise an operator-attested --references entry); and exact-delta transfers vault -> fresh -> onward passed on a local fork at this block.",
+    "\"verified\" does NOT mean safe, endorsed, audited, immutable or approved. Privileged-power hints are heuristics. Upgradeable and issuer-controlled tokens can change after this block.",
+    "\"unverified\" means a check could not be completed (offline, source unavailable, fork test not run). \"failed\" means a check produced contradicting evidence; exclude the token from any real reward configuration.",
+    "Every row stays \"pending-operator-review\". This script never approves. Approval is a separate, human, dated decision and expires (default 24h) in the campaign gate."
+  ]
+}

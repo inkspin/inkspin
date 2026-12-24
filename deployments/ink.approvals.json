@@ -1,0 +1,45 @@
+{
+  "_note": "Operator approvals for First Press \u00b7 001 prize tokens. Written at the founder's explicit instruction (\"Approve all five tokens\") on 2026-12-24. Approval is the founder's decision; it does not change a token's verification status. None of these five has an issuer reference on file, WIRED and QUOTRON passed only the real-holder transfer re-test, QUOTRON has an owner and a pause function, and WIRED is an upgradeable proxy. An approval is void if the contract's code hash changes.",
+  "approvals": {
+    "0xcf010ba185fd6ee6027b141e2c32614d673f8258": {
+      "symbol": "HKT",
+      "status": "approved",
+      "approvedBy": "founder",
+      "approvedAt": "2026-12-24T00:00:00Z",
+      "decimals": 18,
+      "codeHash": "0xa0a9fb1ffea0a229a23fd531b381a948c4f4095975d8450dc4ab6bc47a3633df"
+    },
+    "0x33fff28d963ecd1af7bfcffd271b688a137d46b8": {
+      "symbol": "SENTRY",
+      "status": "approved",
+      "approvedBy": "founder",
+      "approvedAt": "2026-12-24T00:00:00Z",
+      "decimals": 18,
+      "codeHash": "0x0d13b87809c98ee8dc8adf98661aeb730ad736f47924b8e72b621cfa5f81d803"
+    },
+    "0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a": {
+      "symbol": "BEAST",
+      "status": "approved",
+      "approvedBy": "founder",
+      "approvedAt": "2026-12-24T00:00:00Z",
+      "decimals": 18,
+      "codeHash": "0x7561262782c2e736a5432c4685310c240c73dc8c549b7ba7381ceb012c88bed6"
+    },
+    "0xc7d264d906b488ef6660005af5450c979f58006c": {
+      "symbol": "WIRED",
+      "status": "approved",
+      "approvedBy": "founder",
+      "approvedAt": "2026-12-24T00:00:00Z",
+      "decimals": 18,
+      "codeHash": "0x7fea59257e28bfe4f2949fa6e0caa12cb4542a70b024eecd844d15b26213423f"
+    },
+    "0xfe858a0dd13db45cc11e89902b44e139865e2012": {
+      "symbol": "QUOTRON",
+      "status": "approved",
+      "approvedBy": "founder",
+      "approvedAt": "2026-12-24T00:00:00Z",
+      "decimals": 18,
+      "codeHash": "0xefe0c247483a2d0f88ec86b430821ef0624b3ec6d6e4f4665f71e80eda7d3559"
+    }
+  }
+}

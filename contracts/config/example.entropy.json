@@ -1,0 +1,24 @@
+{
+  "_comment": "EXAMPLE ONLY. Placeholder values; replace every one. provider \"entropy\" deploys InkSpinEntropy first. chainHead is H^chainLength(seed) with H(x) = keccak256(abi.encode(x)); the placeholder below is NOT derived from any seed. NEVER put the seed in this file. chainLength must be at least the total capsule count. fee is wei per request (decimal string). admin binds the machine once and withdraws request fees.",
+  "editionId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "provider": "entropy",
+  "entropy": {
+    "chainHead": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "chainLength": 27,
+    "fee": "0",
+    "admin": "0x0000000000000000000000000000000000000006"
+  },
+  "eligibilitySigner": "0x0000000000000000000000000000000000000002",
+  "perWalletLimit": 1,
+  "closesAt": 4102444800,
+  "requestTimeout": 3600,
+  "configurator": "0x0000000000000000000000000000000000000003",
+  "pauser": "0x0000000000000000000000000000000000000004",
+  "treasurer": "0x0000000000000000000000000000000000000005",
+  "entryToken": "0x0000000000000000000000000000000000000012",
+  "entryPrice": "5000000",
+  "slots": [
+    { "token": "0x0000000000000000000000000000000000000011", "amountPerCapsule": "100000000000000000000", "initialCount": 22 },
+    { "token": "0x0000000000000000000000000000000000000012", "amountPerCapsule": "5000000", "initialCount": 5 }
+  ]
+}
