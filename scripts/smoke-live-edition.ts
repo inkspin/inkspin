@@ -14,7 +14,7 @@ import { verifyDrawOnChain, verifyEntropyProof } from "../src/adapters/chain/rep
 import { formatUnitsExact } from "../src/domain/units";
 import { deploymentSchema } from "../src/lib/chain/deployment";
 import { inkSpinMachineAbi, mockErc20Abi } from "../src/lib/chain/generated";
-import { buildPurchase, purchaseGasLimit } from "../src/lib/server/kyber";
+import { buildPurchase, purchaseGasLimit, simulatePurchase } from "../src/lib/server/kyber";
 import { advanceDraw } from "../src/lib/server/reveal";
 
 const FORK = "http://127.0.0.1:8548";
@@ -44,8 +44,14 @@ async function main() {
   check((await pub.readContract({ ...M, functionName: "eligibilitySigner" })).toLowerCase() === server.account.address.toLowerCase(), "the site's server key is the machine's permission signer");
 
   await test.setBalance({ address: player.account.address, value: 10n ** 17n });
-  const pu = await buildPurchase(dep.entry.token, player.account.address, dep.entry.price);
-  await mine(await player.sendTransaction({ to: pu.tx.to, data: pu.tx.data, value: BigInt(pu.tx.value), gas: purchaseGasLimit(pu) }));
+  // Pay with ETH exactly as /api/spin/quote quotes it: the player starts with no USDC.
+  check((await bal(dep.entry.token, player.account.address)) === 0n, "player starts with no USDC");
+  const pu = await buildPurchase(dep.entry.token, player.account.address, dep.entry.price, 50, 30);
+  const sim = await simulatePurchase(FORK, pu, 120_000);
+  check(sim.ok, `ETH payment quote simulates cleanly: ${formatUnitsExact(BigInt(pu.amountIn), 18)} ETH ≈ $${pu.usdIn.toFixed(2)} for 5 USDC`);
+  await mine(await player.sendTransaction({ to: pu.tx.to, data: pu.tx.data, value: BigInt(pu.tx.value), gas: purchaseGasLimit(pu, sim) }));
+  const usdcAfterSwap = await bal(dep.entry.token, player.account.address);
+  check(usdcAfterSwap >= BigInt(dep.entry.price), `swap delivered ${formatUnitsExact(usdcAfterSwap, 6)} USDC (needs 5)`);
   await mine(await player.writeContract({ address: dep.entry.token, abi: mockErc20Abi, functionName: "approve", args: [dep.machine, BigInt(dep.entry.price)] }));
 
   // The permission exactly as /api/authorization signs it.

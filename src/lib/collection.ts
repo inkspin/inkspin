@@ -17,7 +17,7 @@ export function isUnopened(d: DrawReceipt): boolean {
 }
 
 export function isInFlight(d: DrawReceipt): boolean {
-  return d.status === "signing" || d.status === "confirming" || d.status === "randomness" || d.status === "finalizing" || d.status === "stalled";
+  return d.status === "swapping" || d.status === "signing" || d.status === "confirming" || d.status === "randomness" || d.status === "finalizing" || d.status === "stalled";
 }
 
 /** The Inkbook is an app collection derived from opened draws. It is not an NFT or a balance. */

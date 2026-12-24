@@ -13,6 +13,9 @@ import { type Engine, type EngineSnapshot, initialView } from "../types";
 import { EVENTS, readLogs } from "./replayChain";
 
 type ChainMode = Exclude<Mode, "demo">;
+const KYBER_ROUTER = "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5";
+/** A single spin's ETH swap may never exceed this (≈ 3× the entry price at current ETH prices). */
+const MAX_SPIN_ETH = 10_000_000_000_000_000n;
 
 const REVERT_COPY: Record<string, string> = {
   StaleRevision: "The inventory changed just before your request, so the odds you saw were out of date. They have been refreshed. Nothing was used; try again.",
@@ -272,10 +275,16 @@ export class ChainEngine implements Engine {
     const wrongChain = Boolean(address) && account.chainId !== dep.chainId;
     let draws: DrawReceipt[] = [];
     let drawsUsed = 0;
+    let entryBalance: bigint | undefined;
+    let ethBalance: bigint | undefined;
 
     if (address) {
       const [ids, used] = (await Promise.all([read("drawsOf", [address]), read("drawsUsed", [address])])) as [bigint[], number];
       drawsUsed = Number(used);
+      [entryBalance, ethBalance] = await Promise.all([
+        client.readContract({ address: dep.entry.token, abi: mockErc20Abi, functionName: "balanceOf", args: [address] }) as Promise<bigint>,
+        client.getBalance({ address }),
+      ]);
       const raw = (await Promise.all(ids.map((id) => read("getDraw", [id])))) as {
         player: Address; requestId: bigint; status: number; revisionAtRequest: bigint; totalBefore: number; slotCountBefore: number; slot: number; index: number; serial: number; word: bigint; deadline: bigint; token: Address; amount: bigint;
       }[];
@@ -350,7 +359,7 @@ export class ChainEngine implements Engine {
       draws,
       warning: dep.providerIsMock ? "Test-only randomness: this deployment uses a mock provider with no proof. It demonstrates the flow and proves nothing about fairness." : this.mode === "local" ? "Local test chain: test tokens only. Randomness is InkSpin’s own commit-reveal contract, which has not been independently reviewed." : null,
       blocked,
-      wallet: { address, chainId: account.chainId, expectedChainId: dep.chainId, connected: Boolean(address), wrongChain, drawsUsed, perWalletLimit: dep.perWalletLimit },
+      wallet: { address, chainId: account.chainId, expectedChainId: dep.chainId, connected: Boolean(address), wrongChain, drawsUsed, perWalletLimit: dep.perWalletLimit, entryBalance: entryBalance?.toString(), ethBalance: ethBalance?.toString() },
       deployment: { chainId: dep.chainId, machine: dep.machine, deploymentBlock: dep.deploymentBlock, explorer: EXPLORERS[this.mode] },
     });
   }
@@ -422,16 +431,16 @@ export class ChainEngine implements Engine {
     }
   }
 
-  requestDraw(): Promise<DrawReceipt> {
+  requestDraw(opts?: { payWith?: "usdc" | "eth" }): Promise<DrawReceipt> {
     if (!this.inflight) {
-      this.inflight = this.doRequest().finally(() => {
+      this.inflight = this.doRequest(opts?.payWith ?? "usdc").finally(() => {
         this.inflight = null;
       });
     }
     return this.inflight;
   }
 
-  private async doRequest(): Promise<DrawReceipt> {
+  private async doRequest(payWith: "usdc" | "eth"): Promise<DrawReceipt> {
     const existing = this.snapshot.draws.find((d) => ["randomness", "finalizing", "stalled"].includes(d.status) || (d.status === "settled" && !d.openedAt) || (d.status === "claimed" && !d.openedAt));
     if (existing) return existing;
     if (this.snapshot.blocked) throw new Error(this.snapshot.blocked);
@@ -446,7 +455,10 @@ export class ChainEngine implements Engine {
         this.client!.readContract({ address: dep.entry.token, abi: mockErc20Abi, functionName: "balanceOf", args: [player] }),
         this.client!.readContract({ address: dep.entry.token, abi: mockErc20Abi, functionName: "allowance", args: [player, dep.machine] }),
       ])) as [bigint, bigint];
-      if (balance < price) throw new Error(`This wallet holds less than the ${this.entry?.usdLabel} entry price in ${dep.entry.symbol}. Nothing was sent.`);
+      if (balance < price) {
+        if (payWith !== "eth" || this.mode !== "ink") throw new Error(`This wallet holds less than the ${this.entry?.usdLabel} entry price in ${dep.entry.symbol}. Choose “Pay with ETH”, or add ${dep.entry.symbol}. Nothing was sent.`);
+        await this.swapEthForEntry(player, price);
+      }
       if (allowance < price) await this.send("approve", [dep.machine, price]);
     }
     const auth = await this.authorization(player);
@@ -468,6 +480,38 @@ export class ChainEngine implements Engine {
     const live = this.snapshot.draws.find((d) => ["randomness", "finalizing", "stalled"].includes(d.status) || ((d.status === "settled" || d.status === "claimed") && !d.openedAt)) ?? made;
     if (!live) throw new Error("The request was included but the draw could not be read back. Use Refresh.");
     return live;
+  }
+
+  /** Pay with ETH: swap for exactly the missing USDC (quoted + simulated by the site), signed by the player. */
+  private async swapEthForEntry(player: Address, price: bigint) {
+    const dep = this.dep!;
+    const pending: DrawReceipt = { id: `pending:${Date.now()}`, mode: this.mode, editionId: FIRST_PRESS.id, runId: dep.campaignId, status: "swapping", drawnAt: Date.now(), openedAt: null };
+    this.localPending = pending;
+    this.emit({ ...this.snapshot, draws: [...this.snapshot.draws.filter((d) => !d.id.startsWith("pending:")), pending] });
+    try {
+      const res = await fetch("/api/spin/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: player }), cache: "no-store" });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(j.error ?? "Could not get an ETH price right now. Nothing was sent.");
+      if (BigInt(j.need ?? "0") === 0n) return;
+      const p = j.purchase as { amountIn: string; minOut: string; gas: number; tx: { to: Address; data: Hex; value: string } };
+      if (!j.simulation?.ok) throw new Error("The ETH swap did not pass its safety check. Nothing was sent.");
+      if (p.tx.to.toLowerCase() !== KYBER_ROUTER.toLowerCase() || p.tx.value !== p.amountIn || BigInt(p.amountIn) > MAX_SPIN_ETH || BigInt(p.minOut) < BigInt(j.need)) throw new Error("The ETH quote did not match the spin price. Nothing was sent.");
+      const value = BigInt(p.tx.value);
+      const eth = await this.client!.getBalance({ address: player });
+      if (eth < value + 20_000_000_000_000n) throw new Error("This wallet does not hold enough ETH for the spin plus network gas.");
+      if ((await this.client!.getChainId()) !== dep.chainId) throw new Error("The RPC is on the wrong network. Nothing was sent.");
+      const wallet = await getWalletClient(this.config!);
+      const gas = BigInt(Math.min(Math.ceil(Math.max(p.gas || 0, j.simulation.gasUsed || 0, 300_000) * 1.4), 4_000_000));
+      const hash = await wallet.sendTransaction({ to: p.tx.to, data: p.tx.data, value, gas, account: player, chain: wallet.chain });
+      const rc = await this.client!.waitForTransactionReceipt({ hash, timeout: 120_000 });
+      if (rc.status !== "success") throw new Error("The ETH swap reverted. Only network gas was spent; try again.");
+      const after = await this.client!.readContract({ address: dep.entry.token, abi: mockErc20Abi, functionName: "balanceOf", args: [player] });
+      if ((after as bigint) < price) throw new Error("The swap completed but did not leave enough USDC for a spin.");
+    } catch (e) {
+      throw new Error(friendlyError(e));
+    } finally {
+      this.localPending = null;
+    }
   }
 
   private drawIdOf(id: string): bigint {

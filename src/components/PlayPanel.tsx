@@ -18,6 +18,7 @@ import { Sheet } from "./Sheet";
 const DIAL_MS = 920;
 
 const STATUS_COPY: Record<string, string> = {
+  swapping: "Paying with ETH: approve the swap for 5 USDC in your wallet first.",
   signing: "Waiting for your wallet. Check the request before you approve it.",
   confirming: "Request sent. Waiting for the network to include it.",
   randomness: "Draw accepted. Waiting for the randomness provider.",
@@ -42,6 +43,34 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
   const [announce, setAnnounce] = useState("");
   const [oddsOpen, setOddsOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  // Pay with ETH (Ink only): the site swaps ETH for exactly the missing USDC, signed by the player.
+  const [payWith, setPayWith] = useState<"usdc" | "eth">("usdc");
+  const [payChosen, setPayChosen] = useState(false);
+  const [ethQuote, setEthQuote] = useState<{ need: string; eth?: string; usd?: number; error?: string } | null>(null);
+  const walletInfo = snapshot.wallet;
+  const canPayEth = mode === "ink" && Boolean(walletInfo?.connected && !walletInfo.wrongChain);
+  const shortOnUsdc = Boolean(walletInfo?.entryBalance !== undefined && BigInt(walletInfo.entryBalance) < BigInt(view.entry.raw));
+  useEffect(() => {
+    if (!payChosen && canPayEth) setPayWith(shortOnUsdc ? "eth" : "usdc");
+  }, [payChosen, canPayEth, shortOnUsdc]);
+  useEffect(() => {
+    if (!canPayEth || payWith !== "eth" || !walletInfo?.address) return;
+    let alive = true;
+    const load = () =>
+      fetch("/api/spin/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: walletInfo.address }), cache: "no-store" })
+        .then(async (r) => {
+          const j = await r.json();
+          if (!alive) return;
+          setEthQuote(r.ok ? { need: j.need, eth: j.purchase?.amountIn, usd: j.purchase?.usdIn } : { need: "?", error: j.error ?? "ETH price unavailable." });
+        })
+        .catch(() => alive && setEthQuote({ need: "?", error: "ETH price unavailable." }));
+    void load();
+    const t = setInterval(load, 30_000);
+    return () => {
+      alive = false;
+      clearInterval(t);
+    };
+  }, [canPayEth, payWith, walletInfo?.address]);
   const lock = useRef(false);
 
   const unopened = useMemo(() => draws.find(isUnopened) ?? null, [draws]);
@@ -98,7 +127,7 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
     setAnnounce("Turning the dial.");
     const started = performance.now();
     try {
-      const receipt = await engine.requestDraw();
+      const receipt = await engine.requestDraw({ payWith: canPayEth ? payWith : "usdc" });
       const wait = reducedMotion ? 0 : Math.max(0, DIAL_MS - (performance.now() - started));
       if (wait) await new Promise((r) => setTimeout(r, wait));
       setActive(receipt);
@@ -117,7 +146,7 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
     } finally {
       lock.current = false;
     }
-  }, [canSpin, engine, reducedMotion]);
+  }, [canSpin, engine, reducedMotion, canPayEth, payWith]);
 
   const onDropDone = useCallback(() => {
     setPhase((p) => (p === "dropping" ? "tray" : p));
@@ -240,6 +269,40 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
             {cta}
             <span className={`chip hidden md:inline-flex ${demo ? "chip-demo" : "chip-test"}`} data-testid="mode-chip">{MODE_BADGE[mode]}</span>
           </div>
+          {canPayEth && (
+            <div className="mt-3 text-sm" data-testid="pay-with">
+              <div role="radiogroup" aria-label="Pay with" className="inline-flex rounded-full border-[1.5px] border-ink p-0.5">
+                {(["usdc", "eth"] as const).map((opt) => (
+                  <button
+                    key={opt}
+                    type="button"
+                    role="radio"
+                    aria-checked={payWith === opt}
+                    className={`min-h-9 rounded-full px-3 font-semibold ${payWith === opt ? "bg-ink text-paper" : ""}`}
+                    onClick={() => {
+                      setPayWith(opt);
+                      setPayChosen(true);
+                    }}
+                    data-testid={`pay-${opt}`}
+                  >
+                    Pay with {opt === "usdc" ? "USDC" : "ETH"}
+                  </button>
+                ))}
+              </div>
+              {payWith === "eth" && (
+                <p className="mt-2 max-w-md text-ink-soft" data-testid="pay-eth-note">
+                  {!ethQuote
+                    ? "Getting the ETH price…"
+                    : ethQuote.error
+                      ? ethQuote.error
+                      : ethQuote.need === "0"
+                        ? "You already hold enough USDC, so no swap is needed."
+                        : `≈ ${(Number(ethQuote.eth) / 1e18).toFixed(5)} ETH ($${ethQuote.usd?.toFixed(2)}). Your wallet asks you to swap it for USDC via KyberSwap, approve exactly ${view.entry.usdLabel}, then spin.`}
+                </p>
+              )}
+              {payWith === "usdc" && shortOnUsdc && <p className="mt-2 text-ink-soft">This wallet holds less than {view.entry.usdLabel} in USDC. Choose Pay with ETH or add USDC.</p>}
+            </div>
+          )}
           <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 md:justify-start">
             <button type="button" className="inline-flex min-h-11 items-center text-sm font-semibold underline" onClick={() => setOddsOpen(true)} data-testid="odds-link">
               See what’s inside · odds

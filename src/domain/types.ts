@@ -64,6 +64,7 @@ export interface EditionView {
 }
 
 export type DrawStatus =
+  | "swapping" // paying with ETH: swapping for the entry price first
   | "signing" // wallet prompt open
   | "confirming" // request tx sent, waiting for inclusion
   | "randomness" // accepted; waiting for the provider word

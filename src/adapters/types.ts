@@ -16,6 +16,10 @@ export interface WalletInfo {
   eligible?: boolean;
   drawsUsed?: number;
   perWalletLimit?: number;
+  /** Entry-token (USDC) balance in base units. */
+  entryBalance?: string;
+  /** Native ETH balance in wei. */
+  ethBalance?: string;
 }
 
 export interface EngineSnapshot {
@@ -40,7 +44,7 @@ export interface Engine {
   start(): void;
   dispose(): void;
   /** Idempotent: returns the pending/unopened draw if one exists. */
-  requestDraw(): Promise<DrawReceipt>;
+  requestDraw(opts?: { payWith?: "usdc" | "eth" }): Promise<DrawReceipt>;
   /** Re-read authoritative state (chain) or storage (demo). */
   refresh(): Promise<void>;
   markOpened(id: string): Promise<void>;

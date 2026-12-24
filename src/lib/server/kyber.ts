@@ -67,7 +67,7 @@ export interface Purchase {
 }
 
 /** Quote ETH → token so that even the slippage-limited minimum covers `target` base units. */
-export async function buildPurchase(tokenIn: string, walletIn: string, targetIn: string, slippageBps = 300): Promise<Purchase> {
+export async function buildPurchase(tokenIn: string, walletIn: string, targetIn: string, slippageBps = 300, cushionBps = 200): Promise<Purchase> {
   if (!isAddress(tokenIn) || !isAddress(walletIn) || !/^[1-9]\d{0,40}$/.test(targetIn)) throw new Error("Invalid quote request.");
   const token = getAddress(tokenIn);
   const wallet = getAddress(walletIn);
@@ -78,7 +78,7 @@ export async function buildPurchase(tokenIn: string, walletIn: string, targetIn:
   const probeIn = 1_000_000_000_000_000n;
   const probe = await route(token, probeIn);
   if (BigInt(probe.amountOut) === 0n) throw new Error("No liquidity for this token right now.");
-  let amountIn = (target * probeIn * 10_000n * 10_000n) / (BigInt(probe.amountOut) * keep * 9_800n) + 1n;
+  let amountIn = (target * probeIn * 10_000n * 10_000n) / (BigInt(probe.amountOut) * keep * BigInt(10_000 - cushionBps)) + 1n;
   let rs = await route(token, amountIn);
   for (let i = 0; i < 3 && (BigInt(rs.amountOut) * keep) / 10_000n < target; i++) {
     amountIn = (amountIn * target * 10_000n * 102n) / ((BigInt(rs.amountOut) * keep) / 1n) / 100n + 1n;
