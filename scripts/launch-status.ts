@@ -46,7 +46,7 @@ async function main() {
 
   const revealerEth = BigInt(cfg.revealerBalance ?? 0);
   console.log(`${tick(revealerEth >= 150_000_000_000_000n)} 2. Reveal gas at ${cfg.revealer}: ${formatUnitsExact(revealerEth, 18)} ETH`);
-  console.log(`${tick((cfg.eligibility?.countries ?? []).length > 0)} 3. Countries allowed to play: ${(cfg.eligibility?.countries ?? []).join(", ") || "none set (tell Claude which)"}`);
+  console.log(`${tick((cfg.eligibility?.countries ?? []).length > 0)} 3. Countries allowed to play: ${cfg.eligibility?.description ?? ((cfg.eligibility?.countries ?? []).join(", ") || "none set")}`);
 
   let funded = false;
   let open = false;

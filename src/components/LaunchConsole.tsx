@@ -29,7 +29,7 @@ interface ServerConfig {
   revealer: Address | null;
   revealerBalance: string | null;
   entropy: { head: Hex; length: number } | null;
-  eligibility: { mode: "any" | "list"; countries: string[] };
+  eligibility: { mode: "any" | "list"; countries: string[]; blocked?: string[]; description?: string };
   ethUsd: number | null;
 }
 
@@ -530,7 +530,7 @@ export function LaunchConsole() {
               {revealerOk ? "✓" : "✗"} Revealer gas: {revealerEth === null ? "—" : `${eth(revealerEth)} ETH`} at {cfg?.revealer ? shortAddress(cfg.revealer) : "—"}
             </li>
             <li>
-              {eligibilityOk ? "✓" : "✗"} Who can play: {cfg ? (cfg.eligibility.mode === "any" ? "any wallet" : "listed wallets") : "—"}, in {cfg?.eligibility.countries.length ? cfg.eligibility.countries.join(", ") : "no countries set"}
+              {eligibilityOk ? "✓" : "✗"} Who can play: {cfg ? (cfg.eligibility.mode === "any" ? "any wallet" : "listed wallets") : "—"}, in {cfg?.eligibility.description ?? (cfg?.eligibility.countries.length ? cfg.eligibility.countries.join(", ") : "no countries set")}
             </li>
           </ul>
           {!revealerOk && cfg?.revealer && (

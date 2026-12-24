@@ -6,6 +6,7 @@ import { privateKeyToAccount } from "viem/accounts";
 import { deploymentSchema } from "@/lib/chain/deployment";
 import { inkSpinMachineAbi } from "@/lib/chain/generated";
 import { CHAIN_IDS, RPC_URLS } from "@/lib/chain/networks";
+import { countryDecision, countryRule, noCountriesConfigured } from "@/lib/server/eligibility";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,8 @@ export const dynamic = "force-dynamic";
  *
  * Server-only configuration (never NEXT_PUBLIC, never committed):
  *   INKSPIN_ELIGIBILITY_SIGNER_KEY   key whose address equals the edition's eligibilitySigner
- *   INKSPIN_ALLOWED_COUNTRIES        comma-separated ISO codes; REQUIRED on mainnet (no default)
+ *   INKSPIN_ALLOWED_COUNTRIES        "*" or comma-separated ISO codes; REQUIRED on mainnet (no default)
+ *   INKSPIN_BLOCKED_COUNTRIES        ISO codes always refused, e.g. "PK"
  *   INKSPIN_ELIGIBILITY_MODE         "any" = any wallet in a permitted country (the contract still caps spins per wallet); default "list"
  * Files: deployments/<network>.json and deployments/<network>.eligible.json
  *        ({ "addresses": ["0x…"] } — the finite pre-authorised wallet list).
@@ -58,11 +60,11 @@ export async function GET(req: Request) {
   const key = process.env.INKSPIN_ELIGIBILITY_SIGNER_KEY as Hex | undefined;
   if (!key) return deny(503, "The eligibility service is not configured.");
 
-  const allowedCountries = (process.env.INKSPIN_ALLOWED_COUNTRIES ?? "").split(",").map((c) => c.trim().toUpperCase()).filter(Boolean);
-  if (network === "ink" && allowedCountries.length === 0) return deny(503, "No permitted jurisdictions are configured, so nobody is eligible.");
-  if (allowedCountries.length > 0) {
-    const country = (req.headers.get("x-vercel-ip-country") ?? req.headers.get("cf-ipcountry") ?? "").toUpperCase();
-    if (!country || !allowedCountries.includes(country)) return deny(200, "Paid spins are not available in your location.");
+  const rule = countryRule();
+  if (network === "ink" && noCountriesConfigured(rule)) return deny(503, "No permitted countries are configured, so nobody is eligible.");
+  if (!noCountriesConfigured(rule)) {
+    const decision = countryDecision(rule, req.headers.get("x-vercel-ip-country") ?? req.headers.get("cf-ipcountry"));
+    if (!decision.ok) return deny(200, decision.reason!);
   }
 
   let dep;

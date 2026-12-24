@@ -12,7 +12,7 @@ export default function Page() {
         <p>InkSpin (inkspin.fun) is a capsule machine on the Ink network. Each spin costs a fixed 5 USDC and draws one capsule from a fixed, prefunded edition. The capsule’s tokens can then be claimed by the wallet that spun.</p>
 
         <h2>2. Who can take part</h2>
-        <p>You must be of legal age where you live and allowed to take part in paid prize draws there. Spins are only offered in the locations InkSpin has chosen to serve, and using tools to get around location checks is not permitted. Each wallet has a spin limit per edition, enforced by the contract.</p>
+        <p>You must be of legal age where you live and allowed to take part in paid prize draws there. Spins are not offered in Pakistan, and using tools to get around location checks is not permitted. Each wallet has a spin limit per edition, enforced by the contract.</p>
 
         <h2>3. Price, odds and prizes</h2>
         <p>The price, the remaining capsules and each token’s chance are shown before you spin and come straight from the contract. Each capsule holds a fixed amount set before the edition opens. A capsule may be worth less than its price. Odds never depend on how much you spend, trade or hold, and a draw cannot be retried for a different result.</p>

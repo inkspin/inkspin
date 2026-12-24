@@ -4,6 +4,7 @@ import { privateKeyToAccount } from "viem/accounts";
 import { chainHead } from "@/domain/entropy";
 import { ANVIL_KEYS, LOCAL_ENTROPY_LENGTH, LOCAL_ENTROPY_SEED, LOCAL_ROLES } from "@/lib/chain/local-keys";
 import { CHAIN_IDS, CHAINS, RPC_URLS } from "@/lib/chain/networks";
+import { countryRule, describeRule, noCountriesConfigured } from "@/lib/server/eligibility";
 import { ethUsd } from "@/lib/server/kyber";
 
 export const dynamic = "force-dynamic";
@@ -50,7 +51,7 @@ export async function GET(req: Request) {
     }
   } catch {}
 
-  const countries = (process.env.INKSPIN_ALLOWED_COUNTRIES ?? "").split(",").map((c) => c.trim().toUpperCase()).filter(Boolean);
+  const rule = countryRule();
   return NextResponse.json(
     {
       network: net,
@@ -59,7 +60,7 @@ export async function GET(req: Request) {
       revealer,
       revealerBalance,
       entropy: secret ? { head: chainHead(secret, length), length } : null,
-      eligibility: { mode: process.env.INKSPIN_ELIGIBILITY_MODE === "any" ? "any" : "list", countries: net === "local" ? ["ANY"] : countries },
+      eligibility: { mode: process.env.INKSPIN_ELIGIBILITY_MODE === "any" ? "any" : "list", countries: net === "local" ? ["ANY"] : noCountriesConfigured(rule) ? [] : rule.all ? ["ALL"] : rule.allowed, blocked: net === "local" ? [] : rule.blocked, description: net === "local" ? "test accounts" : describeRule(rule) },
       ethUsd: net === "ink" ? await ethUsd(USDC_INK) : null,
     },
     { headers: { "Cache-Control": "no-store" } },
