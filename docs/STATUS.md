@@ -20,3 +20,4 @@ Nothing here has been independently audited.
 | Legal pages | Drafts | — | — | Need a lawyer |
 | WalletConnect | — | — | — | Not bundled |
 | Operator page | Read-only, prepares unsigned calldata | Covered by overflow/browser smoke tests | — | No server-side operator auth (none needed: it has no privileged action) |
+| Website | Play money only, no real tokens | Live site checked at phone and desktop sizes | https://inkspin.vercel.app, deployed from `main` | Paid spins switched off |
