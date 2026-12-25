@@ -226,7 +226,7 @@ export function PlayPanel({ chainExtras }: { chainExtras?: (receipt: DrawReceipt
             Spin the machine. <span className="text-violet">Collect Ink.</span>
           </h1>
           <p className="mt-3 hidden max-w-md text-lg text-ink-soft md:block">
-            {view.slots.length} tokens. {view.totalInitial} capsules. One Inkbook. {view.entry.usdLabel} a spin: turn the dial, crack a capsule and stamp a two-colour print of an Ink token into your collection.
+            {view.slots.length} tokens. {loaded ? `${view.totalInitial} capsules. ` : ""}One Inkbook. {view.entry.usdLabel} a spin: turn the dial, crack a capsule and stamp a two-colour print of an Ink token into your collection.
           </p>
         </div>
 
