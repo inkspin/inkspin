@@ -18,7 +18,7 @@ const REPS = 10; // strip = prize list repeated, so a stop always travels forwar
  * flight, and stop one by one on the prizes the contract actually paid. Nothing here decides an
  * outcome: the stop positions come from the settled spin read back from the chain.
  */
-export function Machine({ count, onPull, canPull }: { count: number; onPull: () => void; canPull: boolean }) {
+export function Machine({ count, onPull, canPull, hint }: { count: number; onPull: () => void; canPull: boolean; hint?: string | null }) {
   const s = usePool();
   const reduced = usePrefersReducedMotion();
   const prizes = s.pool?.prizes ?? [];
@@ -85,7 +85,7 @@ export function Machine({ count, onPull, canPull }: { count: number; onPull: () 
                 : "Spin accepted · drawing your prizes"
             : canPull
               ? "Pull the lever or press Spin"
-              : " ";
+              : (hint ?? " ");
 
   const hot = spinning || s.stage === "wallet";
 

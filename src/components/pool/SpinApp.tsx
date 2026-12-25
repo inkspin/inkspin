@@ -39,7 +39,7 @@ export function SpinApp() {
         <div className="min-w-0 space-y-6">
           {live ? (
             <>
-              <Machine count={ctl.count} onPull={ctl.go} canPull={!ctl.reason && s.stage === "idle" && !s.busy} />
+              <Machine count={ctl.count} onPull={ctl.go} canPull={!ctl.reason && s.stage === "idle" && !s.busy} hint={ctl.reason} />
               <Carousel prizes={pool.prizes} selected={selected} onSelect={setSelected} />
               <PrizeDetail p={pool.prizes[selected] ?? pool.prizes[0]} explorer={s.explorer} />
             </>
