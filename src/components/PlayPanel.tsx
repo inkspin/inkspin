@@ -23,7 +23,7 @@ const STATUS_COPY: Record<string, string> = {
   confirming: "Request sent. Waiting for the network to include it.",
   randomness: "Draw accepted. Waiting for the randomness provider.",
   finalizing: "Random word received. Settling the draw on chain.",
-  stalled: "The randomness request is overdue. New draws are halted; your draw is not lost.",
+  stalled: "The randomness request is overdue, so this draw cannot settle normally. Contact support; new spins are stopped.",
 };
 
 /**

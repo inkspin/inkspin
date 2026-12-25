@@ -36,15 +36,17 @@ export interface ChainVerification {
   message?: string;
 }
 
-const CHUNK = 5000n;
+/** Ink's public RPC refuses eth_getLogs over more than 1,000 blocks (-32602), so stay under it. */
+const CHUNK = 1000n;
 
 /** Bounded log reads from the deployment block. */
 export async function readLogs<const E extends (typeof EVENTS)[keyof typeof EVENTS]>(client: PublicClient, address: Address, event: E, fromBlock: bigint, toBlock: bigint, args?: Record<string, unknown>) {
-  const out = [];
-  for (let from = fromBlock; from <= toBlock; from += CHUNK) {
-    const to = from + CHUNK - 1n > toBlock ? toBlock : from + CHUNK - 1n;
-    out.push(...(await client.getLogs({ address, event, fromBlock: from, toBlock: to, args: args as never })));
-  }
+  const ranges: [bigint, bigint][] = [];
+  for (let from = fromBlock; from <= toBlock; from += CHUNK) ranges.push([from, from + CHUNK - 1n > toBlock ? toBlock : from + CHUNK - 1n]);
+  const get = ([from, to]: [bigint, bigint]) => client.getLogs({ address, event, fromBlock: from, toBlock: to, args: args as never });
+  const out: Awaited<ReturnType<typeof get>> = [];
+  // A few ranges at a time, kept in block order.
+  for (let i = 0; i < ranges.length; i += 4) for (const part of await Promise.all(ranges.slice(i, i + 4).map(get))) out.push(...part);
   return out;
 }
 

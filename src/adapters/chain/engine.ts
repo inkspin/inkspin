@@ -5,7 +5,7 @@ import { injected } from "wagmi/connectors";
 import { FIRST_PRESS } from "@/domain/manifest";
 import type { DrawReceipt, DrawStatus, EditionStatus, EditionView, Mode } from "@/domain/types";
 import { type Deployment, fetchDeployment } from "@/lib/chain/deployment";
-import { inkSpinMachineAbi, mockErc20Abi } from "@/lib/chain/generated";
+import { inkSpinEntropyAbi, inkSpinMachineAbi, mockErc20Abi } from "@/lib/chain/generated";
 import { formatUnitsExact } from "@/domain/units";
 import { CHAIN_IDS, CHAINS, EXPLORERS, RPC_URLS } from "@/lib/chain/networks";
 import { env } from "@/lib/env";
@@ -283,6 +283,19 @@ export class ChainEngine implements Engine {
       busy: pendingDrawId !== 0n,
     };
 
+    // A pending request whose block hash has left the 256-block window can never be revealed
+    // (the randomness contract has no reroll or refund by design), so the edition cannot continue.
+    let expired = false;
+    if (pendingDrawId !== 0n && dep.provider) {
+      try {
+        const pd = (await read("getDraw", [pendingDrawId])) as { requestId: bigint; status: number };
+        if (pd.status === 1) {
+          const [, reqBlock, pinned, fulfilled] = (await client.readContract({ address: dep.provider, abi: inkSpinEntropyAbi, functionName: "getRequest", args: [pd.requestId] })) as [Address, bigint, Hex, boolean];
+          expired = !fulfilled && /^0x0+$/.test(pinned) && block.number > BigInt(reqBlock) + 1n + 256n;
+        }
+      } catch {}
+    }
+
     const account = getAccount(config);
     const address = account.address;
     const wrongChain = Boolean(address) && account.chainId !== dep.chainId;
@@ -306,6 +319,9 @@ export class ChainEngine implements Engine {
         return !t?.request || (raw[i].status >= 3 && !t.settle) || (raw[i].status === 4 && !t.claim);
       });
       if (needTx) {
+        // Transaction links are cosmetic: a failed log read must never stop the page from seeing a
+        // pending draw (that is what triggers the reveal).
+        try {
         const from = BigInt(dep.deploymentBlock);
         const [rq, st, cl] = await Promise.all([
           readLogs(client, dep.machine, EVENTS.requested, from, block.number, { player: address }),
@@ -316,6 +332,7 @@ export class ChainEngine implements Engine {
         rq.forEach((l) => put(l.args.drawId!, "request", l.transactionHash));
         st.forEach((l) => put(l.args.drawId!, "settle", l.transactionHash));
         cl.forEach((l) => put(l.args.drawId!, "claim", l.transactionHash));
+        } catch {}
       }
       const opened = this.readOpened(address);
       const pulls = new Map<string, number>();
@@ -329,7 +346,7 @@ export class ChainEngine implements Engine {
           pulls.set(slug, pullNumber);
         }
         let st: DrawStatus = STATUS[d.status] ?? "failed";
-        if (d.status === 1 && (halted || block.timestamp > d.deadline)) st = "stalled";
+        if (d.status === 1 && (halted || expired || block.timestamp > d.deadline)) st = "stalled";
         const t = this.txs.get(id.toString());
         return {
           id: this.receiptId(id),
@@ -355,7 +372,8 @@ export class ChainEngine implements Engine {
 
     const mine = draws.some((d) => d.status === "randomness" || d.status === "finalizing" || d.status === "stalled" || d.status === "signing" || d.status === "confirming");
     let blocked: string | null = null;
-    if (status === "draft") blocked = "This edition has not opened yet.";
+    if (expired) blocked = "Spins are closed on this edition. A draw’s randomness was not revealed within its time window, so the machine cannot take new spins. No new payment will be taken.";
+    else if (status === "draft") blocked = "This edition has not opened yet.";
     else if (status === "closed") blocked = "This edition has ended. Settled rewards can still be claimed.";
     else if (status === "complete") blocked = "Edition complete. Every capsule has been drawn.";
     else if (status === "halted") blocked = REVERT_COPY.MachineHalted;
@@ -502,6 +520,9 @@ export class ChainEngine implements Engine {
     } finally {
       this.localPending = null;
     }
+    // Ask the server to reveal at once; the loop keeps asking while the draw is pending.
+    this.lastPoke = 0;
+    void this.pokeReveal();
     await this.tick();
     const made = this.snapshot.draws.filter((d) => d.chain?.player.toLowerCase() === player.toLowerCase()).at(-1);
     const live = this.snapshot.draws.find((d) => ["randomness", "finalizing", "stalled"].includes(d.status) || ((d.status === "settled" || d.status === "claimed") && !d.openedAt)) ?? made;
