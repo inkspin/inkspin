@@ -1,0 +1,44 @@
+# Backstop for randomness reveals. Players' pages ask the site to reveal while a draw is pending;
+# this job asks too, every few minutes, so a draw settles even if nobody keeps a page open.
+# Each call performs one public, deterministic step (reveal, then finalize) and chooses nothing.
+# A failing run means the reveal itself is failing: check it before the pin window runs out
+# (about 2.3 hours on Ink for new randomness contracts).
+name: Reveal backstop
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: reveal-backstop
+  cancel-in-progress: false
+
+jobs:
+  reveal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Advance the pending draw on Ink
+        run: |
+          set -u
+          last=""
+          for i in 1 2 3 4 5 6; do
+            body=$(curl -sS -m 40 -X POST "https://inkspin.fun/api/reveal?network=ink" || echo '{"state":"unreachable"}')
+            state=$(printf '%s' "$body" | jq -r '.state // "bad-reply"' 2>/dev/null || echo bad-reply)
+            echo "call $i: $body"
+            last="$state"
+            case "$state" in
+              idle|disabled) exit 0 ;;                 # nothing pending, or Ink not enabled
+              expired) echo "::warning::The pending draw's pin window has passed; it can never be revealed. Spins on this edition are closed."; exit 0 ;;
+              revealed|waiting|waiting-block|busy) sleep 5 ;;  # progress: take the next step
+              finalized) sleep 2 ;;
+              *) sleep 5 ;;                              # retry, reverted, unreachable…
+            esac
+          done
+          case "$last" in
+            idle|disabled|revealed|finalized|waiting|waiting-block|busy) exit 0 ;;
+            *) echo "::error::The reveal is failing (last state: $last). A pending draw must be revealed within its pin window."; exit 1 ;;
+          esac

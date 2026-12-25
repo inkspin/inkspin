@@ -283,7 +283,8 @@ export class ChainEngine implements Engine {
       busy: pendingDrawId !== 0n,
     };
 
-    // A pending request whose block hash has left the 256-block window can never be revealed
+    // A pending request whose block hash has left the pin window (256 blocks, or 8191 where the
+    // randomness contract can read the EIP-2935 history) can never be revealed
     // (the randomness contract has no reroll or refund by design), so the edition cannot continue.
     let expired = false;
     if (pendingDrawId !== 0n && dep.provider) {
@@ -291,7 +292,9 @@ export class ChainEngine implements Engine {
         const pd = (await read("getDraw", [pendingDrawId])) as { requestId: bigint; status: number };
         if (pd.status === 1) {
           const [, reqBlock, pinned, fulfilled] = (await client.readContract({ address: dep.provider, abi: inkSpinEntropyAbi, functionName: "getRequest", args: [pd.requestId] })) as [Address, bigint, Hex, boolean];
-          expired = !fulfilled && /^0x0+$/.test(pinned) && block.number > BigInt(reqBlock) + 1n + 256n;
+          // Older randomness contracts have no pinWindow(): they only see 256 blocks back.
+          const window = (await client.readContract({ address: dep.provider, abi: inkSpinEntropyAbi, functionName: "pinWindow" }).catch(() => 256n)) as bigint;
+          expired = !fulfilled && /^0x0+$/.test(pinned) && block.number > BigInt(reqBlock) + 1n + window;
         }
       } catch {}
     }

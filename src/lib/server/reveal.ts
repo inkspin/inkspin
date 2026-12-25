@@ -2,7 +2,7 @@ import { type Address, type Hex, keccak256, type PublicClient, type WalletClient
 import { ENTROPY_KIND, revealFor } from "@/domain/entropy";
 import { inkSpinEntropyAbi, inkSpinMachineAbi } from "@/lib/chain/generated";
 
-export type RevealState = "idle" | "waiting" | "waiting-block" | "revealed" | "finalized" | "reverted";
+export type RevealState = "idle" | "waiting" | "waiting-block" | "revealed" | "finalized" | "reverted" | "expired";
 
 /**
  * Advances a machine's pending draw by exactly one public, deterministic step:
@@ -34,9 +34,13 @@ export async function advanceDraw(opts: { pub: PublicClient; wallet: WalletClien
   };
 
   if (draw.status === 1) {
-    const [, blockNumber, , fulfilled] = await pub.readContract({ ...E, functionName: "getRequest", args: [draw.requestId] });
+    const [, blockNumber, pinned, fulfilled] = await pub.readContract({ ...E, functionName: "getRequest", args: [draw.requestId] });
     if (fulfilled) return { state: "waiting", drawId: drawId.toString() };
-    if ((await pub.getBlockNumber({ cacheTime: 0 })) <= BigInt(blockNumber) + 1n) return { state: "waiting-block", drawId: drawId.toString() };
+    const head = await pub.getBlockNumber({ cacheTime: 0 });
+    if (head <= BigInt(blockNumber) + 1n) return { state: "waiting-block", drawId: drawId.toString() };
+    // Past the pin window with no pin, the block hash is gone for good: no reveal can succeed.
+    const window = (await pub.readContract({ ...E, functionName: "pinWindow" }).catch(() => 256n)) as bigint;
+    if (/^0x0+$/.test(pinned) && head > BigInt(blockNumber) + 1n + window) return { state: "expired", drawId: drawId.toString() };
     const length = Number(await pub.readContract({ ...E, functionName: "chainLength" }));
     const { request } = await pub.simulateContract({ ...E, functionName: "reveal", args: [draw.requestId, revealFor(secret, length, Number(draw.requestId))], account });
     const r = await send(request);

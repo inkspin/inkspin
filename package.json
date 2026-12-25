@@ -40,7 +40,8 @@
     "tokens:retest": "tsx scripts/tokens/retest-holder.ts",
     "launch:status": "tsx scripts/launch-status.ts",
     "launch:rehearse": "tsx scripts/rehearse-launch.ts",
-    "edition:cost": "tsx scripts/edition/cost.ts"
+    "edition:cost": "tsx scripts/edition/cost.ts",
+    "randomness:check-history": "tsx scripts/randomness/check-history.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",

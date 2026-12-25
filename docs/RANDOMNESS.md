@@ -137,7 +137,9 @@ design, written in one day, and has not been independently reviewed.**
    `head = H^N(secret)`, `H(x) = keccak256(abi.encode(x))` (`npm run randomness:commit`).
    Only `head` and `N` go on chain.
 2. The machine requests a word. The contract records the request's block number.
-3. After the next block exists, anyone can `pin` its hash (must happen within 256 blocks).
+3. After the next block exists, anyone can `pin` its hash. The `blockhash` opcode reaches back
+   256 blocks; past that, the contract reads the EIP-2935 history contract, which Ink runs and
+   which serves 8191 blocks (about 2.3 hours on Ink). `pinWindow()` reports the window.
 4. The revealer submits `x_k = H^(N-k)(secret)`. The contract checks `H(x_k)` equals the
    previous commitment, then delivers
    `word = keccak256(abi.encode(x_k, blockHash, requestId, machine, chainId, provider))`.
@@ -152,7 +154,7 @@ design, written in one day, and has not been independently reviewed.**
 | Operator cannot refuse an outcome it dislikes | **No.** It can withhold the reveal. That stalls and halts its own machine, the player's fee stays escrowed, and `close()` is blocked — a strong deterrent, not a prevention |
 | Safe if the operator colludes with Ink's block producer | **No** |
 | Survives loss of the secret | **No.** A lost secret stalls the edition permanently |
-| Survives a missed 256-block pin window | **No.** There is deliberately no fallback: one would let the operator wait out the window and know outcomes in advance. The revealer pins within a block or two; players can pin too |
+| Survives a missed pin window (8191 blocks on Ink, 256 where EIP-2935 is absent) | **No.** There is deliberately no fallback without the block hash: one would let the operator wait out the window and know outcomes in advance. The site reveals within seconds, a scheduled job retries every few minutes, and anyone can pin |
 | No player-supplied seed | The adapter interface takes no arguments. A player seed would remove the block-producer assumption for the player's benefit; adding it means changing the machine contract |
 
 ### Operating it
@@ -163,8 +165,18 @@ design, written in one day, and has not been independently reviewed.**
 - Run exactly one revealer: `INKSPIN_NETWORK=ink INKSPIN_REVEALER_KEY=… npm run randomness:reveal`.
   The revealer key only pays gas. The service refuses to start if the secret does not match the
   on-chain commitment.
-- Monitor: a pending draw older than ~30 s means the revealer is down. You have 256 blocks to
-  pin (anyone can), then until the request timeout before the draw is flagged as stalled.
+- Monitor: a pending draw older than ~30 s means the revealer is down. You have the pin window
+  (`pinWindow()` blocks: about 2.3 hours on Ink) to pin, which anyone can do; after a pin the
+  reveal has no deadline at the randomness contract.
+
+### Incident, 2026-12-25 (edition 3)
+Edition 3's randomness contract predates the EIP-2935 fallback (256-block window). The site read
+logs in 5,000-block chunks, which Ink's RPC refuses (limit 1,000), so the page never saw the first
+draw as pending and never asked the server to reveal. The window passed and draw 1 can never be
+fulfilled: the machine cannot take spins, cannot close, and its prize inventory and the 5 USDC
+entry stay locked. Fixed since: 1,000-block log chunks, log reads that cannot block the reveal, a
+reveal request right after each spin, a scheduled reveal job, and the history fallback above for
+new randomness contracts.
 
 ### Still required before real money
 Independent review of this contract and the machine; a fork test on Ink mainnet state;

@@ -42,16 +42,23 @@ import {IRandomnessAdapter, IRandomnessConsumer} from "./interfaces/IRandomnessA
 ///
 ///         LIVENESS
 ///         --------
-///         `blockhash` only reaches back 256 blocks. If a request is neither pinned nor revealed
-///         within 256 blocks of `B + 1` (minutes on a fast L2), its hash is gone and that request
-///         can NEVER be fulfilled; because reveals are ordered, the provider is then permanently
-///         stuck. `pin` is permissionless precisely so that any player, keeper or bystander can
+///         `blockhash` only reaches back 256 blocks (about 4 minutes on Ink). Where the chain runs
+///         the EIP-2935 block-hash history contract (Ink does), `pin` falls back to it, which
+///         serves the last 8191 blocks (about 2.3 hours on Ink); `pinWindow()` reports which
+///         window applies. If a request is neither pinned nor revealed within that window, its
+///         hash is gone and that request can NEVER be fulfilled; because reveals are ordered, the
+///         provider is then permanently stuck. `pin` is permissionless precisely so that any player, keeper or bystander can
 ///         secure the hash in time; after a pin the reveal may come arbitrarily late.
 ///         There is deliberately NO fallback that works without the block hash (for example
 ///         "use the secret alone" or "use a later block"): with such a fallback the operator could
 ///         let the window lapse on purpose and would then know, or get to choose among, outcomes
 ///         before deciding whether to proceed.
 contract InkSpinEntropy is IRandomnessAdapter, ReentrancyGuard {
+    /// @notice EIP-2935 system contract: returns the hash of any of the last 8191 blocks. Its
+    ///         address is fixed by the EIP and cannot hold other code.
+    address public constant HISTORY = 0x0000F90827F1C53a10cb7A02335B175320002935;
+    /// @notice Blocks the history contract serves (EIP-2935 HISTORY_SERVE_WINDOW).
+    uint256 public constant HISTORY_WINDOW = 8191;
     struct Request {
         address consumer;
         uint64 blockNumber;
@@ -163,9 +170,24 @@ contract InkSpinEntropy is IRandomnessAdapter, ReentrancyGuard {
         uint256 target = uint256(req.blockNumber) + 1;
         if (block.number <= target) revert BlockhashUnavailable(requestId); // block not produced yet
         hash_ = blockhash(target);
-        if (hash_ == bytes32(0)) revert BlockhashUnavailable(requestId); // outside the 256-block window
+        if (hash_ == bytes32(0)) hash_ = _historicalHash(target); // older than 256 blocks
+        if (hash_ == bytes32(0)) revert BlockhashUnavailable(requestId); // outside every window
         req.pinnedHash = hash_;
         emit Pinned(requestId, hash_);
+    }
+
+    /// @dev The canonical hash of `target` from the EIP-2935 history contract, or zero when it is
+    ///      absent, out of its window, or answers with anything but one 32-byte word.
+    function _historicalHash(uint256 target) private view returns (bytes32) {
+        if (HISTORY.code.length == 0 || block.number - target > HISTORY_WINDOW) return bytes32(0);
+        (bool ok, bytes memory ret) = HISTORY.staticcall(abi.encode(target));
+        if (!ok || ret.length != 32) return bytes32(0);
+        return abi.decode(ret, (bytes32));
+    }
+
+    /// @notice How many blocks after `B + 1` a request's block hash can still be pinned here.
+    function pinWindow() external view returns (uint256) {
+        return HISTORY.code.length == 0 ? 256 : HISTORY_WINDOW;
     }
 
     /// @notice Reveal the next chain link and deliver the word to the consumer.
