@@ -25,11 +25,11 @@ export function pct(odds: number) {
 
 export const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
-export const RARITY_STYLE: Record<Rarity, { dot: string; chip: string; bar: string }> = {
-  Common: { dot: "bg-ink-soft", chip: "bg-card text-ink-soft border-line", bar: "bg-ink-soft/60" },
-  Rare: { dot: "bg-violet", chip: "bg-lilac text-violet border-violet/40", bar: "bg-violet" },
-  Epic: { dot: "bg-persimmon", chip: "bg-[#ffe3da] text-[#b8401f] border-persimmon/40", bar: "bg-persimmon" },
-  Legendary: { dot: "bg-gold", chip: "bg-[#fff2cc] text-gold border-gold/40", bar: "bg-gold" },
+export const RARITY_STYLE: Record<Rarity, { dot: string; chip: string; bar: string; tile: string; glow: string }> = {
+  Common: { dot: "bg-ink-soft", chip: "bg-card text-ink-soft border-line", bar: "bg-ink-soft/60", tile: "border-[#4b3f6b] bg-[#241653]", glow: "#b9aee0" },
+  Rare: { dot: "bg-violet", chip: "bg-lilac text-violet border-violet/40", bar: "bg-violet", tile: "border-[#7c5cf5] bg-[#2a1a66]", glow: "#7c5cf5" },
+  Epic: { dot: "bg-persimmon", chip: "bg-[#ffe3da] text-[#b8401f] border-persimmon/40", bar: "bg-persimmon", tile: "border-[#ff663f] bg-[#3a1a3d]", glow: "#ff663f" },
+  Legendary: { dot: "bg-gold", chip: "bg-[#fff2cc] text-gold border-gold/40", bar: "bg-gold", tile: "border-[#f6d462] bg-[#3a2c1a]", glow: "#f6d462" },
 };
 
 export function RarityBadge({ rarity, className = "" }: { rarity: Rarity; className?: string }) {
@@ -59,7 +59,7 @@ export function TierBar({ prizes, className = "" }: { prizes: PrizeView[]; class
     <div className={className}>
       <div className="flex h-2.5 w-full gap-1 overflow-hidden rounded-full" role="img" aria-label={ts.map((t) => `${t.rarity} ${pct(t.odds)}`).join(", ")}>
         {ts.map((t) => (
-          <div key={t.rarity} className={`${RARITY_STYLE[t.rarity].bar} rounded-full`} style={{ width: `${t.odds * 100}%` }} />
+          <div key={t.rarity} className={`grow-x ${RARITY_STYLE[t.rarity].bar} rounded-full`} style={{ width: `${t.odds * 100}%` }} />
         ))}
       </div>
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-soft">

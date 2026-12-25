@@ -3,6 +3,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import localFont from "next/font/local";
 import { LocalPrompt } from "@/components/pool/LocalPrompt";
+import { Ambient } from "@/components/pool/motion";
 import { Footer } from "@/components/Footer";
 import { TopBar } from "@/components/TopBar";
 import { env } from "@/lib/env";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
+          <Ambient />
           <a href="#main" className="sr-only-live focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-card focus:p-2">
             Skip to content
           </a>

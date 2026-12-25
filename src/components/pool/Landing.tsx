@@ -5,6 +5,7 @@ import { LINEUP } from "@/lib/pool/lineup";
 import { usePool } from "@/lib/pool/store";
 import { TokenIcon } from "../TokenIcon";
 import { Activity } from "./Activity";
+import { CountUp, FadeUp, FloatingTokens, MiniReels, SkeletonRows } from "./motion";
 import { fmtEth, pct, PrizeRow, RarityBadge, TierBar, tiers, usd, useEthUsd } from "./ui";
 
 const STEPS = [
@@ -29,10 +30,10 @@ export function Landing() {
   const top = live ? [...pool.prizes].sort((a, b) => a.odds - b.odds).slice(0, 3) : [];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <div className="mx-auto max-w-6xl overflow-x-clip px-4 sm:px-6">
       {/* hero */}
       <section className="grid items-center gap-10 pb-16 pt-12 md:grid-cols-[1.1fr_1fr] md:pt-20">
-        <div>
+        <div className="rise-in">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card/80 px-3 py-1 text-xs font-semibold">
             <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-mint-deep" : "bg-ink-soft/40"}`} aria-hidden="true" />
             {live ? (s.network === "local" ? "Live on the local test chain" : "Live on Ink") : s.status === "not-launched" ? "Opening soon on Ink" : "Built on Ink"}
@@ -46,7 +47,7 @@ export function Landing() {
             InkSpin is a prize machine for the Ink ecosystem. Pay a little ETH, pull a random token from a transparent prize pool, and discover coins you’d never have gone looking for.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/app" className="btn btn-primary" data-testid="launch-app">
+            <Link href="/app" className="btn btn-primary btn-shine" data-testid="launch-app">
               Launch app
             </Link>
             <a href="#pool" className="btn !min-h-14 !px-6">
@@ -65,7 +66,8 @@ export function Landing() {
           </ul>
         </div>
 
-        <div className="relative">
+        <div className="rise-in relative" style={{ animationDelay: "160ms" }}>
+          <FloatingTokens />
           <div className="absolute -inset-y-6 inset-x-0 -z-10 rounded-[2.5rem] sm:-inset-6 bg-gradient-to-br from-lilac via-transparent to-mint/30 blur-2xl" aria-hidden="true" />
           <div className="rounded-[2rem] border border-line bg-card/85 p-5 shadow-[0_20px_60px_rgba(52,32,128,0.15)] backdrop-blur" data-testid="hero-pool-card">
             <div className="flex items-center justify-between">
@@ -75,7 +77,10 @@ export function Landing() {
               </div>
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${live ? "bg-mint/40 text-mint-deep" : "bg-lilac text-ink-soft"}`}>{live ? "● Live" : "Soon"}</span>
             </div>
-            <div className="mt-4 grid gap-2">
+            <div className="mt-4">
+              <MiniReels />
+            </div>
+            <div className="mt-3 grid gap-2">
               {live
                 ? top.map((p) => <PrizeRow key={p.index} p={p} compact />)
                 : LINEUP.slice(0, 3).map((t) => (
@@ -101,6 +106,7 @@ export function Landing() {
 
       {/* how it works */}
       <section className="py-14" aria-labelledby="how">
+        <FadeUp>
         <p className="eyebrow">How it works</p>
         <h2 id="how" className="mt-2 font-display text-4xl font-extrabold tracking-tight">
           Four steps, start to finish.
@@ -108,7 +114,8 @@ export function Landing() {
         <p className="mt-2 text-ink-soft">One spin, one transaction. You see the odds before you pay, not after.</p>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(([t, d, icon], i) => (
-            <li key={t} className="rounded-3xl border border-line bg-card/80 p-5">
+            <li key={t}>
+              <FadeUp delay={i * 120} className="tilt h-full rounded-3xl border border-line bg-card/80 p-5">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-lilac">
                   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -119,14 +126,17 @@ export function Landing() {
               </div>
               <h3 className="mt-4 font-display text-xl font-bold">{t}</h3>
               <p className="mt-1 text-sm leading-relaxed text-ink-soft">{d}</p>
+              </FadeUp>
             </li>
           ))}
         </ol>
+        </FadeUp>
       </section>
 
       {/* tiers */}
       {live && (
         <section className="py-14" aria-labelledby="tiers">
+        <FadeUp>
           <p className="eyebrow">Reward tiers</p>
           <h2 id="tiers" className="mt-2 font-display text-4xl font-extrabold tracking-tight">
             Some pulls are rarer than others.
@@ -147,6 +157,7 @@ export function Landing() {
               ))}
             </div>
           </div>
+        </FadeUp>
         </section>
       )}
 
@@ -161,10 +172,10 @@ export function Landing() {
             <p className="mt-2 text-ink-soft">Everything here is read live from the pool contract: what’s inside, your odds, and how much is left.</p>
             {live ? (
               <dl className="mt-6 grid grid-cols-2 gap-5">
-                <Stat label="Prizes inside" value={String(pool.prizes.length)} />
+                <Stat label="Prizes inside" value={<CountUp value={pool.prizes.length} />} />
                 <Stat label="Spin price" value={`${fmtEth(pool.price)} ETH`} sub={usd(pool.price, ethUsd) ?? undefined} />
-                <Stat label="Pulls stocked" value={String(pool.pullsAvailable)} />
-                <Stat label="Spins so far" value={String(pool.spinCount)} />
+                <Stat label="Pulls stocked" value={<CountUp value={pool.pullsAvailable} />} />
+                <Stat label="Spins so far" value={<CountUp value={pool.spinCount} />} />
               </dl>
             ) : (
               <p className="mt-6 rounded-2xl bg-lilac p-4 text-sm">
@@ -181,7 +192,9 @@ export function Landing() {
               {live && <span className="text-xs font-semibold text-mint-deep">● Live</span>}
             </div>
             <div className="mt-4 grid gap-2" data-testid="pool-prizes">
-              {live
+              {s.status === "loading" ? (
+                <SkeletonRows rows={5} />
+              ) : live
                 ? pool.prizes.map((p) => <PrizeRow key={p.index} p={p} />)
                 : LINEUP.map((t) => (
                     <div key={t.slug} className="flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5">
@@ -200,6 +213,7 @@ export function Landing() {
 
       {/* lineup */}
       <section className="py-14" aria-labelledby="lineup">
+        <FadeUp>
         <p className="eyebrow">The lineup</p>
         <h2 id="lineup" className="mt-2 font-display text-4xl font-extrabold tracking-tight">
           What’s in the machine.
@@ -207,53 +221,60 @@ export function Landing() {
         <p className="mt-2 max-w-2xl text-ink-soft">Ink tokens, each checked on chain before it’s stocked: real contract, real liquidity, and a test transfer that arrives in full.</p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {(live ? pool.prizes.map((p) => ({ slug: p.slug, symbol: p.symbol })) : LINEUP).map((t) => (
-            <li key={t.slug + t.symbol} className="inline-flex items-center gap-2 rounded-full border border-line bg-card/80 py-1.5 pl-1.5 pr-3.5 font-semibold">
+            <li key={t.slug + t.symbol} className="tilt inline-flex items-center gap-2 rounded-full border border-line bg-card/80 py-1.5 pl-1.5 pr-3.5 font-semibold">
               <TokenIcon slug={t.slug} symbol={t.symbol} size={26} />${t.symbol}
             </li>
           ))}
         </ul>
+        </FadeUp>
       </section>
 
       {/* why */}
       <section className="py-14" aria-labelledby="why">
+        <FadeUp>
         <p className="eyebrow">Why InkSpin</p>
         <h2 id="why" className="mt-2 font-display text-4xl font-extrabold tracking-tight">
           A discovery machine, not a lottery.
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {WHY.map(([t, d]) => (
-            <div key={t} className="rounded-3xl border border-line bg-card/80 p-6">
+          {WHY.map(([t, d], i) => (
+            <FadeUp key={t} delay={i * 100} className="tilt rounded-3xl border border-line bg-card/80 p-6">
               <h3 className="font-display text-xl font-bold">{t}</h3>
               <p className="mt-2 leading-relaxed text-ink-soft">{d}</p>
-            </div>
+            </FadeUp>
           ))}
         </div>
+        </FadeUp>
       </section>
 
       {/* activity */}
       {live && (
         <section className="py-14" aria-labelledby="activity">
+        <FadeUp>
           <p className="eyebrow">Onchain activity</p>
           <h2 id="activity" className="mt-2 font-display text-4xl font-extrabold tracking-tight">
             Every spin is out in the open.
           </h2>
           <p className="mt-2 text-ink-soft">Each spin and each prize is recorded on Ink for anyone to check.</p>
           <Activity className="mt-6" />
+        </FadeUp>
         </section>
       )}
 
       {/* cta */}
+      <FadeUp>
       <section className="my-14 rounded-[2rem] border border-line bg-gradient-to-br from-lilac to-card p-10 text-center">
         <h2 className="font-display text-4xl font-extrabold tracking-tight">Your next Ink token is one spin away.</h2>
-        <Link href="/app" className="btn btn-primary mt-6">
+        <Link href="/app" className="btn btn-primary btn-shine mt-6">
           Launch app
         </Link>
       </section>
+      </FadeUp>
     </div>
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
     <div>
       <dt className="eyebrow">{label}</dt>

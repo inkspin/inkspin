@@ -125,3 +125,41 @@ export function playStamp() {
   n.connect(f).connect(env(ac, 0.18, 0.002, 0.08));
   n.start();
 }
+
+/** A bright chime for a revealed prize: more notes for rarer tiers. tier 0 common … 3 legendary. */
+export function playWin(tier: number) {
+  const ac = audio();
+  if (!ac) return;
+  const scales = [[660], [660, 880], [587, 784, 988], [523, 659, 784, 1047, 1319]];
+  const notes = scales[Math.max(0, Math.min(3, tier))];
+  notes.forEach((freq, i) => {
+    const t = ac.currentTime + i * 0.09;
+    for (const [type, mult, peak] of [["triangle", 1, 0.16], ["sine", 2, 0.05]] as const) {
+      const o = ac.createOscillator();
+      o.type = type;
+      o.frequency.setValueAtTime(freq * mult, t);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5 + tier * 0.15);
+      o.connect(g).connect(ac.destination);
+      o.start(t);
+      o.stop(t + 0.8 + tier * 0.15);
+    }
+  });
+}
+
+/** Short rising whoosh when the reels start. */
+export function playWhoosh() {
+  const ac = audio();
+  if (!ac) return;
+  const n = noise(ac, 0.5);
+  const f = ac.createBiquadFilter();
+  f.type = "bandpass";
+  f.Q.value = 1.4;
+  const t = ac.currentTime;
+  f.frequency.setValueAtTime(300, t);
+  f.frequency.exponentialRampToValueAtTime(2400, t + 0.45);
+  n.connect(f).connect(env(ac, 0.12, 0.05, 0.4));
+  n.start();
+}

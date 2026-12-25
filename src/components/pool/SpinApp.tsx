@@ -6,7 +6,10 @@ import { LINEUP } from "@/lib/pool/lineup";
 import type { PrizeView, SpinView } from "@/lib/pool/read";
 import { poolStore, usePool } from "@/lib/pool/store";
 import { TokenIcon } from "../TokenIcon";
+import { useSound } from "@/lib/hooks";
 import { Activity } from "./Activity";
+import { Machine } from "./Machine";
+import { SkeletonRows } from "./motion";
 import { fmtEth, fmtToken, pct, RarityBadge, RARITY_STYLE, short, TierBar, usd, useEthUsd } from "./ui";
 import { WalletButton } from "./WalletButton";
 
@@ -17,6 +20,7 @@ export function SpinApp() {
   const pool = s.pool;
   const live = s.status === "ready" && pool && pool.version > 0;
   const [selected, setSelected] = useState(0);
+  const ctl = useSpinControl();
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6">
@@ -35,6 +39,7 @@ export function SpinApp() {
         <div className="min-w-0 space-y-6">
           {live ? (
             <>
+              <Machine count={ctl.count} onPull={ctl.go} canPull={!ctl.reason && s.stage === "idle" && !s.busy} />
               <Carousel prizes={pool.prizes} selected={selected} onSelect={setSelected} />
               <PrizeDetail p={pool.prizes[selected] ?? pool.prizes[0]} explorer={s.explorer} />
             </>
@@ -44,7 +49,7 @@ export function SpinApp() {
           {s.wallet.connected && live && <YourSpins />}
         </div>
         <div className="space-y-6">
-          <SpinPanel />
+          <SpinPanel ctl={ctl} />
           <Fairness />
         </div>
       </div>
@@ -58,9 +63,57 @@ export function SpinApp() {
         </section>
       )}
       <Faq />
+      {ctl.asking && <Ack onDone={ctl.answer} />}
     </div>
   );
 }
+
+/** Spin count, the first-spin check and the spin action, shared by the lever and the Spin button. */
+function useSpinControl() {
+  const s = usePool();
+  const store = poolStore();
+  const [count, setCount] = useState<1 | 3 | 5>(1);
+  const [ack, setAck] = useState(false);
+  const [asking, setAsking] = useState(false);
+  useEffect(() => {
+    try {
+      setAck(localStorage.getItem(ACK_KEY) === "1");
+    } catch {}
+  }, []);
+  const pool = s.pool;
+  const live = s.status === "ready" && pool && pool.version > 0;
+  const reason = !live
+    ? s.status === "not-launched"
+      ? "Spins open when the pool is stocked."
+      : "Reading the pool…"
+    : pool.paused
+      ? "Spins are paused right now."
+      : pool.pullsAvailable < count
+        ? pool.pullsAvailable === 0
+          ? "The pool is restocking. Check back shortly."
+          : `Only ${pool.pullsAvailable} pull${pool.pullsAvailable === 1 ? "" : "s"} stocked right now.`
+        : !s.wallet.connected
+          ? "Connect a wallet to spin."
+          : s.wallet.wrongChain
+            ? "Switch your wallet to Ink."
+            : null;
+  const go = () => {
+    if (reason || s.busy || s.stage !== "idle") return;
+    if (!ack) return setAsking(true);
+    void store.spin(count);
+  };
+  const answer = (ok: boolean) => {
+    setAsking(false);
+    if (!ok) return;
+    try {
+      localStorage.setItem(ACK_KEY, "1");
+    } catch {}
+    setAck(true);
+    void store.spin(count);
+  };
+  return { count, setCount, reason, go, asking, answer };
+}
+type SpinControl = ReturnType<typeof useSpinControl>;
 
 function NotOpen({ loading }: { loading: boolean }) {
   return (
@@ -68,6 +121,9 @@ function NotOpen({ loading }: { loading: boolean }) {
       <p className="eyebrow">{loading ? "Loading" : "Opening soon"}</p>
       <h2 className="mt-2 font-display text-2xl font-extrabold">{loading ? "Reading the pool on Ink…" : "The prize pool is being stocked."}</h2>
       {!loading && <p className="mt-2 text-ink-soft">Spins open as soon as the pool is funded on Ink. These tokens are lined up; amounts and odds will be read from the contract.</p>}
+      {loading ? (
+        <SkeletonRows rows={4} className="mt-5" />
+      ) : (
       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
         {LINEUP.map((t) => (
           <li key={t.slug} className="flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5">
@@ -77,6 +133,7 @@ function NotOpen({ loading }: { loading: boolean }) {
           </li>
         ))}
       </ul>
+      )}
     </div>
   );
 }
@@ -108,7 +165,7 @@ function Carousel({ prizes, selected, onSelect }: { prizes: PrizeView[]; selecte
               aria-selected={on}
               data-index={p.index}
               onClick={() => onSelect(p.index)}
-              className={`w-40 shrink-0 snap-center rounded-2xl border p-3 text-left transition ${on ? "border-violet bg-card shadow-[0_8px_24px_rgba(96,56,235,0.18)]" : "border-line bg-card/70 hover:border-ink-soft"}`}
+              className={`tilt w-40 shrink-0 snap-center rounded-2xl border p-3 text-left ${on ? "selected-ring border-transparent bg-card shadow-[0_8px_24px_rgba(96,56,235,0.18)]" : "border-line bg-card/70 hover:border-ink-soft"}`}
             >
               <div className="flex items-start justify-between">
                 <TokenIcon slug={p.slug} symbol={p.symbol} size={48} className="rounded-2xl" />
@@ -163,46 +220,28 @@ function PrizeDetail({ p, explorer }: { p: PrizeView; explorer?: string }) {
   );
 }
 
-function SpinPanel() {
+function SpinPanel({ ctl }: { ctl: SpinControl }) {
   const s = usePool();
-  const store = poolStore();
   const ethUsd = useEthUsd();
-  const [count, setCount] = useState<1 | 3 | 5>(1);
-  const [ack, setAck] = useState(false);
-  const [asking, setAsking] = useState(false);
-  useEffect(() => {
-    try {
-      setAck(localStorage.getItem(ACK_KEY) === "1");
-    } catch {}
-  }, []);
+  const [sound, setSound] = useSound();
+  const { count, setCount, reason, go } = ctl;
   const pool = s.pool;
   const live = s.status === "ready" && pool && pool.version > 0;
   const total = live ? pool.price * BigInt(count) : 0n;
-  const reason = !live
-    ? s.status === "not-launched"
-      ? "Spins open when the pool is stocked."
-      : "Reading the pool…"
-    : pool.paused
-      ? "Spins are paused right now."
-      : pool.pullsAvailable < count
-        ? pool.pullsAvailable === 0
-          ? "The pool is restocking. Check back shortly."
-          : `Only ${pool.pullsAvailable} pull${pool.pullsAvailable === 1 ? "" : "s"} stocked right now.`
-        : !s.wallet.connected
-          ? "Connect a wallet to spin."
-          : s.wallet.wrongChain
-            ? "Switch your wallet to Ink."
-            : null;
-
-  const go = () => {
-    if (!ack) return setAsking(true);
-    void store.spin(count);
-  };
+  const working = Boolean(s.busy) || s.stage !== "idle";
 
   return (
     <div className="rounded-3xl border border-line bg-card p-5 shadow-[0_16px_50px_rgba(52,32,128,0.12)]" data-testid="spin-panel">
       <div className="flex items-baseline justify-between">
-        <h2 className="font-display text-2xl font-extrabold">Spin</h2>
+        <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold">
+          Spin
+          <button type="button" className="btn btn-ghost btn-sm !min-h-8 !min-w-8 !px-0" aria-pressed={sound} aria-label={sound ? "Turn sound off" : "Turn sound on"} title={sound ? "Sound on" : "Sound off"} onClick={() => setSound(!sound)} data-testid="sound-toggle">
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor" fillOpacity={sound ? 0.25 : 0} />
+              {sound ? <path d="M13 7a4 4 0 0 1 0 6M15.3 4.8a7 7 0 0 1 0 10.4" /> : <path d="M13.5 7.5l4 5M17.5 7.5l-4 5" />}
+            </svg>
+          </button>
+        </h2>
         {live && (
           <span className="mono text-sm text-ink-soft">
             {fmtEth(pool.price)} ETH / spin{usd(pool.price, ethUsd) ? ` · ${usd(pool.price, ethUsd)}` : ""}
@@ -220,8 +259,9 @@ function SpinPanel() {
               role="radio"
               aria-checked={count === n}
               onClick={() => setCount(n)}
+              disabled={working}
               data-testid={`count-${n}`}
-              className={`min-h-12 rounded-2xl border-2 font-display text-xl font-extrabold transition ${count === n ? "border-ink bg-lilac" : "border-line hover:border-ink-soft"}`}
+              className={`min-h-12 rounded-2xl border-2 font-display text-xl font-extrabold transition active:scale-95 disabled:opacity-60 ${count === n ? "border-ink bg-lilac shadow-[0_3px_0_var(--ink)]" : "border-line hover:-translate-y-0.5 hover:border-ink-soft"}`}
             >
               {n}
             </button>
@@ -248,8 +288,16 @@ function SpinPanel() {
 
       <div className="mt-5">
         {s.wallet.connected || !live ? (
-          <button type="button" className="btn btn-primary w-full" disabled={Boolean(reason) || Boolean(s.busy)} onClick={go} data-testid="spin-button">
-            {s.busy ? "Working…" : live ? `Spin${count > 1 ? ` ×${count}` : ""} · ${fmtEth(total)} ETH` : "Spin"}
+          <button type="button" className={`btn btn-primary w-full ${!reason && !working ? "btn-shine" : ""}`} disabled={Boolean(reason) || working} onClick={go} data-testid="spin-button">
+            {working ? (
+              <>
+                <span className="spinner" aria-hidden="true" /> {s.stage === "wallet" ? "Confirm in wallet" : s.stage === "revealing" ? "Revealing…" : "Working…"}
+              </>
+            ) : live ? (
+              `Spin${count > 1 ? ` ×${count}` : ""} · ${fmtEth(total)} ETH`
+            ) : (
+              "Spin"
+            )}
           </button>
         ) : (
           <div className="flex flex-col items-stretch gap-2">
@@ -271,20 +319,6 @@ function SpinPanel() {
         <p className="mt-1 text-ink-soft">It’s held by the pool contract until your prizes are paid. Then it becomes pool revenue, which restocks prizes and runs InkSpin. If the randomness is never revealed, you get it all back plus a penalty.</p>
       </div>
 
-      {asking && (
-        <Ack
-          onDone={(ok) => {
-            setAsking(false);
-            if (ok) {
-              try {
-                localStorage.setItem(ACK_KEY, "1");
-              } catch {}
-              setAck(true);
-              void store.spin(count);
-            }
-          }}
-        />
-      )}
     </div>
   );
 }
@@ -340,7 +374,7 @@ function YourSpins() {
 function SpinCard({ sp, onRefund, busy }: { sp: SpinView; onRefund: () => void; busy: boolean }) {
   const label = { revealing: "Revealing…", settling: "Paying out…", settled: "Paid to your wallet", refundable: "Randomness missed: refund due", refunded: "Refunded" }[sp.state];
   return (
-    <li className="rounded-2xl border border-line p-4" data-testid="spin-card" data-state={sp.state}>
+    <li className="slide-in rounded-2xl border border-line p-4" data-testid="spin-card" data-state={sp.state}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold">
           Spin #{sp.id} · {sp.count} pull{sp.count > 1 ? "s" : ""}

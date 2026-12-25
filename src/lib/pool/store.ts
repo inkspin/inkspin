@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { type Address, BaseError, ContractFunctionRevertedError, createPublicClient, type Hex, http, keccak256, type PublicClient, UserRejectedRequestError } from "viem";
+import { type Address, BaseError, ContractFunctionRevertedError, createPublicClient, decodeEventLog, type Hex, http, keccak256, type PublicClient, type TransactionReceipt, UserRejectedRequestError } from "viem";
 import { type Config, createConfig } from "wagmi";
 import { connect, disconnect, getAccount, getConnectors, getWalletClient, reconnect, switchChain, watchAccount } from "wagmi/actions";
 import { injected } from "wagmi/connectors";
@@ -23,6 +23,10 @@ export type PoolSnapshot = {
   wallet: WalletState;
   /** What the app is doing for the player right now, in words. */
   busy: string | null;
+  /** Where the player's spin is, for the machine animation. */
+  stage: "idle" | "checking" | "wallet" | "pending" | "revealing";
+  /** The spin this page just made, until the player dismisses its reveal. */
+  current: { id: number; count: number } | null;
   error: string | null;
   explorer?: string;
 };
@@ -55,13 +59,25 @@ export function friendlyError(e: unknown): string {
   return e instanceof Error ? e.message : "Something went wrong.";
 }
 
+/** The spin id from the SpinRequested event in a spin's receipt. */
+function spinIdFrom(rc: TransactionReceipt, pool: Address): number | null {
+  for (const log of rc.logs) {
+    if (log.address.toLowerCase() !== pool.toLowerCase()) continue;
+    try {
+      const ev = decodeEventLog({ abi: inkSpinPoolAbi, data: log.data, topics: log.topics });
+      if (ev.eventName === "SpinRequested") return Number((ev.args as { spinId: bigint }).spinId);
+    } catch {}
+  }
+  return null;
+}
+
 function networkOf(): PoolNetwork {
   return env.defaultMode === "local" && env.enableLocalChain ? "local" : "ink";
 }
 
 class PoolStore {
   private listeners = new Set<() => void>();
-  private snap: PoolSnapshot = { network: networkOf(), status: "loading", recent: [], wallet: { connected: false, wrongChain: false }, busy: null, error: null };
+  private snap: PoolSnapshot = { network: networkOf(), status: "loading", recent: [], wallet: { connected: false, wrongChain: false }, busy: null, error: null, stage: "idle", current: null };
   private client: PublicClient | null = null;
   private config: Config | null = null;
   private started = false;
@@ -117,7 +133,7 @@ class PoolStore {
   }
 
   private loop() {
-    const active = (this.snap.pool?.outstandingPulls ?? 0) > 0 || this.snap.player?.spins.some((s) => s.state === "revealing" || s.state === "settling");
+    const active = (this.snap.pool?.outstandingPulls ?? 0) > 0 || this.snap.stage === "revealing" || this.snap.player?.spins.some((s) => s.state === "revealing" || s.state === "settling");
     if (active) void this.poke();
     this.timer = setTimeout(() => void this.refresh().finally(() => this.loop()), active ? 2000 : 6000);
   }
@@ -199,16 +215,17 @@ class PoolStore {
     const { request } = await this.client!.simulateContract({ address: dep.pool, abi: inkSpinPoolAbi, functionName: functionName as never, args: args as never, account: acc.address, value } as never);
     const wallet = await getWalletClient(this.config!);
     const hash: Hex = await wallet.writeContract(request as never);
+    if (functionName === "spin") this.set({ stage: "pending", busy: "Spin sent. Waiting for Ink to include it…" });
     const rc = await this.client!.waitForTransactionReceipt({ hash, timeout: 120_000 });
     if (rc.status !== "success") throw new Error("The transaction reverted. Nothing was charged except network gas.");
-    return hash;
+    return rc;
   }
 
   async spin(count: 1 | 3 | 5) {
     const { dep, pool } = this.snap;
     if (!dep || !pool) return;
     const acc = getAccount(this.config!);
-    this.set({ busy: "Checking you can spin…", error: null });
+    this.set({ busy: "Checking you can spin…", error: null, stage: "checking", current: null });
     try {
       if (!acc.address) throw new Error("Connect a wallet first.");
       const cost = pool.price * BigInt(count);
@@ -217,17 +234,23 @@ class PoolStore {
       const res = await fetch(`/api/pool/authorize?network=${this.snap.network}&player=${acc.address}`, { cache: "no-store" });
       const j = await res.json().catch(() => ({}));
       if (!res.ok || !j.eligible) throw new Error(j.reason ?? "The spin service is unavailable. Nothing was charged.");
-      this.set({ busy: "Confirm the spin in your wallet…" });
-      await this.write("spin", [count, pool.version, BigInt(j.nonce), BigInt(j.expiry), j.signature], cost);
-      this.set({ busy: "Spin accepted. Revealing your prizes…" });
+      this.set({ busy: "Confirm the spin in your wallet…", stage: "wallet" });
+      const rc = await this.write("spin", [count, pool.version, BigInt(j.nonce), BigInt(j.expiry), j.signature], cost);
+      const id = spinIdFrom(rc, dep.pool);
+      this.set({ busy: "Spin accepted. Revealing your prizes…", stage: "revealing", current: id ? { id, count } : null });
       this.lastPoke = 0;
       await this.refresh();
       void this.poke();
     } catch (e) {
-      this.set({ error: friendlyError(e) });
+      this.set({ error: friendlyError(e), stage: "idle" });
     } finally {
       this.set({ busy: null });
     }
+  }
+
+  /** The machine has shown the result; back to idle. */
+  dismissCurrent() {
+    this.set({ current: null, stage: "idle" });
   }
 
   async refund(spinId: number) {
@@ -271,7 +294,7 @@ export function poolStore(): PoolStore {
   return store;
 }
 
-const SERVER: PoolSnapshot = { network: networkOf(), status: "loading", recent: [], wallet: { connected: false, wrongChain: false }, busy: null, error: null };
+const SERVER: PoolSnapshot = { network: networkOf(), status: "loading", recent: [], wallet: { connected: false, wrongChain: false }, busy: null, error: null, stage: "idle", current: null };
 
 export function usePool(): PoolSnapshot {
   const s = poolStore();

@@ -56,6 +56,20 @@ test("three spins in one transaction are revealed and paid to the wallet", async
   const newest = page.getByTestId("spin-card").first();
   await expect(newest).toHaveAttribute("data-state", "settled", { timeout: 45_000 });
   await expect(newest.getByTestId("spin-prizes").locator("li")).toHaveCount(3);
+
+  // The machine lands every reel, then the reveal shows the same three prizes.
+  const reveal = page.getByTestId("reveal");
+  await expect(reveal).toBeVisible({ timeout: 20_000 });
+  await expect(reveal.getByTestId("reveal-prizes").locator("li")).toHaveCount(3);
+  await expect(page.getByTestId("reel")).toHaveCount(3);
+  for (const r of await page.getByTestId("reel").all()) await expect(r).toHaveAttribute("data-phase", "landed");
+  const revealed = (await reveal.getByTestId("reveal-prizes").locator("li").allInnerTexts()).map((t) => t.split("\n").find((x) => x.startsWith("$")));
+  const listed = (await newest.getByTestId("spin-prizes").locator("li").allInnerTexts()).map((t) => "$" + t.trim().split(/\s+/)[1]);
+  expect(revealed.sort()).toEqual(listed.sort());
+  await page.getByTestId("reveal-close").click();
+  await expect(reveal).toBeHidden();
+  await expect(page.getByTestId("machine")).toHaveAttribute("data-stage", "idle");
+  await expect(page.getByTestId("spin-button")).toBeEnabled();
 });
 
 test("rejecting in the wallet charges nothing and says so", async ({ page }) => {
