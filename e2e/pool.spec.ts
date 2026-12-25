@@ -93,10 +93,21 @@ test("edition 3 pages lead to the pool", async ({ page }) => {
 
 test("phone layout has no sideways scroll", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const p of ["/", "/app"]) {
+  for (const p of ["/", "/app", "/how-it-works", "/support"]) {
     await page.goto(p);
     await page.waitForTimeout(1500);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${p} overflows by ${overflow}px`).toBeLessThanOrEqual(0);
   }
+});
+
+test("how it works and support show their animated explainers", async ({ page }) => {
+  await page.goto("/how-it-works");
+  await expect(page.getByText("How a pull picks a prize")).toBeVisible();
+  await expect(page.getByText("Fairness you can check")).toBeVisible();
+  await page.goto("/support");
+  await expect(page.getByText("What your spin status means")).toBeVisible();
+  const faq = page.getByRole("button", { name: "Wrong network" });
+  await faq.click();
+  await expect(faq).toHaveAttribute("aria-expanded", "true");
 });
