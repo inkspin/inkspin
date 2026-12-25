@@ -32,7 +32,7 @@ export function PoolConsole() {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [owner, setOwner] = useState<Address | null>(null);
   const [onchain, setOnchain] = useState<{ version: number; revenue: bigint; paused: boolean; outstanding: number; bond: bigint; left: bigint; missed: bigint; stock: Record<string, bigint>; mine: Record<string, bigint> } | null>(null);
-  const [capacity, setCapacity] = useState(5);
+  const [capacity, setCapacity] = useState(3);
   const [busy, setBusy] = useState<string | null>(null);
   const say = (m: string) => setLog((l) => [`${new Date().toLocaleTimeString()} · ${m}`, ...l].slice(0, 30));
 
