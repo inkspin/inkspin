@@ -133,14 +133,14 @@ function PrizeDetail({ p, explorer }: { p: PrizeView; explorer?: string }) {
   return (
     <div className="flex flex-wrap items-center gap-5 rounded-3xl border border-line bg-card/80 p-5" data-testid="prize-detail">
       <TokenIcon slug={p.slug} symbol={p.symbol} size={64} className="rounded-2xl" />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
+      <div className="min-w-0 flex-1 basis-40">
+        <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-display text-2xl font-extrabold">{p.name.replace(/^Mock /, "")}</h2>
           <RarityBadge rarity={p.rarity} />
         </div>
         <p className="mono text-sm text-ink-soft">${p.symbol}</p>
       </div>
-      <dl className="grid grid-cols-3 gap-5 text-sm">
+      <dl className="grid shrink-0 grid-cols-3 gap-5 text-sm">
         <div>
           <dt className="eyebrow">You get</dt>
           <dd className="mt-1 font-semibold">{fmtToken(p.amount, p.decimals)}</dd>
