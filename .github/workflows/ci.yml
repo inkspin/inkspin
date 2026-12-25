@@ -15,7 +15,15 @@ jobs:
       - run: npm run test:unit
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test e2e/play.spec.ts
+      # Browser tests run against a local test chain with a seeded prize pool (test keys only).
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Start local chain and seed the pool
+        run: |
+          (npm run chain:up > chain.log 2>&1 &)
+          for i in $(seq 1 90); do [ -f deployments/local-pool.json ] && grep -q "Pool open at" chain.log && break; sleep 2; done
+          tail -5 chain.log
+          test -f deployments/local-pool.json
+      - run: npx playwright test e2e/pool.spec.ts
   contracts:
     runs-on: ubuntu-latest
     steps:

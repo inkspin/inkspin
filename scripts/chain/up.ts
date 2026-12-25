@@ -32,6 +32,7 @@ async function main() {
     for (let i = 0; i < 50 && !(await up()); i++) await new Promise((r) => setTimeout(r, 200));
   }
   await new Promise<void>((resolve, reject) => run("npx", ["tsx", "scripts/chain/seed.ts"]).on("exit", (c) => (c === 0 ? resolve() : reject(new Error("seed failed")))));
+  await new Promise<void>((resolve, reject) => run("npx", ["tsx", "scripts/chain/seed-pool.ts"]).on("exit", (c) => (c === 0 ? resolve() : reject(new Error("pool seed failed")))));
   children.push(run("npx", ["tsx", "scripts/randomness/revealer.ts"]));
 }
 

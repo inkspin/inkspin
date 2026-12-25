@@ -9,37 +9,34 @@ export default function Page() {
     <PageShell eyebrow="Last updated 25 December 2026" title="Terms">
       <div className="prose-ink max-w-3xl">
         <h2>1. What InkSpin is</h2>
-        <p>InkSpin (inkspin.fun) is a capsule machine on the Ink network. Each spin costs a fixed 5 USDC and draws one capsule from a fixed, prefunded edition. The capsule’s tokens can then be claimed by the wallet that spun.</p>
+        <p>InkSpin (inkspin.fun) is a prize machine on the Ink network. You pay a fixed price in ETH for 1 to 5 spins, and each spin pays one prize from a published prize pool to the wallet that spun.</p>
 
         <h2>2. Who can take part</h2>
-        <p>You must be of legal age where you live and allowed to take part in paid prize draws there. Spins are not offered in Pakistan, and using tools to get around location checks is not permitted. Each wallet has a spin limit per edition, enforced by the contract.</p>
+        <p>You must be 18 or older and allowed to take part in paid games of chance where you live. Spins are not offered in Pakistan, and using tools to get around location checks is not permitted.</p>
 
         <h2>3. Price, odds and prizes</h2>
-        <p>The price, the remaining capsules and each token’s chance are shown before you spin and come straight from the contract. Each capsule holds a fixed amount set before the edition opens. A capsule may be worth less than its price. Odds never depend on how much you spend, trade or hold, and a draw cannot be retried for a different result.</p>
+        <p>The price, each prize and its chance are shown before you spin and come straight from the pool contract. Odds are fixed for a published prize table and cannot change while a spin is in flight. A prize may be worth less than the price. Odds never depend on how much you spend, trade or hold, and a spin cannot be retried for a different result.</p>
 
         <h2>4. Payment and refunds</h2>
-        <p>Your 5 USDC is taken by the contract inside the spin transaction and is not refundable once your draw is accepted. If a draw cannot be completed because the randomness reveal fails, your payment stays held by the contract against that draw; contact us through <Link href="/support">Support</Link>.</p>
+        <p>Your payment is held by the pool contract until your spin settles, then it becomes pool revenue. A settled spin is final. If a spin’s randomness is not revealed within its window, anyone can trigger a refund of the full price plus the published penalty, which you can withdraw to your wallet.</p>
 
-        <h2>5. Claims</h2>
-        <p>A settled prize belongs to the wallet that spun and can be claimed at any time, including after the edition ends. Only that wallet can receive it.</p>
+        <h2>5. Prizes</h2>
+        <p>Prizes are sent to the wallet that spun when the spin settles. If a token transfer fails, the prize is recorded for that wallet and can be claimed from the contract later. Only that wallet can receive it.</p>
 
         <h2>6. Wallets and network fees</h2>
-        <p>You use your own wallet and pay Ink network fees for the transactions you send. InkSpin never asks for your seed phrase or private key, and never asks you to approve more than one spin’s price.</p>
+        <p>You use your own wallet and pay Ink network fees for the transactions you send. InkSpin never asks for your seed phrase or private key and never asks for a token approval.</p>
 
         <h2>7. Tokens</h2>
         <p>The prize tokens are issued and controlled by third parties. InkSpin does not issue them, does not endorse them, and makes no statement about their value or future. Token values can fall to zero. Nothing on InkSpin is investment advice.</p>
 
-        <h2>8. The Inkbook</h2>
-        <p>The Inkbook is a collection inside this app. It is not an NFT, a security or proof that you own any token.</p>
-
-        <h2>9. No affiliation</h2>
+        <h2>8. No affiliation</h2>
         <p>InkSpin is independent and is not affiliated with, sponsored by or endorsed by Ink, Kraken or any token issuer. Token names are used only to identify the tokens.</p>
 
-        <h2>10. Risk and liability</h2>
+        <h2>9. Risk and liability</h2>
         <p>InkSpin is provided as is. The smart contracts have not been independently audited. To the fullest extent the law allows, InkSpin is not liable for losses from token price changes, wallet or network problems, or third-party token contracts.</p>
 
-        <h2>11. Changes and contact</h2>
-        <p>These terms may change for future editions; an edition already open keeps its published price, odds and prizes. Questions go through <Link href="/support">Support</Link>.</p>
+        <h2>10. Changes and contact</h2>
+        <p>The prize table and price may change between spins; any spin already accepted settles on the table and price it was accepted at. Questions go through <Link href="/support">Support</Link>.</p>
       </div>
     </PageShell>
   );

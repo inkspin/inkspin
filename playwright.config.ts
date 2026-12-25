@@ -17,6 +17,10 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: true,
     timeout: 120_000,
-    env: { NEXT_PUBLIC_ENABLE_LOCAL_CHAIN: "1" },
+    env: {
+      NEXT_PUBLIC_ENABLE_LOCAL_CHAIN: "1",
+      NEXT_PUBLIC_DEFAULT_MODE: "local",
+      NEXT_PUBLIC_LOCAL_RPC: process.env.INKSPIN_LOCAL_RPC ?? "http://127.0.0.1:8545",
+    },
   },
 });

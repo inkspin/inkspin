@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { OperatorPage } from "@/components/OperatorPage";
+import { PoolConsole } from "@/components/pool/PoolConsole";
 
 export const metadata: Metadata = { title: "Operator", robots: { index: false } };
 
 export default function Page() {
-  return <OperatorPage />;
+  return <PoolConsole />;
 }

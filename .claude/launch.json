@@ -1,6 +1,50 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "inkspin-dev", "runtimeExecutable": "/Users/vishalsharma/.local/node24/bin/npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    {
+      "name": "inkspin-dev",
+      "runtimeExecutable": "/Users/vishalsharma/.local/node24/bin/npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "inkspin-pool-local",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "PATH=/Users/vishalsharma/.local/node24/bin:/usr/bin:/bin",
+        "NEXT_PUBLIC_ENABLE_LOCAL_CHAIN=1",
+        "NEXT_PUBLIC_DEFAULT_MODE=local",
+        "NEXT_PUBLIC_LOCAL_RPC=http://127.0.0.1:8547",
+        "INKSPIN_LOCAL_RPC=http://127.0.0.1:8547",
+        "NEXT_DIST_DIR=.next-pool",
+        "npm",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3300"
+      ],
+      "port": 3300
+    },
+    {
+      "name": "inkspin-ink-prod",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "PATH=/Users/vishalsharma/.local/node24/bin:/usr/bin:/bin",
+        "NEXT_DIST_DIR=.next-inkbuild",
+        "NEXT_PUBLIC_MAINNET_REWARDS=1",
+        "NEXT_PUBLIC_DEFAULT_MODE=ink",
+        "NEXT_PUBLIC_HIDE_PLAY_MONEY=1",
+        "npx",
+        "next",
+        "start",
+        "-p",
+        "3400"
+      ],
+      "port": 3400
+    }
   ]
 }

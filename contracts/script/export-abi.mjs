@@ -17,6 +17,8 @@ const ABI_VERSION = "1";
 const CONTRACTS = [
   ["inkSpinMachine", "InkSpinMachine.sol/InkSpinMachine.json"],
   ["inkSpinEntropy", "InkSpinEntropy.sol/InkSpinEntropy.json"],
+  ["inkSpinPool", "InkSpinPool.sol/InkSpinPool.json"],
+  ["inkSpinRandom", "InkSpinRandom.sol/InkSpinRandom.json"],
   ["mockRandomnessProvider", "MockRandomnessProvider.sol/MockRandomnessProvider.json"],
   ["mockErc20", "MockERC20.sol/MockERC20.json"],
 ];

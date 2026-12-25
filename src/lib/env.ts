@@ -24,6 +24,8 @@ const schema = z.object({
   supportEmail: z.string().trim().email().optional().or(z.literal("").transform(() => undefined)),
   socialX: z.string().trim().url().optional().or(z.literal("").transform(() => undefined)),
   siteUrl: z.string().trim().url().optional().or(z.literal("").transform(() => undefined)),
+  /** Local test chain RPC (local builds only). */
+  localRpc: z.string().trim().url().optional().or(z.literal("").transform(() => undefined)),
 });
 
 export const env = schema.parse({
@@ -36,6 +38,7 @@ export const env = schema.parse({
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL,
   socialX: process.env.NEXT_PUBLIC_SOCIAL_X,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+  localRpc: process.env.NEXT_PUBLIC_LOCAL_RPC,
 });
 
 export type PublicEnv = typeof env;

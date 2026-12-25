@@ -3,10 +3,8 @@ import { LogoMark } from "@/art/Logo";
 import { env } from "@/lib/env";
 
 const LINKS: [string, string][] = [
+  ["/app", "Spin"],
   ["/how-it-works", "How it works"],
-  ["/odds", "Odds"],
-  ["/activity", "Activity"],
-  ["/verify", "Verify a draw"],
   ["/support", "Support"],
   ["/terms", "Terms"],
   ["/privacy", "Privacy"],
@@ -22,7 +20,7 @@ export function Footer() {
             <LogoMark size={22} /> InkSpin
           </div>
           <p className="mt-2 leading-relaxed">
-            Each spin costs 5 USDC on Ink. Capsules can be worth less than they cost. The Inkbook is an in-app collection, not an NFT and not proof that you hold any token. InkSpin is an independent project and is not affiliated with or endorsed by Ink, Kraken or any token issuer.
+            Spins are paid in ETH on Ink and are a game of chance: prizes can be worth less than the spin price, and token values move. Not offered in Pakistan. InkSpin is an independent project and is not affiliated with or endorsed by Ink, Kraken or any token issuer.
           </p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-1 sm:grid-cols-4 md:grid-cols-2">

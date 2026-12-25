@@ -1,11 +1,5 @@
-import { HomeBelow } from "@/components/HomeBelow";
-import { PlayPanel } from "@/components/PlayPanel";
+import { Landing } from "@/components/pool/Landing";
 
 export default function Home() {
-  return (
-    <>
-      <PlayPanel />
-      <HomeBelow />
-    </>
-  );
+  return <Landing />;
 }

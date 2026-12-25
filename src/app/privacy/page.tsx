@@ -22,13 +22,13 @@ export default function Page() {
 
         <h2>Stored in your browser</h2>
         <ul>
-          <li>Which of your capsules you have opened, so the Inkbook can show them.</li>
-          <li>Preferences such as sound and the day or night theme.</li>
+          <li>That you confirmed the before-you-spin check, so it isn’t asked every time.</li>
+          <li>Preferences such as the day or night theme.</li>
         </ul>
         <p>Clearing this site’s data in your browser removes them. Your spins themselves live on the blockchain.</p>
 
         <h2>The blockchain is public</h2>
-        <p>Spins, prizes and claims are Ink transactions. They are public and permanent, and linked to your wallet address.</p>
+        <p>Spins, prizes and refunds are Ink transactions. They are public and permanent, and linked to your wallet address.</p>
 
         <h2>Service providers</h2>
         <p>The site is hosted on Vercel, which sees standard request logs such as IP address and browser type. Reading Ink goes through Ink’s public RPC endpoints, which see the addresses being queried.</p>

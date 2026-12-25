@@ -43,6 +43,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Edition 3 pages (its machine is locked; see docs/RANDOMNESS.md) now lead to the prize pool.
+  async redirects() {
+    return ["/inkbook", "/odds", "/activity", "/verify", "/draw/:id", "/token/:slug"].map((source) => ({ source, destination: "/app", permanent: false }));
+  },
   async headers() {
     return [
       {

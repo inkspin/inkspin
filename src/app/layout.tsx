@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import localFont from "next/font/local";
-import { EditionProvider } from "@/components/EditionProvider";
+import { LocalPrompt } from "@/components/pool/LocalPrompt";
 import { Footer } from "@/components/Footer";
 import { TopBar } from "@/components/TopBar";
 import { env } from "@/lib/env";
@@ -20,12 +20,12 @@ const bricolage = localFont({
 export const metadata: Metadata = {
   metadataBase: env.siteUrl ? new URL(env.siteUrl) : undefined,
   title: { default: "InkSpin — Spin the machine. Collect Ink.", template: "%s · InkSpin" },
-  description: "A capsule machine for Ink tokens. Spin for 5 USDC, crack a capsule and collect a stamp in your Inkbook.",
+  description: "A prize machine for Ink tokens. Pay a little ETH, spin 1, 3 or 5 times, and pull random Ink tokens from a transparent pool with published odds.",
   applicationName: "InkSpin",
   openGraph: {
     title: "InkSpin — Spin the machine. Collect Ink.",
-    description: "Spin the machine. Collect Ink. 5 USDC a spin on Ink mainnet.",
-    images: [{ url: "/brand/social-card.png", width: 1200, height: 630, alt: "InkSpin capsule machine" }],
+    description: "Spin the machine. Collect Ink. Random Ink tokens from a transparent prize pool.",
+    images: [{ url: "/brand/social-card.png", width: 1200, height: 630, alt: "InkSpin prize machine" }],
     type: "website",
   },
   twitter: { card: "summary_large_image", images: ["/brand/social-card.png"] },
@@ -48,7 +48,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <EditionProvider>
           <a href="#main" className="sr-only-live focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-card focus:p-2">
             Skip to content
           </a>
@@ -57,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
-        </EditionProvider>
+          <LocalPrompt />
       </body>
     </html>
   );
