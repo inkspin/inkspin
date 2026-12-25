@@ -59,6 +59,19 @@ export function friendlyError(e: unknown): string {
   return e instanceof Error ? e.message : "Something went wrong.";
 }
 
+/** True when a simulation failed on the entry token (allowance/balance), which a lagging RPC node can cause. */
+export function staleTokenRead(e: unknown): boolean {
+  if (!(e instanceof BaseError)) return false;
+  const rev = e.walk((x) => x instanceof ContractFunctionRevertedError);
+  if (rev instanceof ContractFunctionRevertedError) {
+    const name = rev.data?.errorName;
+    if (name) return /^(ERC20|SafeERC20)/.test(name);
+    // Undecoded token errors: ERC20InsufficientAllowance, ERC20InsufficientBalance.
+    if (rev.signature && ["0xfb8f41b2", "0xe450d38c"].includes(rev.signature.toLowerCase())) return true;
+  }
+  return /allowance|insufficient balance|transfer amount exceeds|SafeERC20/i.test(e.shortMessage + " " + e.message);
+}
+
 const STATUS: Record<number, DrawStatus> = { 1: "randomness", 2: "finalizing", 3: "settled", 4: "claimed" };
 
 export class ChainEngine implements Engine {
@@ -411,7 +424,18 @@ export class ChainEngine implements Engine {
     const code = await client.getCode({ address: dep.machine });
     if (!code || keccak256(code).toLowerCase() !== dep.bytecodeHashes.machine.toLowerCase()) throw new Error("Unexpected contract bytecode. Nothing was sent.");
     try {
-      const { request } = await client.simulateContract({ address: target.address, abi: target.abi as never, functionName: functionName as never, args: args as never, account: account.address });
+      // A spin right after an approval can be checked by an RPC node that is a block behind. Retry
+      // the check briefly on token (ERC-20) errors; a machine rule failing is final.
+      let request: unknown;
+      for (let attempt = 0; ; attempt++) {
+        try {
+          ({ request } = await client.simulateContract({ address: target.address, abi: target.abi as never, functionName: functionName as never, args: args as never, account: account.address }));
+          break;
+        } catch (e) {
+          if (functionName !== "requestDraw" || attempt >= 4 || !staleTokenRead(e)) throw e;
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+      }
       const wallet = await getWalletClient(this.config!);
       const hash = await wallet.writeContract(request as never);
       onHash?.(hash);
@@ -460,6 +484,9 @@ export class ChainEngine implements Engine {
         await this.swapEthForEntry(player, price);
       }
       if (allowance < price) await this.send("approve", [dep.machine, price]);
+      // The RPC can answer from a node that has not seen the swap or approval yet. Wait until both
+      // are visible, so the spin is never prepared against stale state.
+      await this.waitForEntry(player, price);
     }
     const auth = await this.authorization(player);
     const temp: DrawReceipt = { id: `pending:${Date.now()}`, mode: this.mode, editionId: FIRST_PRESS.id, runId: dep.campaignId, status: "signing", drawnAt: Date.now(), openedAt: null };
@@ -480,6 +507,30 @@ export class ChainEngine implements Engine {
     const live = this.snapshot.draws.find((d) => ["randomness", "finalizing", "stalled"].includes(d.status) || ((d.status === "settled" || d.status === "claimed") && !d.openedAt)) ?? made;
     if (!live) throw new Error("The request was included but the draw could not be read back. Use Refresh.");
     return live;
+  }
+
+  /** Poll `check` until it is true (about 20 s at most). Returns whether it became true. */
+  private async until(check: () => Promise<boolean>, tries = this.mode === "local" ? 3 : 20, everyMs = 1000): Promise<boolean> {
+    for (let i = 0; i < tries; i++) {
+      try {
+        if (await check()) return true;
+      } catch {}
+      await new Promise((r) => setTimeout(r, everyMs));
+    }
+    return false;
+  }
+
+  /** Wait until the RPC shows the entry balance and the exact approval for this player. */
+  private async waitForEntry(player: Address, price: bigint) {
+    const dep = this.dep!;
+    const ready = await this.until(async () => {
+      const [balance, allowance] = (await Promise.all([
+        this.client!.readContract({ address: dep.entry.token, abi: mockErc20Abi, functionName: "balanceOf", args: [player] }),
+        this.client!.readContract({ address: dep.entry.token, abi: mockErc20Abi, functionName: "allowance", args: [player, dep.machine] }),
+      ])) as [bigint, bigint];
+      return balance >= price && allowance >= price;
+    });
+    if (!ready) throw new Error(`Your ${dep.entry.symbol} and approval are confirmed but the network has not caught up yet. Nothing more was spent; press Spin again in a moment.`);
   }
 
   /** Pay with ETH: swap for exactly the missing USDC (quoted + simulated by the site), signed by the player. */
@@ -505,8 +556,8 @@ export class ChainEngine implements Engine {
       const hash = await wallet.sendTransaction({ to: p.tx.to, data: p.tx.data, value, gas, account: player, chain: wallet.chain });
       const rc = await this.client!.waitForTransactionReceipt({ hash, timeout: 120_000 });
       if (rc.status !== "success") throw new Error("The ETH swap reverted. Only network gas was spent; try again.");
-      const after = await this.client!.readContract({ address: dep.entry.token, abi: mockErc20Abi, functionName: "balanceOf", args: [player] });
-      if ((after as bigint) < price) throw new Error("The swap completed but did not leave enough USDC for a spin.");
+      const ok = await this.until(async () => ((await this.client!.readContract({ address: dep.entry.token, abi: mockErc20Abi, functionName: "balanceOf", args: [player] })) as bigint) >= price);
+      if (!ok) throw new Error("The swap completed but the USDC has not shown up yet. Your USDC is safe in your wallet; press Spin again in a moment.");
     } catch (e) {
       throw new Error(friendlyError(e));
     } finally {
