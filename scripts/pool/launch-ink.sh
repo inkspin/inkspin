@@ -117,7 +117,11 @@ while read -r sym tok amt usd; do
     py "assert $value <= $MAX_BUY_WEI" || { echo "  $sym: quote above $(eth $MAX_BUY_WEI) ETH. Stopping."; exit 1; }
     total_wei=$(py "print($total_wei + $value)")
     echo "           buy for $(eth "$value") ETH via KyberSwap (simulated OK)"
-    if [ -n "$POOL" ] && ask "           Buy $sym now?"; then echo "           tx $(send "$to" "$data" --value "$value" --gas-limit "$gas")"; have=$(num "$tok" 'balanceOf(address)(uint256)' "$WALLET"); fi
+    if [ -n "$POOL" ] && ask "           Buy $sym now?"; then
+      echo "           tx $(send "$to" "$data" --value "$value" --gas-limit "$gas")"
+      # The RPC can answer from a node a block behind: wait until the purchase shows up.
+      for _ in $(seq 1 20); do have=$(num "$tok" 'balanceOf(address)(uint256)' "$WALLET"); py "assert $have >= $to_pool" 2>/dev/null && break; sleep 1; done
+    fi
   fi
   if [ -n "$POOL" ] && [ "$to_pool" != "0" ]; then
     amt_send=$(py "print(min($to_pool, $have))")
