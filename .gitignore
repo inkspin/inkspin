@@ -43,6 +43,7 @@ next-env.d.ts
 # InkSpin
 /deployments/local.json
 /deployments/local-pool.json
+/deployments/ink-pool.pending*.json
 /test-results/
 /playwright-report/
 /contracts/out/
