@@ -38,9 +38,9 @@ put() { py "import json,os;p='$STATE';d=json.load(open(p)) if os.path.exists(p) 
 ask() {
   [ "$SEND" = "1" ] || return 1
   [ -n "${YES:-}" ] && return 0
-  read -r -p "$1 [y/N] " a; [ "$a" = "y" ] || [ "$a" = "Y" ]
+  read -r -p "$1 [y/N] " a < /dev/tty; [ "$a" = "y" ] || [ "$a" = "Y" ]   # the keyboard, never the token list
 }
-send() { cast send "$@" "${SIGN[@]}" --rpc-url "$RPC" --json | py "import json,sys;r=json.load(sys.stdin);assert r['status'] in ('0x1',1,'1'),'transaction reverted';print(r['transactionHash'])"; }
+send() { cast send "$@" "${SIGN[@]}" --rpc-url "$RPC" --json < /dev/tty | py "import json,sys;r=json.load(sys.stdin);assert r['status'] in ('0x1',1,'1'),'transaction reverted';print(r['transactionHash'])"; }
 
 [ "$(cast chain-id --rpc-url "$RPC")" = "57073" ] || { echo "Not Ink mainnet. Stopping."; exit 1; }
 SERVER=$(curl -fsS "$SITE/api/pool/server?network=ink" | py "import json,sys;d=json.load(sys.stdin);assert d['configured'],'server key not configured';print(d['address'])")

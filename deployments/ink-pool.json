@@ -1,0 +1,52 @@
+{
+  "kind": "inkspin-pool",
+  "network": "ink",
+  "chainId": 57073,
+  "pool": "0xF24b68b619f7Ef59dB73aDE90e06C4478e4AE3B1",
+  "random": "0x1A39a284336dD702874b17cD5b457427bEE998bc",
+  "deploymentBlock": 64701640,
+  "owner": "0x40D4A0C9526e50E5FcA7E1AFc91BC7A44bdEBd4A",
+  "signer": "0xc71e40bedb61d7EE2b2a5b73831912A6CD304550",
+  "committer": "0xc71e40bedb61d7EE2b2a5b73831912A6CD304550",
+  "codeHashes": {
+    "pool": "0x53fdbe317612b4f32d4677906a96939f58009b9f3d5905eefe3e381dff641f62",
+    "random": "0x3ef62e343d43ab50ed2d558efc90f2b44c68faefe892b90e8be3f6c7d9ebc3a5"
+  },
+  "tokens": [
+    {
+      "address": "0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+      "symbol": "HKT",
+      "name": "HKT",
+      "slug": "hkt-8258",
+      "decimals": 18
+    },
+    {
+      "address": "0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
+      "symbol": "SENTRY",
+      "name": "Sentry",
+      "slug": "sentry-46b8",
+      "decimals": 18
+    },
+    {
+      "address": "0xd95b9a5fa7c2708fd4fe0e07e59bde1ef35b194a",
+      "symbol": "BEAST",
+      "name": "Beast",
+      "slug": "beast-194a",
+      "decimals": 18
+    },
+    {
+      "address": "0xc7d264d906b488ef6660005af5450c979f58006c",
+      "symbol": "WIRED",
+      "name": "Wired",
+      "slug": "wired-006c",
+      "decimals": 18
+    },
+    {
+      "address": "0xfe858a0dd13db45cc11e89902b44e139865e2012",
+      "symbol": "QUOTRON",
+      "name": "Quotron",
+      "slug": "quotron-2012",
+      "decimals": 18
+    }
+  ]
+}
