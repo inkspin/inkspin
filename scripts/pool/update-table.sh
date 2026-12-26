@@ -25,8 +25,14 @@ if [ -n "${FORK_RPC:-}" ]; then SIGN=(--unlocked --from "$WALLET"); else SIGN=(-
 py() { python3 -c "$@"; }
 num() { cast call "$@" --rpc-url "$RPC" | awk '{print $1}'; }
 eth() { py "print(f'{$1/1e18:.6f}')"; }
-ask() { [ "$SEND" = "1" ] || return 1; [ -n "${YES:-}" ] && return 0; read -r -p "$1 [y/N] " a < /dev/tty; [ "$a" = "y" ] || [ "$a" = "Y" ]; }
-send() { cast send "$@" "${SIGN[@]}" --rpc-url "$RPC" --json < /dev/tty | py "import json,sys;r=json.load(sys.stdin);assert r['status'] in ('0x1',1,'1'),'transaction reverted';print(r['transactionHash'])"; }
+ask() { [ "$SEND" = "1" ] || return 1; [ -n "${YES:-}" ] && return 0; if [ -n "${FORK_RPC:-}" ]; then return 1; fi; read -r -p "$1 [y/N] " a < /dev/tty; [ "$a" = "y" ] || [ "$a" = "Y" ]; }
+# A failed send stops the whole script (no half-finished runs carrying on).
+send() {
+  local out
+  if [ -n "${FORK_RPC:-}" ]; then out=$(cast send "$@" "${SIGN[@]}" --rpc-url "$RPC" --json) || { echo "send failed" >&2; exit 1; }
+  else out=$(cast send "$@" "${SIGN[@]}" --rpc-url "$RPC" --json < /dev/tty) || { echo "send failed" >&2; exit 1; }; fi
+  echo "$out" | py "import json,sys;r=json.load(sys.stdin);assert r['status'] in ('0x1',1,'1'),'transaction reverted';print(r['transactionHash'])" || { echo "transaction reverted" >&2; exit 1; }
+}
 
 [ "$(cast chain-id --rpc-url "$RPC")" = "57073" ] || { echo "Not Ink mainnet. Stopping."; exit 1; }
 POOL=$(py "import json;print(json.load(open('deployments/ink-pool.json'))['pool'])")
@@ -50,7 +56,7 @@ if [ "$(py "import re;n=lambda s:re.sub(r'\[[0-9.e+]+\]','',s).lower();print(n('
 else
   inflight=$(num "$POOL" 'outstandingPulls()(uint256)')
   echo "1. Publish this table (spins in flight right now: $inflight; it must be 0)"
-  if ask "   Send it?"; then echo "   tx $(send "$POOL" 'publish((address,uint96,uint8,uint256)[],uint256)' "$TABLE" "$PRICE")"; fi
+  if ask "   Send it?"; then h=$(send "$POOL" 'publish((address,uint96,uint8,uint256)[],uint256)' "$TABLE" "$PRICE") || exit 1; echo "   tx $h"; fi
 fi
 
 # 2. stock new tokens
@@ -73,14 +79,14 @@ while read -r sym tok amt; do
     py "assert $value <= $MAX_BUY_WEI" || { echo "   $sym: quote above $(eth $MAX_BUY_WEI) ETH. Stopping."; exit 1; }
     echo "            buy for $(eth "$value") ETH via KyberSwap (simulated OK)"
     if ask "            Buy $sym now?"; then
-      echo "            tx $(send "$to" "$data" --value "$value" --gas-limit "$gas")"
+      h=$(send "$to" "$data" --value "$value" --gas-limit "$gas") || exit 1; echo "            tx $h"
       for _ in $(seq 1 20); do have=$(num "$tok" 'balanceOf(address)(uint256)' "$WALLET"); py "assert $have >= $to_pool" 2>/dev/null && break; sleep 1; done
     fi
   fi
   if [ "$to_pool" != "0" ]; then
     amt_send=$(py "print(min($to_pool, $have))")
     # Explicit gas: MIM reserves gas for its holder tracker and fails with an estimated limit.
-    if [ "$amt_send" != "0" ] && ask "            Send $sym ($amt_send raw) to the pool?"; then echo "            tx $(send "$tok" 'transfer(address,uint256)' "$POOL" "$amt_send" --gas-limit 1500000)"; fi
+    if [ "$amt_send" != "0" ] && ask "            Send $sym ($amt_send raw) to the pool?"; then h=$(send "$tok" 'transfer(address,uint256)' "$POOL" "$amt_send" --gas-limit 1500000) || exit 1; echo "            tx $h"; fi
   fi
 done <<< "$NEW"
 

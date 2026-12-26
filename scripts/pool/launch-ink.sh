@@ -38,9 +38,15 @@ put() { py "import json,os;p='$STATE';d=json.load(open(p)) if os.path.exists(p) 
 ask() {
   [ "$SEND" = "1" ] || return 1
   [ -n "${YES:-}" ] && return 0
-  read -r -p "$1 [y/N] " a < /dev/tty; [ "$a" = "y" ] || [ "$a" = "Y" ]   # the keyboard, never the token list
+  if [ -n "${FORK_RPC:-}" ]; then return 1; fi; read -r -p "$1 [y/N] " a < /dev/tty; [ "$a" = "y" ] || [ "$a" = "Y" ]   # the keyboard, never the token list
 }
-send() { cast send "$@" "${SIGN[@]}" --rpc-url "$RPC" --json < /dev/tty | py "import json,sys;r=json.load(sys.stdin);assert r['status'] in ('0x1',1,'1'),'transaction reverted';print(r['transactionHash'])"; }
+# A failed send stops the whole script (no half-finished runs carrying on).
+send() {
+  local out
+  if [ -n "${FORK_RPC:-}" ]; then out=$(cast send "$@" "${SIGN[@]}" --rpc-url "$RPC" --json) || { echo "send failed" >&2; exit 1; }
+  else out=$(cast send "$@" "${SIGN[@]}" --rpc-url "$RPC" --json < /dev/tty) || { echo "send failed" >&2; exit 1; }; fi
+  echo "$out" | py "import json,sys;r=json.load(sys.stdin);assert r['status'] in ('0x1',1,'1'),'transaction reverted';print(r['transactionHash'])" || { echo "transaction reverted" >&2; exit 1; }
+}
 
 [ "$(cast chain-id --rpc-url "$RPC")" = "57073" ] || { echo "Not Ink mainnet. Stopping."; exit 1; }
 SERVER=$(curl -fsS "$SITE/api/pool/server?network=ink" | py "import json,sys;d=json.load(sys.stdin);assert d['configured'],'server key not configured';print(d['address'])")
@@ -84,17 +90,17 @@ elif [ -n "$POOL" ]; then echo "2. Prize pool: $POOL (done)"; fi
 if [ -n "$POOL" ]; then
   if [ "$(cast call "$RANDOM_ADDR" 'consumer()(address)' --rpc-url "$RPC")" != "$(cast to-check-sum-address "$POOL")" ]; then
     echo "3. Link randomness to the pool"
-    if ask "   Send it?"; then echo "   tx $(send "$RANDOM_ADDR" 'bindConsumer(address)' "$POOL")"; fi
+    if ask "   Send it?"; then h=$(send "$RANDOM_ADDR" 'bindConsumer(address)' "$POOL") || exit 1; echo "   tx $h"; fi
   else echo "3. Linked (done)"; fi
   if [ "$(num "$RANDOM_ADDR" 'bond()(uint256)')" = "0" ]; then
     echo "4. Deposit $(eth $BOND_WEI) ETH bond (pays players $(eth $PENALTY_WEI) ETH per missed reveal; withdrawable when nothing is pending)"
-    if ask "   Send it?"; then echo "   tx $(send "$RANDOM_ADDR" 'depositBond()' --value "$BOND_WEI")"; fi
+    if ask "   Send it?"; then h=$(send "$RANDOM_ADDR" 'depositBond()' --value "$BOND_WEI") || exit 1; echo "   tx $h"; fi
   else echo "4. Bond: $(eth "$(num "$RANDOM_ADDR" 'bond()(uint256)')") ETH (done)"; fi
 
   # ---------------------------------------------------------------- 5 table
   if [ "$(num "$POOL" 'version()(uint32)')" = "0" ]; then
     echo "5. Publish the prize table above"
-    if ask "   Send it?"; then echo "   tx $(send "$POOL" 'publish((address,uint96,uint8,uint256)[],uint256)' "$TABLE" "$PRICE")"; fi
+    if ask "   Send it?"; then h=$(send "$POOL" 'publish((address,uint96,uint8,uint256)[],uint256)' "$TABLE" "$PRICE") || exit 1; echo "   tx $h"; fi
   else echo "5. Prize table: version $(num "$POOL" 'version()(uint32)') (done)"; fi
 fi
 
@@ -118,14 +124,14 @@ while read -r sym tok amt usd; do
     total_wei=$(py "print($total_wei + $value)")
     echo "           buy for $(eth "$value") ETH via KyberSwap (simulated OK)"
     if [ -n "$POOL" ] && ask "           Buy $sym now?"; then
-      echo "           tx $(send "$to" "$data" --value "$value" --gas-limit "$gas")"
+      h=$(send "$to" "$data" --value "$value" --gas-limit "$gas") || exit 1; echo "           tx $h"
       # The RPC can answer from a node a block behind: wait until the purchase shows up.
       for _ in $(seq 1 20); do have=$(num "$tok" 'balanceOf(address)(uint256)' "$WALLET"); py "assert $have >= $to_pool" 2>/dev/null && break; sleep 1; done
     fi
   fi
   if [ -n "$POOL" ] && [ "$to_pool" != "0" ]; then
     amt_send=$(py "print(min($to_pool, $have))")
-    if [ "$amt_send" != "0" ] && ask "           Send $sym ($amt_send raw) to the pool?"; then echo "           tx $(send "$tok" 'transfer(address,uint256)' "$POOL" "$amt_send" --gas-limit 1500000)"; fi   # explicit gas: some tokens (MIM) fail with estimated gas
+    if [ "$amt_send" != "0" ] && ask "           Send $sym ($amt_send raw) to the pool?"; then h=$(send "$tok" 'transfer(address,uint256)' "$POOL" "$amt_send" --gas-limit 1500000) || exit 1; echo "           tx $h"; fi   # explicit gas: some tokens (MIM) fail with estimated gas
   fi
 done <<< "$ROWS"
 [ "$total_wei" = "0" ] || echo "  purchases quoted this run ≈ $(eth "$total_wei") ETH"
