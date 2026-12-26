@@ -5,4 +5,5 @@ export const LINEUP = [
   { slug: "beast-194a", symbol: "BEAST", name: "Beast" },
   { slug: "wired-006c", symbol: "WIRED", name: "Wired" },
   { slug: "quotron-2012", symbol: "QUOTRON", name: "Quotron" },
+  { slug: "mim-a248", symbol: "MIM", name: "Mim" },
 ] as const;

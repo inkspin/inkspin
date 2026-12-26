@@ -50,9 +50,13 @@ export function PullPicker() {
   const prizes = s.pool?.prizes;
   const segments = useMemo(() => {
     if (prizes?.length) return prizes.map((p) => ({ key: p.index, symbol: p.symbol, slug: p.slug, rarity: p.rarity, odds: p.odds }));
-    const shape = [0.3, 0.3, 0.25, 0.1, 0.05];
-    const rar = ["Common", "Common", "Rare", "Epic", "Legendary"] as const;
-    return LINEUP.map((t, i) => ({ key: i, symbol: t.symbol, slug: t.slug, rarity: rar[i], odds: shape[i] }));
+    // Example shape, matching how the pool table is planned: three Commons, then Rare, Epic, Legendary.
+    const order = ["HKT", "SENTRY", "MIM", "BEAST", "WIRED", "QUOTRON"];
+    const shape: Record<string, [number, "Common" | "Rare" | "Epic" | "Legendary"]> = { HKT: [0.2, "Common"], SENTRY: [0.2, "Common"], MIM: [0.2, "Common"], BEAST: [0.25, "Rare"], WIRED: [0.1, "Epic"], QUOTRON: [0.05, "Legendary"] };
+    return order
+      .map((sym) => LINEUP.find((t) => t.symbol === sym))
+      .filter((t): t is (typeof LINEUP)[number] => Boolean(t))
+      .map((t, i) => ({ key: i, symbol: t.symbol, slug: t.slug, rarity: shape[t.symbol][1], odds: shape[t.symbol][0] }));
   }, [prizes]);
   const [pos, setPos] = useState(0.37);
   useEffect(() => {

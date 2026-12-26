@@ -6,8 +6,9 @@ import { planSlots } from "./kyber";
  * get back about 77% of the price on average, leaving a margin that restocks the pool and pays gas.
  */
 export const POOL_SHAPE = [
-  { symbol: "HKT", rarity: 0, weight: 30, x: 0.5 },
-  { symbol: "SENTRY", rarity: 0, weight: 30, x: 0.5 },
+  { symbol: "HKT", rarity: 0, weight: 20, x: 0.5 },
+  { symbol: "SENTRY", rarity: 0, weight: 20, x: 0.5 },
+  { symbol: "MIM", rarity: 0, weight: 20, x: 0.5 },
   { symbol: "BEAST", rarity: 1, weight: 25, x: 0.8 },
   { symbol: "WIRED", rarity: 2, weight: 10, x: 1.2 },
   { symbol: "QUOTRON", rarity: 3, weight: 5, x: 3 },

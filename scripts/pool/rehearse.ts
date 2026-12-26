@@ -33,6 +33,8 @@ const edition = deploymentSchema.parse(JSON.parse(readFileSync(path.join(ROOT, "
 const ledger = JSON.parse(readFileSync(path.join(ROOT, "deployments/ink.ledger.json"), "utf8"));
 const secrets = JSON.parse(readFileSync(path.join(ROOT, ".secrets/server-ink.json"), "utf8")) as { serverKey: Hex; entropySecret: Hex };
 const OPERATOR = ledger.wallet as Address;
+// Token list from the prize pool record: edition 3's tokens plus MIM.
+const POOL_TOKENS = (JSON.parse(readFileSync(path.join(ROOT, "deployments/ink-pool.json"), "utf8")) as { tokens: { address: Address; symbol: string; name: string; slug: string; decimals: number }[] }).tokens;
 const USDC = edition.entry.token;
 
 const pub = createPublicClient({ chain: ink, transport: http(FORK, { timeout: 120_000 }), pollingInterval: 100 }) as PublicClient;
@@ -69,7 +71,7 @@ async function main() {
   await test.setBalance({ address: server.account.address, value: 50_000_000_000_000_000n }); // anvil estimates against a 30M-gas worst case
 
   // 1. price the table from live quotes, exactly as the console does
-  const plan = await planPool(edition.tokens, PRICE_USD, eth);
+  const plan = await planPool(POOL_TOKENS, PRICE_USD, eth);
   for (const r of plan.rows) console.log(`  ${r.symbol.padEnd(8)} ${formatUnitsExact(BigInt(r.amount), r.decimals).padStart(14)}  ≈ $${r.usd.toFixed(2)}  weight ${r.weight}`);
   check(plan.returnToPlayer < 0.9, `players get back ≈ ${(plan.returnToPlayer * 100).toFixed(0)}% on average: the pool keeps a margin`);
   console.log(`  price ${formatEther(plan.priceWei)} ETH (≈ $${PRICE_USD}) · stock for ${STOCK} spins at once ≈ $${((plan.stockUsdFor5 / 5) * Number(STOCK)).toFixed(2)}`);
@@ -107,7 +109,7 @@ async function main() {
     signer: server.account.address,
     committer: server.account.address,
     codeHashes: { pool: keccak256(pc!), random: keccak256(rc!) },
-    tokens: edition.tokens.map((t) => ({ address: t.address, symbol: t.symbol, name: t.symbol, slug: t.slug, decimals: t.decimals })),
+    tokens: POOL_TOKENS,
   };
 
   // 4. publish and stock

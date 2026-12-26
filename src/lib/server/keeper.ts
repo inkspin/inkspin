@@ -16,6 +16,7 @@ export type KeeperAction = { step: "commit" | "reveal" | "settle" | "refund"; sp
 const LOW_WATER = 24;
 const BATCH = 48;
 const SCAN = 60;
+export const SETTLE_GAS = 4_000_000n;
 
 export async function keepPool(opts: { pub: PublicClient; wallet: WalletClient; dep: PoolDeployment; secret: Hex; maxTx?: number; checkCode?: boolean }) {
   const { pub, wallet, dep, secret } = opts;
@@ -32,8 +33,8 @@ export async function keepPool(opts: { pub: PublicClient; wallet: WalletClient; 
     if (!rc || keccak256(rc).toLowerCase() !== dep.codeHashes.random.toLowerCase()) throw new Error("unexpected randomness bytecode");
   }
 
-  const send = async (step: KeeperAction["step"], request: unknown, spinId?: number) => {
-    const tx = await wallet.writeContract(request as never);
+  const send = async (step: KeeperAction["step"], request: unknown, spinId?: number, gas?: bigint) => {
+    const tx = await wallet.writeContract({ ...(request as object), ...(gas ? { gas } : {}) } as never);
     const rc = await pub.waitForTransactionReceipt({ hash: tx, timeout: 20_000 });
     actions.push({ step, spinId, tx, ok: rc.status === "success" });
     return rc.status === "success";
@@ -78,7 +79,10 @@ export async function keepPool(opts: { pub: PublicClient; wallet: WalletClient; 
     }
     if (state === 2) {
       const { request } = await pub.simulateContract({ ...P, functionName: "settle", args: [BigInt(id)], account });
-      await send("settle", request, id);
+      // Some prize tokens (MIM) reserve gas for a holder tracker and fail with an estimated limit; a
+      // failed prize transfer would only be recorded as owed. Settle with room to spare: only gas
+      // actually used is charged, a fraction of a cent on Ink.
+      await send("settle", request, id, SETTLE_GAS);
     } else if (state === 3) {
       const { request } = await pub.simulateContract({ ...P, functionName: "refund", args: [BigInt(id)], account });
       await send("refund", request, id);

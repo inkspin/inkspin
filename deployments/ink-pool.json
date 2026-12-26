@@ -47,6 +47,13 @@
       "name": "Quotron",
       "slug": "quotron-2012",
       "decimals": 18
+    },
+    {
+      "address": "0xbFCfDEfe74B88546bC488EE186C46da52932a248",
+      "symbol": "MIM",
+      "name": "Mim",
+      "slug": "mim-a248",
+      "decimals": 18
     }
   ]
 }

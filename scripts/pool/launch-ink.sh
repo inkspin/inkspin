@@ -125,7 +125,7 @@ while read -r sym tok amt usd; do
   fi
   if [ -n "$POOL" ] && [ "$to_pool" != "0" ]; then
     amt_send=$(py "print(min($to_pool, $have))")
-    if [ "$amt_send" != "0" ] && ask "           Send $sym ($amt_send raw) to the pool?"; then echo "           tx $(send "$tok" 'transfer(address,uint256)' "$POOL" "$amt_send")"; fi
+    if [ "$amt_send" != "0" ] && ask "           Send $sym ($amt_send raw) to the pool?"; then echo "           tx $(send "$tok" 'transfer(address,uint256)' "$POOL" "$amt_send" --gas-limit 1500000)"; fi   # explicit gas: some tokens (MIM) fail with estimated gas
   fi
 done <<< "$ROWS"
 [ "$total_wei" = "0" ] || echo "  purchases quoted this run ≈ $(eth "$total_wei") ETH"

@@ -45,7 +45,12 @@ export async function POST(req: Request) {
     const dep = deploymentSchema.parse(JSON.parse(await readFile(path.join(process.cwd(), "deployments", "ink.json"), "utf8")));
     dep.tokens.forEach((t) => allowed.add(t.address.toLowerCase()));
   } catch {}
-  if (!allowed.has(body.token.toLowerCase())) return NextResponse.json({ error: "Only this edition's prize tokens can be quoted." }, { status: 400 });
+  // Plus every token listed in the prize pool record (tokens added to the pool after edition 3).
+  try {
+    const pool = JSON.parse(await readFile(path.join(process.cwd(), "deployments", "ink-pool.json"), "utf8")) as { tokens?: { address: string }[] };
+    pool.tokens?.forEach((t) => allowed.add(t.address.toLowerCase()));
+  } catch {}
+  if (!allowed.has(body.token.toLowerCase())) return NextResponse.json({ error: "Only InkSpin prize tokens can be quoted." }, { status: 400 });
 
   try {
     const purchase = await buildPurchase(body.token, body.wallet, body.target);

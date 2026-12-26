@@ -11,6 +11,7 @@ const LOGOS: Record<string, string> = {
   "beast-194a": "/tokens/beast-194a.jpg",
   "wired-006c": "/tokens/wired-006c.jpg",
   "quotron-2012": "/tokens/quotron-2012.jpg",
+  "mim-a248": "/tokens/mim-a248.jpg",
 };
 
 export function TokenIcon({ slug, symbol, size = 20, className = "" }: { slug: string; symbol: string; size?: number; className?: string }) {
